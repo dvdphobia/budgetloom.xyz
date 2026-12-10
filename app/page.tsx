@@ -1,17 +1,24 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ArrowRight, Check, Sparkles } from 'lucide-react'
 import Header from './components/Header'
 import Footer from './components/Footer'
-import EmailForm from './components/EmailForm'
-import ToolDirectory from './components/ToolDirectory'
+import HeroSearch from './components/HeroSearch'
 import SponsorBanner from './components/SponsorBanner'
-import { CardCover, Icon } from './components/Icons'
+import NewsletterSignup from './components/NewsletterSignup'
+import { CategoryIcon } from './components/ds/CategoryIcon'
+import { Chip } from './components/ds/Chip'
+import { FaqList } from './components/ds/FaqList'
+import { Section, Container } from './components/ds/Section'
 import { site } from '@/lib/config'
 import { getVisiblePosts } from '@/lib/content'
-import { toolCategories, tools } from '@/lib/tools'
+import { featuredGuides, newTools, popularThisWeek } from '@/lib/popular'
+import { getCategory, getTool, kindLabel, toolCategories, tools } from '@/lib/tools'
+import { ALL_PRINTABLE_TEMPLATES } from '@/lib/printable-editor/templates'
 
 const title = `BudgetLoom: ${tools.length} Free Student Tools, No Sign-Up`
-const description = 'Free tools for college budgets, loans, GPA, and everyday money. No sign-up. Everything runs in your browser, and what you type stays there.'
+const description =
+  'Free tools for college budgets, student loans, GPA, roommate bills, and printable planners. No sign-up. Everything runs in your browser.'
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -29,43 +36,55 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description, images: ['/opengraph-image'] },
 }
 
-const cards = tools.map(tool => ({
+export const revalidate = 3600
+
+const searchCards = tools.map(tool => ({
   slug: tool.slug,
   href: tool.href,
   title: tool.title,
   summary: tool.summary,
   category: tool.category,
-  kind: tool.kind,
   keywords: tool.keywords,
 }))
 
 const faqs = [
-  ['Are these tools free?', 'Yes. The calculators, the study timer, the citation helper, and the printables are free. There is no account and no trial.'],
-  ['Do you upload what I type?', 'No. Budgets, grades, citations, and other entries are handled in your browser. They are not sent to BudgetLoom. A tool that says it saves on this device uses that browser’s local storage only.'],
-  ['Is the result advice?', 'No. The numbers are planning estimates. Lenders, schools, and tax rules differ. Check a decision that matters with the statement, syllabus, or office that applies to you.'],
-  ['Can I use them on my phone?', 'Yes. Bookmark the tool you open every month. The search on this page finds it again.'],
+  {
+    q: 'Are these tools free?',
+    a: 'Yes. Every calculator, grade helper, study timer, and interactive printable editor is completely free with no account and no trial.',
+  },
+  {
+    q: 'Do you upload what I type?',
+    a: 'No. Budgets, grades, loan balances, and citations are processed inside your browser tab. Tools with local save keep data only in your own browser storage.',
+  },
+  {
+    q: 'Are the results financial or academic advice?',
+    a: 'No. Outputs are planning estimates. Check important numbers against your loan servicer statement, lease, or course syllabus.',
+  },
+  {
+    q: 'Can I share or bookmark a specific calculator?',
+    a: 'Yes. Every tool and printable editor lives at its own clean URL so you can bookmark it or text the link to roommates.',
+  },
 ]
 
-const categoryMap: Record<string, string> = {
-  Savings: 'savings', Food: 'food', Budgeting: 'budgeting', Lifestyle: 'lifestyle', Debt: 'debt',
-}
+export default async function Home() {
+  const popularTools = popularThisWeek.tools
+    .map(slug => getTool(slug))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
 
-export const dynamic = 'force-dynamic'
+  const freshTools = newTools
+    .map(slug => getTool(slug))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ q?: string; category?: string }> }) {
-  const params = await searchParams
-  const query = typeof params.q === 'string' ? params.q : ''
-  const category = toolCategories.some(item => item.slug === params.category) ? params.category : 'all'
-  const recentPosts = (await getVisiblePosts()).slice(0, 3)
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-  }
+  const allPosts = await getVisiblePosts()
+  const curatedGuides = featuredGuides
+    .map(slug => allPosts.find(p => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  const guidesToShow = (curatedGuides.length >= 3 ? curatedGuides : allPosts).slice(0, 3)
+
   const listSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'BudgetLoom free tools',
+    name: 'BudgetLoom free student tools',
     numberOfItems: tools.length,
     itemListElement: tools.map((tool, index) => ({
       '@type': 'ListItem',
@@ -79,96 +98,210 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
     <>
       <Header />
       <main id="main">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }} />
-        <section className="hub-hero">
-          <div className="container hub-wrap">
-            <p className="eyebrow">For college students</p>
-            <h1>Free money and school tools. <span className="serif">Right in your browser.</span></h1>
-            <p className="lede">{tools.length} tools for budgets, loans, grades, and the bills in between. No sign-up. What you type never leaves this device.</p>
-            <ul className="promise-row">
-              <li>No sign-up</li>
-              <li>No upload</li>
-              <li>Private</li>
-              <li>Free</li>
-            </ul>
-            <SponsorBanner slot="homepage" />
-            <ToolDirectory
-              tools={cards}
-              categories={[{ slug: 'all', name: 'All' }, ...toolCategories.map(item => ({ slug: item.slug, name: item.name }))]}
-              initialQuery={query}
-              initialCategory={category}
-            />
-          </div>
-        </section>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }}
+        />
 
-        <section className="section">
-          <div className="container hub-wrap">
-            <div className="privacy-band">
-              <h2>Your numbers stay on this device.</h2>
-              <div className="privacy-grid">
-                <div><strong>No account</strong><span>Open a tool and use it. There is nothing to sign in to.</span></div>
-                <div><strong>No upload</strong><span>Budgets, grades, and drafts are calculated in the tab.</span></div>
-                <div><strong>Yours to clear</strong><span>Saved lists live in this browser. Clearing site data removes them.</span></div>
-                <div><strong>Built to bookmark</strong><span>Each tool has its own address. Keep the one you use on payday.</span></div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <section className="hero-weave">
+          <Container>
+            <span className="eyebrow">Free for college students · No sign-up</span>
+            <h1>
+              Free money and school tools.{' '}
+              <span className="hero-highlight">Right in your browser.</span>
+            </h1>
+            <p className="hero-lede">
+              {tools.length} fast calculators, grade planners, and interactive printable editors built for campus life. What you type never leaves your device.
+            </p>
 
-        <section className="section" style={{ paddingTop: 0 }}>
-          <div className="container narrow">
-            <div className="faq">
-              <h2>Questions</h2>
-              {faqs.map(([q, a]) => (
-                <div className="faq-item" key={q}><h3>{q}</h3><p>{a}</p></div>
+            <HeroSearch tools={searchCards} />
+
+            <div className="hero-chips" aria-label="Browse by category">
+              <Chip href="/tools" active>
+                All {tools.length} tools
+              </Chip>
+              {toolCategories.map(cat => (
+                <Chip key={cat.slug} href={`/tools/category/${cat.slug}`} category={cat.slug}>
+                  <CategoryIcon category={cat.slug} size={14} />
+                  <span>{cat.name}</span>
+                </Chip>
               ))}
             </div>
-          </div>
+
+            <ul className="promise-row">
+              <li>
+                <Check size={14} aria-hidden="true" /> No sign-up
+              </li>
+              <li>
+                <Check size={14} aria-hidden="true" /> No uploads
+              </li>
+              <li>
+                <Check size={14} aria-hidden="true" /> Works offline once loaded
+              </li>
+              <li>
+                <Check size={14} aria-hidden="true" /> Free PDF, PNG &amp; CSV exports
+              </li>
+            </ul>
+          </Container>
         </section>
 
-        <section className="section" style={{ background: 'var(--light)' }}>
-          <div className="container">
+        <Section>
+          <Container>
             <div className="section-header">
-              <h2>Money guides</h2>
-              <p>Short, practical reading when a calculator is not the whole answer.</p>
+              <div>
+                <span className="eyebrow">{popularThisWeek.label}</span>
+                <h2>Popular this week</h2>
+              </div>
+              <Link href="/tools" className="ds-btn ds-btn--ghost ds-btn--sm">
+                All {tools.length} tools <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="tool-grid">
+              {popularTools.map(tool => (
+                <Link key={tool.slug} href={tool.href} className="tool-card">
+                  <div className="tool-card-top">
+                    <span className="tool-card-kicker" data-cat={tool.category}>
+                      <CategoryIcon category={tool.category} size={13} />
+                      {getCategory(tool.category)?.name}
+                    </span>
+                    <span className="ds-badge">{kindLabel[tool.kind]}</span>
+                  </div>
+                  <h3>{tool.title}</h3>
+                  <p>{tool.summary}</p>
+                </Link>
+              ))}
+            </div>
+
+            <div style={{ marginTop: 'var(--space-8)' }}>
+              <div className="section-header">
+                <div>
+                  <span className="eyebrow">
+                    <Sparkles size={12} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-1px', marginRight: 4 }} />
+                    New
+                  </span>
+                  <h2>Interactive template editors</h2>
+                </div>
+                <Link href="/printables" className="ds-btn ds-btn--ghost ds-btn--sm">
+                  All printable editors <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="tool-grid">
+                {freshTools.map(tool => (
+                  <Link key={tool.slug} href={tool.href} className="tool-card">
+                    <div className="tool-card-top">
+                      <span className="tool-card-kicker" data-cat={tool.category}>
+                        <CategoryIcon category={tool.category} size={13} />
+                        {getCategory(tool.category)?.name}
+                      </span>
+                      <span className="ds-badge ds-badge--highlight">New</span>
+                    </div>
+                    <h3>{tool.title}</h3>
+                    <p>{tool.summary}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ marginTop: 'var(--space-6)' }}>
+              <SponsorBanner slot="homepage" />
+            </div>
+          </Container>
+        </Section>
+
+        <Section tinted>
+          <Container>
+            <div className="privacy-band">
+              <h2>Why BudgetLoom</h2>
+              <div className="privacy-grid">
+                <div className="privacy-item">
+                  <strong>Free</strong>
+                  <span>Every calculator, printable editor, and export is free with no paywalls or trials.</span>
+                </div>
+                <div className="privacy-item">
+                  <strong>Private, nothing uploaded</strong>
+                  <span>All math and template rendering runs locally inside your browser tab.</span>
+                </div>
+                <div className="privacy-item">
+                  <strong>No sign-up</strong>
+                  <span>Open any tool and start typing. Saved budgets stay in your device storage only.</span>
+                </div>
+                <div className="privacy-item">
+                  <strong>Bookmarkable links</strong>
+                  <span>Clean URLs for payday, exam week, and splitting rent with roommates.</span>
+                </div>
+              </div>
+            </div>
+          </Container>
+        </Section>
+
+        <Section>
+          <Container>
+            <div className="section-header">
+              <div>
+                <span className="eyebrow">Live preview + PDF, PNG, CSV</span>
+                <h2>Customize printable planners in your browser</h2>
+              </div>
+              <Link href="/printables" className="ds-btn ds-btn--ghost ds-btn--sm">
+                Open studio <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="tool-grid">
+              {ALL_PRINTABLE_TEMPLATES.slice(0, 4).map(tpl => (
+                <Link key={tpl.id} href={tpl.route} className="tool-card">
+                  <div className="tool-card-top">
+                    <span className="tool-card-kicker" data-cat="printables">
+                      <CategoryIcon category="printables" size={13} />
+                      Printable Editor
+                    </span>
+                    <span className="ds-badge">{tpl.badge}</span>
+                  </div>
+                  <h3>{tpl.name}</h3>
+                  <p>{tpl.summary}</p>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </Section>
+
+        <Section tinted>
+          <Container>
+            <div className="section-header">
+              <div>
+                <span className="eyebrow">Practical reading</span>
+                <h2>Featured student guides</h2>
+              </div>
+              <Link href="/blog" className="ds-btn ds-btn--ghost ds-btn--sm">
+                Read all guides <ArrowRight size={14} aria-hidden="true" />
+              </Link>
             </div>
             <div className="grid">
-              {recentPosts.map(post => (
+              {guidesToShow.map(post => (
                 <Link href={`/blog/${post.slug}`} className="card" key={post.slug}>
-                  <div className="card-cover"><CardCover category={categoryMap[post.category]} /></div>
+                  <div className="guide-cover" data-cat={post.category.toLowerCase()}>
+                    <span className={`ds-chip ds-chip--${post.category.toLowerCase().replace(/\s+/g, '-')}`}>
+                      {post.category}
+                    </span>
+                  </div>
                   <div className="card-body">
-                    <span className="card-badge">{post.category}</span>
                     <h3>{post.title}</h3>
                     <p>{post.description}</p>
                     <div className="card-meta">
-                      <Icon.clock className="" style={{ width: '13px', height: '13px' }} />
                       <span>{post.readTime} read</span>
                     </div>
                   </div>
                 </Link>
               ))}
             </div>
-            <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-              <Link href="/blog" className="btn btn-ghost btn-sm">Read all guides</Link>
-            </div>
-          </div>
-        </section>
+          </Container>
+        </Section>
 
-        <section className="section" id="free-library">
-          <div className="container">
-            <div className="lead-box">
-              <h2>Want the printable pack by email?</h2>
-              <p>The tools above do not need an address. This list is optional: a starter pack and occasional money notes.</p>
-              <EmailForm cta="Send my free printables" tag="budget starter pack" />
-              <div className="lead-perks">
-                <span className="lead-perk"><Icon.check className="" /> Free printable pack</span>
-                <span className="lead-perk"><Icon.check className="" /> Occasional notes</span>
-                <span className="lead-perk"><Icon.check className="" /> No spam</span>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Section>
+          <Container narrow>
+            <FaqList title="Questions" items={faqs} />
+            <NewsletterSignup tag="homepage" />
+          </Container>
+        </Section>
       </main>
       <Footer />
     </>
