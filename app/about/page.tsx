@@ -1,12 +1,13 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Breadcrumbs from '../components/Breadcrumbs'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'About',
   description: 'BudgetLoom helps people save money with simple printables and practical guides.',
-  alternates: { canonical: 'https://budgetloom.xyz/about' },
-}
+  path: '/about',
+})
 
 export default function About() {
   return (

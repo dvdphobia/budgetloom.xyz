@@ -37,42 +37,63 @@ function toPost(row: DbPost): PublicPost {
   }
 }
 
-function tableNotYetCreated(error: unknown): boolean {
-  return typeof error === 'object' && error !== null && 'code' in error && error.code === '42P01'
+function errorCode(error: unknown): string | undefined {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = (error as { code?: unknown }).code
+    return typeof code === 'string' ? code : undefined
+  }
+  return undefined
 }
 
-export async function getVisiblePosts(): Promise<PublicPost[]> {
-  if (!hasDatabase()) return staticPosts
-  let rows: DbPost[]
+function logDbReadError(error: unknown) {
+  const code = errorCode(error)
+  const message = error instanceof Error ? error.message.split('\n')[0].slice(0, 300) : 'unknown database error'
+  console.error(`BudgetLoom could not read posts${code ? ` (${code})` : ''}: ${message}`)
+}
+
+// Public pages must keep serving the reviewed static library when Postgres is
+// unreachable, the schema predates the archived column, or the connection
+// string cannot be used. A successful read still hides unpublished and archived rows.
+async function selectPosts(clause: string, params: unknown[] = []): Promise<DbPost[] | null> {
+  const columns = 'slug, title, description, date, category, read_time, content, published, archived, updated_at'
+  const legacyColumns = 'slug, title, description, date, category, read_time, content, published, updated_at'
   try {
-    const result = await query(
-      'SELECT slug, title, description, date, category, read_time, content, published, archived, updated_at FROM posts ORDER BY date DESC'
-    )
-    rows = result.rows as DbPost[]
+    const result = await query(`SELECT ${columns} FROM posts ${clause}`, params)
+    return result.rows as DbPost[]
   } catch (error) {
-    // A freshly attached but not initialized database continues to show the historical public posts.
-    // Other failures must not expose an explicitly unpublished static article.
-    if (tableNotYetCreated(error)) return staticPosts
-    throw error
+    if (errorCode(error) === '42703') {
+      try {
+        const result = await query(`SELECT ${legacyColumns} FROM posts ${clause}`, params)
+        return (result.rows as Array<Omit<DbPost, 'archived'>>).map(row => ({ ...row, archived: false }))
+      } catch (retryError) {
+        logDbReadError(retryError)
+        return null
+      }
+    }
+    logDbReadError(error)
+    return null
   }
+}
+
+function mergeVisible(rows: DbPost[]): PublicPost[] {
   const persisted = new Map(rows.map(row => [row.slug, row]))
   const inherited = staticPosts.filter(post => !persisted.has(post.slug))
   const published = rows.filter(row => row.published && !row.archived).map(toPost)
   return [...published, ...inherited].sort((a, b) => b.date.localeCompare(a.date))
 }
 
+export async function getVisiblePosts(): Promise<PublicPost[]> {
+  if (!hasDatabase()) return staticPosts
+  const rows = await selectPosts('ORDER BY date DESC')
+  if (!rows) return staticPosts
+  return mergeVisible(rows)
+}
+
 export async function getVisiblePost(slug: string): Promise<PublicPost | null> {
   if (!hasDatabase()) return getPostBySlug(slug) ?? null
-  try {
-    const result = await query(
-      'SELECT slug, title, description, date, category, read_time, content, published, archived, updated_at FROM posts WHERE slug = $1 LIMIT 1',
-      [slug]
-    )
-    const row = result.rows[0] as DbPost | undefined
-    if (row) return row.published && !row.archived ? toPost(row) : null
-    return getPostBySlug(slug) ?? null
-  } catch (error) {
-    if (tableNotYetCreated(error)) return getPostBySlug(slug) ?? null
-    throw error
-  }
+  const rows = await selectPosts('WHERE slug = $1 LIMIT 1', [slug])
+  if (!rows) return getPostBySlug(slug) ?? null
+  const row = rows[0]
+  if (row) return row.published && !row.archived ? toPost(row) : null
+  return getPostBySlug(slug) ?? null
 }

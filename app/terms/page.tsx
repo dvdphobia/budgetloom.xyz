@@ -1,12 +1,13 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Breadcrumbs from '../components/Breadcrumbs'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Terms of Use',
   description: 'Terms of use for BudgetLoom.',
-  alternates: { canonical: 'https://budgetloom.xyz/terms' },
-}
+  path: '/terms',
+})
 
 export default function Terms() {
   return (

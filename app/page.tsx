@@ -4,7 +4,16 @@ import EmailForm from './components/EmailForm'
 import Link from 'next/link'
 import { getVisiblePosts } from '@/lib/content'
 import { printables } from '@/lib/printables'
+import { site } from '@/lib/config'
+import { pageMetadata } from '@/lib/seo'
 import { CardCover, Icon } from './components/Icons'
+
+export const metadata = pageMetadata({
+  title: 'BudgetLoom — Free Budget Printables & Money-Saving Guides',
+  description: site.description,
+  path: '/',
+  absoluteTitle: true,
+})
 
 const categoryMap: Record<string, string> = {
   'Savings': 'savings',

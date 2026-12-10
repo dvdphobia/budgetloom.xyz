@@ -35,6 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description: post.description,
       type: 'article',
       url: `${site.url}/blog/${post.slug}`,
+      siteName: site.name,
+      locale: 'en_US',
       publishedTime: post.date,
       modifiedTime: post.updatedAt ?? post.date,
       authors: [site.publisher],
@@ -50,6 +52,30 @@ function slugify(text: string) {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
 
+function renderInline(text: string, key: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g)
+  if (parts.length === 1) return text
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={`${key}-${i}`}>{part.slice(2, -2)}</strong>
+    }
+    return part
+  })
+}
+
+function isTableRow(line: string) {
+  const trimmed = line.trim()
+  return trimmed.startsWith('|') && trimmed.endsWith('|') && trimmed.length > 2
+}
+
+function splitRow(line: string) {
+  return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim())
+}
+
+function isSeparatorRow(cells: string[]) {
+  return cells.length > 0 && cells.every(cell => /^:?-+:?$/.test(cell))
+}
+
 function parseContent(content: string) {
   const lines = content.split('\n')
   const elements: React.ReactNode[] = []
@@ -57,52 +83,94 @@ function parseContent(content: string) {
   let listKey = 0
   let orderedItems: string[] = []
 
-  const flushList = (key: string) => {
+  const flushList = () => {
     if (listItems.length > 0) {
-      elements.push(<ul key={`ul-${listKey++}`}>{listItems.map((item, i) => <li key={i}>{item}</li>)}</ul>)
+      elements.push(<ul key={`ul-${listKey++}`}>{listItems.map((item, i) => <li key={i}>{renderInline(item, `li-${listKey}-${i}`)}</li>)}</ul>)
       listItems = []
     }
     if (orderedItems.length > 0) {
-      elements.push(<ol key={`ol-${listKey++}`}>{orderedItems.map((item, i) => <li key={i}>{item}</li>)}</ol>)
+      elements.push(<ol key={`ol-${listKey++}`}>{orderedItems.map((item, i) => <li key={i}>{renderInline(item, `oli-${listKey}-${i}`)}</li>)}</ol>)
       orderedItems = []
     }
   }
 
-  lines.forEach((line, i) => {
+  const pushParagraph = (line: string, key: number) => {
+    const inline = renderInline(line, `p-${key}`)
+    if (line.includes('planner notebook')) {
+      elements.push(<p key={key}>{inline} — <AmazonLink asin={affiliateProducts.budgetPlannerNotebook.asin}>check price on Amazon</AmazonLink>.</p>)
+    } else if (line.includes('envelope')) {
+      elements.push(<p key={key}>{inline} — <AmazonLink asin={affiliateProducts.cashEnvelopes.asin}>see envelope systems on Amazon</AmazonLink>.</p>)
+    } else if (line.includes('meal prep')) {
+      elements.push(<p key={key}>{inline} — <AmazonLink asin={affiliateProducts.mealPrepContainers.asin}>browse meal prep containers</AmazonLink>.</p>)
+    } else if (line === 'Browse budget-friendly standing desks on Amazon only after you know your required width and height range.') {
+      elements.push(<p key={key}>Once you know your required width and height range, <AmazonLink href={`https://www.amazon.com/s?k=budget+standing+desk&tag=${monetization.amazonTrackingId}`}>compare budget-friendly standing desks on Amazon</AmazonLink>.</p>)
+    } else {
+      elements.push(<p key={key}>{inline}</p>)
+    }
+  }
+
+  let i = 0
+  while (i < lines.length) {
+    const line = lines[i]
+    if (isTableRow(line)) {
+      const rows: string[][] = []
+      let j = i
+      while (j < lines.length && isTableRow(lines[j])) {
+        rows.push(splitRow(lines[j]))
+        j++
+      }
+      const hasSeparator = rows.length > 1 && isSeparatorRow(rows[1])
+      if (rows.length > 1 && (hasSeparator || rows.length > 2)) {
+        flushList()
+        const header = hasSeparator ? rows[0] : null
+        const body = hasSeparator ? rows.slice(2) : rows
+        const columns = Math.max(header?.length ?? 0, ...body.map(row => row.length), 1)
+        const pad = (row: string[]) => Array.from({ length: columns }, (_, index) => row[index] ?? '')
+        elements.push(
+          <div className="budget-table-wrap" key={`table-${i}`}>
+            <table className="budget-table">
+              {header && (
+                <thead>
+                  <tr>{pad(header).map((cell, index) => <th key={index}>{renderInline(cell, `th-${i}-${index}`)}</th>)}</tr>
+                </thead>
+              )}
+              <tbody>
+                {body.map((row, rowIndex) => (
+                  <tr key={rowIndex}>{pad(row).map((cell, index) => <td key={index}>{renderInline(cell, `td-${i}-${rowIndex}-${index}`)}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+        i = j
+        continue
+      }
+    }
+
     const h2 = line.match(/^## (.+)/)
     const h3 = line.match(/^### (.+)/)
     const bullet = line.match(/^- (.+)/)
     const numbered = line.match(/^(\d+)\.\s+(.+)/)
 
     if (h2) {
-      flushList(`f-${i}`)
+      flushList()
       elements.push(<h2 key={i} id={slugify(h2[1])}>{h2[1]}</h2>)
     } else if (h3) {
-      flushList(`f-${i}`)
+      flushList()
       elements.push(<h3 key={i} id={slugify(h3[1])}>{h3[1]}</h3>)
     } else if (bullet) {
       listItems.push(bullet[1])
     } else if (numbered) {
       orderedItems.push(numbered[2])
     } else if (!line.trim()) {
-      flushList(`f-${i}`)
+      flushList()
     } else {
-      flushList(`f-${i}`)
-      // Inject affiliate links inline
-      if (line.includes('planner notebook')) {
-        elements.push(<p key={i}>{line} — <AmazonLink asin={affiliateProducts.budgetPlannerNotebook.asin}>check price on Amazon</AmazonLink>.</p>)
-      } else if (line.includes('envelope')) {
-        elements.push(<p key={i}>{line} — <AmazonLink asin={affiliateProducts.cashEnvelopes.asin}>see envelope systems on Amazon</AmazonLink>.</p>)
-      } else if (line.includes('meal prep')) {
-        elements.push(<p key={i}>{line} — <AmazonLink asin={affiliateProducts.mealPrepContainers.asin}>browse meal prep containers</AmazonLink>.</p>)
-      } else if (line === 'Browse budget-friendly standing desks on Amazon only after you know your required width and height range.') {
-        elements.push(<p key={i}>Once you know your required width and height range, <AmazonLink href={`https://www.amazon.com/s?k=budget+standing+desk&tag=${monetization.amazonTrackingId}`}>compare budget-friendly standing desks on Amazon</AmazonLink>.</p>)
-      } else {
-        elements.push(<p key={i}>{line}</p>)
-      }
+      flushList()
+      pushParagraph(line, i)
     }
-  })
-  flushList('final')
+    i++
+  }
+  flushList()
   return elements
 }
 

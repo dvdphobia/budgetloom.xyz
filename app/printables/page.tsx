@@ -4,12 +4,13 @@ import Link from 'next/link'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { CardCover } from '../components/Icons'
 import { printables } from '@/lib/printables'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Budget Printables',
   description: 'Printable budget planners, savings challenges, meal planners, and debt payoff trackers. Instant download.',
-  alternates: { canonical: 'https://budgetloom.xyz/printables' },
-}
+  path: '/printables',
+})
 
 export default function PrintablesPage() {
   return (

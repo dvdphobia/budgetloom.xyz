@@ -22,11 +22,17 @@ export const metadata: Metadata = {
   creator: site.publisher,
   publisher: site.name,
   category: 'personal finance',
-  icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }], shortcut: '/favicon.svg' },
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.png', type: 'image/png' },
+    ],
+    apple: [{ url: '/favicon.png' }],
+    shortcut: '/favicon.svg',
+  },
+  // Title, description, and URL are set per page. A root canonical or og:url
+  // would mark every page that forgets its own tags as a copy of the homepage.
   openGraph: {
-    title: 'BudgetLoom — Free Budget Printables & Money-Saving Guides',
-    description: 'Free budget printables, savings challenges, and practical money guides.',
-    url: SITE_URL,
     siteName: 'BudgetLoom',
     type: 'website',
     locale: 'en_US',
@@ -34,7 +40,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL },
 }
 
 const orgSchema = {

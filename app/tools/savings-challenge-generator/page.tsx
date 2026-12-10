@@ -4,12 +4,13 @@ import Header from '@/app/components/Header'
 import Footer from '@/app/components/Footer'
 import Breadcrumbs from '@/app/components/Breadcrumbs'
 import SavingsChallengeBuilder from '@/app/components/SavingsChallengeBuilder'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
- title:'Free 30-Day Savings Challenge Generator',
- description:'Create a custom 30-day savings challenge with exact deposits, a printable schedule and a downloadable CSV.',
- alternates:{canonical:'https://budgetloom.xyz/tools/savings-challenge-generator'}
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Free 30-Day Savings Challenge Generator',
+  description: 'Create a custom 30-day savings challenge with exact deposits, a printable schedule and a downloadable CSV.',
+  path: '/tools/savings-challenge-generator',
+})
 export default function Page() {
  return <><Header/><main id="main"><section className="tool-hero compact"><div className="container narrow">
   <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Savings challenge generator'}]}/>

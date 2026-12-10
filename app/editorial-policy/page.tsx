@@ -1,12 +1,13 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Breadcrumbs from '../components/Breadcrumbs'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Editorial Policy',
   description: 'How BudgetLoom creates, reviews, updates and corrects its educational budgeting resources.',
-  alternates: { canonical: 'https://budgetloom.xyz/editorial-policy' },
-}
+  path: '/editorial-policy',
+})
 
 export default function EditorialPolicyPage() {
   return (

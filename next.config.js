@@ -5,5 +5,15 @@ const nextConfig = {
   // exposing the API key in the browser. Vercel hosts this natively.
   trailingSlash: false,
   allowedDevOrigins: ["192.168.43.238", "localhost"],
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.budgetloom.xyz' }],
+        destination: 'https://budgetloom.xyz/:path*',
+        permanent: true,
+      },
+    ]
+  },
 };
 module.exports = nextConfig;

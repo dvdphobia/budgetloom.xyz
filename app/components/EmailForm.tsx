@@ -19,7 +19,7 @@ export default function EmailForm({ cta = "Get the free printable", tag = "budge
 
     setStatus('loading')
     try {
-      const res = await fetch('/api/subscribe/', {
+      const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, tag }),
