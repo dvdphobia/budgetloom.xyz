@@ -128,6 +128,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         readTime={post.readTime}
         url={postUrl}
         ogImage={ogImage}
+        storyCardHref={`/share-card?kind=post&slug=${post.slug}`}
         tocItems={tocItems}
         primaryTool={primaryTool}
         relatedPosts={relatedPosts}

@@ -32,6 +32,7 @@ export function ArticleLayout({
   readTime,
   url,
   ogImage,
+  storyCardHref,
   tocItems,
   primaryTool,
   relatedPosts = [],
@@ -46,6 +47,7 @@ export function ArticleLayout({
   readTime: string
   url: string
   ogImage: string
+  storyCardHref?: string
   tocItems: { id: string; text: string }[]
   primaryTool?: ToolDefinition | null
   relatedPosts?: {
@@ -99,7 +101,7 @@ export function ArticleLayout({
                 <span aria-hidden="true">·</span>
                 <span>{readTime} read</span>
               </div>
-              <ShareBar title={title} url={url} ogImage={ogImage} />
+              <ShareBar title={title} url={url} ogImage={ogImage} storyCardHref={storyCardHref} />
             </header>
 
             {showToc ? (

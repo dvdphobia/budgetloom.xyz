@@ -106,7 +106,12 @@ export function ToolShell({
         <Section className="tool-section">
           <Container className="tool-wrap">
             <div className="tool-action-row">
-              <ShareBar title={`${displayTitle} — BudgetLoom`} url={url} ogImage={ogImg} />
+              <ShareBar
+                title={`${displayTitle} — BudgetLoom`}
+                url={url}
+                ogImage={ogImg}
+                storyCardHref={`/share-card?kind=tool&slug=${tool.slug}`}
+              />
             </div>
 
             <SponsorBanner slot="toolPage" />

@@ -1,18 +1,20 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Check, Copy, Mail, Share2 } from 'lucide-react'
+import { Check, Copy, Download, Mail, Share2 } from 'lucide-react'
 import { Toast } from './Toast'
 
 export function ShareBar({
   title,
   url,
   ogImage,
+  storyCardHref,
   compact = false,
 }: {
   title: string
   url: string
   ogImage?: string
+  storyCardHref?: string
   compact?: boolean
 }) {
   const [canNativeShare, setCanNativeShare] = useState(false)
@@ -121,6 +123,13 @@ export function ShareBar({
       >
         <Mail size={15} aria-hidden="true" />
       </a>
+
+      {storyCardHref ? (
+        <a className="share-btn" href={storyCardHref} download="budgetloom-story.png">
+          <Download size={14} aria-hidden="true" />
+          <span>Story image</span>
+        </a>
+      ) : null}
 
       <Toast message={toastMsg} onDone={() => setToastMsg(null)} />
     </div>

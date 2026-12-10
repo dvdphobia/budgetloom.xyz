@@ -99,7 +99,12 @@ export function PrintableShell({
         <Section className="tool-section pe-editor-section">
           <Container className="pe-container">
             <div className="tool-action-row pe-topbar-share-wrap">
-              <ShareBar title={`${template.name} — BudgetLoom`} url={url} ogImage={ogImg} />
+              <ShareBar
+                title={`${template.name} — BudgetLoom`}
+                url={url}
+                ogImage={ogImg}
+                storyCardHref={`/share-card?kind=printable&slug=${template.id}`}
+              />
             </div>
 
             <div className="pe-sponsor-wrap">
