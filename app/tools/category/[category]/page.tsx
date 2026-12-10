@@ -9,7 +9,7 @@ import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
 import { Container, Section } from '@/app/components/ds/Section'
 import { site } from '@/lib/config'
 import { buildMetadata } from '@/lib/seo'
-import { posts as staticPosts } from '@/lib/posts'
+import { getPostsForCategory } from '@/lib/posts'
 import {
   getCategory,
   toolCategories,
@@ -103,9 +103,7 @@ export default async function CategoryPage({
   }))
 
   const meta = categoryCopy[category.slug]
-  const relatedGuides = staticPosts
-    .filter(p => meta.postCategories.includes(p.category))
-    .slice(0, 3)
+  const relatedGuides = getPostsForCategory(category.slug, 3)
 
   const listSchema = {
     '@context': 'https://schema.org',

@@ -11,24 +11,13 @@ import { FaqList } from './FaqList'
 import { Container, Section } from './Section'
 import { ShareBar } from './ShareBar'
 import { site } from '@/lib/config'
-import { posts as staticPosts } from '@/lib/posts'
+import { getPostsForCategory, getPostsForTool } from '@/lib/posts'
 import {
   getCategory,
   getRelated,
   kindLabel,
-  type ToolCategorySlug,
   type ToolDefinition,
 } from '@/lib/tools'
-
-const categoryPostMap: Record<ToolCategorySlug, string[]> = {
-  budget: ['Budgeting'],
-  debt: ['Debt', 'Budgeting'],
-  savings: ['Savings', 'Saving'],
-  school: ['School', 'Budgeting'],
-  everyday: ['Food', 'Lifestyle', 'Budgeting'],
-  study: ['School', 'Lifestyle'],
-  printables: ['Budgeting', 'Savings', 'Food'],
-}
 
 export function ToolShell({
   tool,
@@ -54,10 +43,8 @@ export function ToolShell({
     ? `${site.url}${ogImagePath}`
     : `${site.url}/tools/${tool.slug}/opengraph-image`
 
-  const postCategories = categoryPostMap[tool.category] || ['Budgeting']
-  const relatedGuides = staticPosts
-    .filter(p => postCategories.includes(p.category))
-    .slice(0, 3)
+  const byTool = getPostsForTool(tool.slug, 3)
+  const relatedGuides = byTool.length > 0 ? byTool : getPostsForCategory(tool.category, 3)
 
   const appSchema = {
     '@context': 'https://schema.org',

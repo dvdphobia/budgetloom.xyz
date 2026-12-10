@@ -2,11 +2,12 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Script from 'next/script'
-import AdSlot from '../../components/AdSlot'
+import { AffiliateDisclaimer, AmazonProductCard } from '../../components/AmazonLink'
 import { ArticleLayout } from '../../components/ds/ArticleLayout'
+import { Markdown, extractToc } from '../../components/article/Markdown'
 import { posts as staticPosts } from '@/lib/posts'
 import { getVisiblePosts, getVisiblePost } from '@/lib/content'
-import { site } from '@/lib/config'
+import { affiliateProducts, site } from '@/lib/config'
 import { buildMetadata } from '@/lib/seo'
 import { getTool } from '@/lib/tools'
 
@@ -28,92 +29,14 @@ export async function generateMetadata({
   const post = await getVisiblePost(slug)
   if (!post) return { title: 'Not Found' }
   return buildMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
     type: 'article',
     publishedTime: post.date,
-    modifiedTime: post.updatedAt ?? post.date,
+    modifiedTime: post.updatedAt ?? post.updated ?? post.date,
     section: post.category,
   })
-}
-
-function slugify(text: string) {
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-}
-
-function parseContent(content: string) {
-  const lines = content.split('\n')
-  const elements: React.ReactNode[] = []
-  let listItems: string[] = []
-  let listKey = 0
-  let orderedItems: string[] = []
-
-  const flushList = () => {
-    if (listItems.length > 0) {
-      elements.push(
-        <ul key={`ul-${listKey++}`}>
-          {listItems.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ul>
-      )
-      listItems = []
-    }
-    if (orderedItems.length > 0) {
-      elements.push(
-        <ol key={`ol-${listKey++}`}>
-          {orderedItems.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ol>
-      )
-      orderedItems = []
-    }
-  }
-
-  lines.forEach((line, i) => {
-    const h2 = line.match(/^## (.+)/)
-    const h3 = line.match(/^### (.+)/)
-    const bullet = line.match(/^- (.+)/)
-    const numbered = line.match(/^(\d+)\.\s+(.+)/)
-
-    if (h2) {
-      flushList()
-      elements.push(
-        <h2 key={i} id={slugify(h2[1])}>
-          {h2[1]}
-        </h2>
-      )
-    } else if (h3) {
-      flushList()
-      elements.push(
-        <h3 key={i} id={slugify(h3[1])}>
-          {h3[1]}
-        </h3>
-      )
-    } else if (bullet) {
-      listItems.push(bullet[1])
-    } else if (numbered) {
-      orderedItems.push(numbered[2])
-    } else if (!line.trim()) {
-      flushList()
-    } else {
-      flushList()
-      elements.push(<p key={i}>{line}</p>)
-    }
-  })
-  flushList()
-  return elements
-}
-
-function generateTOC(content: string) {
-  const headings: { text: string; id: string }[] = []
-  for (const line of content.split('\n')) {
-    const h2 = line.match(/^## (.+)/)
-    if (h2) headings.push({ text: h2[1], id: slugify(h2[1]) })
-  }
-  return headings
 }
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
@@ -125,9 +48,10 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
     .filter(p => p.slug !== slug && p.category === post.category)
     .slice(0, 3)
 
-  const tocItems = generateTOC(post.content)
+  const tocItems = extractToc(post.content)
   const postUrl = `${site.url}/blog/${post.slug}`
   const ogImage = `${postUrl}/opengraph-image`
+  const modifiedDate = post.updatedAt ?? post.updated ?? post.date
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -135,7 +59,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.updatedAt ?? post.date,
+    dateModified: modifiedDate,
     mainEntityOfPage: postUrl,
     image: ogImage,
     articleSection: post.category,
@@ -149,21 +73,37 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   }
 
   const defaultToolSlug =
-    post.category === 'Debt'
+    post.tools?.[0] ||
+    (post.category === 'Debt'
       ? 'student-loan-payoff'
-      : post.category === 'Savings'
+      : post.category === 'Savings' || post.category === 'Saving'
         ? 'savings-goal-calculator'
         : post.category === 'Food'
           ? 'printable-meal-planner'
-          : 'monthly-budget'
+          : 'monthly-budget')
   const primaryTool = getTool(defaultToolSlug) || null
 
-  const blocks = parseContent(post.content)
-  const firstBreak = Math.max(3, Math.floor(blocks.length * 0.28))
-  const secondBreak = Math.max(firstBreak + 3, Math.floor(blocks.length * 0.66))
+  const affiliateCard =
+    post.affiliate === 'mealPrepContainers'
+      ? {
+          ...affiliateProducts.mealPrepContainers,
+          desc: 'Good containers keep leftovers fresh longer and make weekly meal prep realistic in a small fridge.',
+        }
+      : post.affiliate === 'cashEnvelopes'
+        ? {
+            ...affiliateProducts.cashEnvelopes,
+            desc: 'Optional physical cash envelopes if you prefer keeping discretionary cash out of your checking balance.',
+          }
+        : post.affiliate === 'budgetPlannerNotebook'
+          ? {
+              ...affiliateProducts.budgetPlannerNotebook,
+              desc: 'Optional paper budget planner if you like tracking bills by hand alongside our free printables.',
+            }
+          : null
 
   const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
-  const validAdsense = adsenseClient && /^ca-pub-\d+$/.test(adsenseClient) ? adsenseClient : null
+  const validAdsense =
+    adsenseClient && /^ca-pub-\d+$/.test(adsenseClient) ? adsenseClient : null
 
   return (
     <>
@@ -184,7 +124,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         description={post.description}
         category={post.category}
         publishedDate={post.date}
-        updatedDate={post.updatedAt ?? post.date}
+        updatedDate={modifiedDate}
         readTime={post.readTime}
         url={postUrl}
         ogImage={ogImage}
@@ -192,32 +132,40 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         primaryTool={primaryTool}
         relatedPosts={relatedPosts}
         afterBody={
-          post.category === 'Budgeting' ? (
-            <aside className="sources-box" aria-label="Free budgeting resources">
-              <h2>Put this guide into practice</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.5rem 1rem' }}>
-                <Link href="/free-budget-template">Free budget template</Link>
-                <Link href="/monthly-budget-worksheet">Monthly worksheet editor</Link>
-                <Link href="/budget-calculator">Monthly budget calculator</Link>
-                <Link href="/free-budget-spreadsheet">Free budget spreadsheet</Link>
-                <Link href="/tools/50-30-20-budget">50/30/20 budget planner</Link>
-                <Link href="/tools/savings-goal-calculator">Savings goal calculator</Link>
+          <>
+            {affiliateCard ? (
+              <div style={{ marginTop: 'var(--space-6)' }}>
+                <AffiliateDisclaimer />
+                <AmazonProductCard
+                  asin={affiliateCard.asin}
+                  name={affiliateCard.name}
+                  description={affiliateCard.desc}
+                />
               </div>
-            </aside>
-          ) : null
+            ) : null}
+            {!post.tools?.length && post.category === 'Budgeting' ? (
+              <aside className="sources-box" aria-label="Free budgeting resources">
+                <h2>Put this guide into practice</h2>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                    gap: '0.5rem 1rem',
+                  }}
+                >
+                  <Link href="/free-budget-template">Free budget template</Link>
+                  <Link href="/monthly-budget-worksheet">Monthly worksheet editor</Link>
+                  <Link href="/budget-calculator">Monthly budget calculator</Link>
+                  <Link href="/free-budget-spreadsheet">Free budget spreadsheet</Link>
+                  <Link href="/tools/50-30-20-budget">50/30/20 budget planner</Link>
+                  <Link href="/tools/savings-goal-calculator">Savings goal calculator</Link>
+                </div>
+              </aside>
+            ) : null}
+          </>
         }
       >
-        {blocks.length < 10 ? (
-          blocks
-        ) : (
-          <>
-            {blocks.slice(0, firstBreak)}
-            <AdSlot placement="blog_post_top" />
-            {blocks.slice(firstBreak, secondBreak)}
-            <AdSlot placement="blog_post_middle" />
-            {blocks.slice(secondBreak)}
-          </>
-        )}
+        <Markdown content={post.content} />
       </ArticleLayout>
     </>
   )

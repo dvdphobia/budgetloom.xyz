@@ -1,0 +1,13 @@
+import type { Post } from './types'
+
+const post: Post = {
+  slug: "how-to-budget-when-bills-are-due-before-payday",
+  title: "How to Budget When Bills Are Due Before Payday",
+  description: "Align bill due dates with your paychecks using a concrete two-paycheck example.",
+  date: "2026-10-12",
+  category: "Budgeting",
+  readTime: "6 min",
+  content: "## A timing problem can happen even when income covers bills\n\nYou may receive enough money during a month but still be unable to pay a bill on the day it is due. A monthly total does not explain cash flow. To solve the mismatch, write down dates alongside amounts.\n\n## Put paydays and bills on one calendar\n\nList the dates deposits usually clear, followed by each upcoming due date. Check the actual payment date when weekends or holidays intervene. Separate bills from planned groceries and other flexible purchases.\n\n## Reserve next month's early bills now\n\nImagine paychecks of $1,600 on the 5th and 20th. Rent of $900 is due on the 1st, before the next 5th payday. The deposit on the previous month's 20th must help cover that upcoming rent payment. Otherwise, the plan will show money that is already committed as available to spend.\n\nOther sample bills include electricity $180 on the 12th, groceries $250, insurance $140 on the 23rd, and a minimum debt payment of $200 on the 29th. These allocations total $1,670. The two paychecks total $3,200, leaving $1,530 for all other costs and goals, not automatically discretionary spending.\n\n## Label reserved amounts\n\nUse a separate bank savings pocket, cash envelope, or budget category for each major bill. A dedicated account is optional; clear records are what matter. Avoid withdrawing money reserved for rent to cover impulse spending.\n\n## Ask about moving the due date\n\nSome providers allow customers to change billing dates. Confirm availability, possible fees, and when the new date becomes effective. Do not assume the new date is valid until the provider confirms it.\n\n## Build a small timing buffer\n\nA buffer reduces the chance that a deposit arriving late creates an immediate crisis. You might set aside $20 a week when affordable; after four weeks, that is $80 before any withdrawals. Start with a realistic amount and avoid missing current essentials to build it faster.\n\n## Review after every paycheck\n\nEach payday, check the balance, reserved bills, next scheduled deposits, and expenses due before the next deposit. Use the BudgetLoom budget worksheet or calculator to make the plan explicit. Your purpose is to pay upcoming commitments in order, not simply create a positive monthly total.",
+}
+
+export default post

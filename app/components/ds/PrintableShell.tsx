@@ -11,9 +11,19 @@ import { FaqList } from './FaqList'
 import { Container, Section } from './Section'
 import { ShareBar } from './ShareBar'
 import { site } from '@/lib/config'
-import { posts as staticPosts } from '@/lib/posts'
+import { getPostsForCategory, getPostsForTool } from '@/lib/posts'
 import type { PrintableTemplateMeta } from '@/lib/printable-editor/types'
 import { getCategory, getTool, kindLabel } from '@/lib/tools'
+
+const templateToolMap: Record<string, string> = {
+  'budget-starter-bundle': 'printable-budget-starter',
+  '30-day-savings-challenge': 'printable-savings-challenge',
+  'meal-planner-budget-kit': 'printable-meal-planner',
+  'debt-payoff-planner': 'printable-debt-payoff',
+  'free-budget-template': 'budget-template',
+  'monthly-budget-worksheet': 'monthly-budget-worksheet',
+  'free-budget-spreadsheet': 'budget-spreadsheet',
+}
 
 export function PrintableShell({
   template,
@@ -28,9 +38,9 @@ export function PrintableShell({
     .map(slug => getTool(slug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
 
-  const relatedGuides = staticPosts
-    .filter(p => ['Budgeting', 'Savings', 'Saving', 'Food', 'Debt'].includes(p.category))
-    .slice(0, 3)
+  const mappedToolSlug = templateToolMap[template.id]
+  const byTool = mappedToolSlug ? getPostsForTool(mappedToolSlug, 3) : []
+  const relatedGuides = byTool.length > 0 ? byTool : getPostsForCategory('printables', 3)
 
   const appSchema = {
     '@context': 'https://schema.org',

@@ -1,0 +1,13 @@
+import type { Post } from './types'
+
+const post: Post = {
+  slug: "50-30-20-budget-rule-examples",
+  title: "The 50/30/20 Budget Rule With Real Examples",
+  description: "Learn what belongs in needs, wants, and savings, with examples for $2,500, $4,000, and $6,000 monthly take-home income.",
+  date: "2026-07-22",
+  category: "Budgeting",
+  readTime: "8 min",
+  content: "## What the 50/30/20 rule means\n\nThe guideline assigns about 50% of take-home income to needs, 30% to wants, and 20% to savings and payments above minimum debt obligations. It is a simple framework for checking balance, not a law every household must meet.\n\n## What counts as a need\n\nNeeds include housing, basic utilities, groceries, necessary transportation, insurance, healthcare, childcare, and minimum debt payments. A cost is not automatically a need because it is recurring. Ask whether you could reasonably pause or reduce it without threatening health, work, housing, or obligations.\n\n## What counts as a want\n\nWants include restaurant meals, entertainment, optional subscriptions, hobby purchases, vacations, upgrades, and convenience spending. Wants are not bad. Giving them a planned limit lets you enjoy them without borrowing from essential bills.\n\n## What belongs in the 20% group\n\nCount emergency savings, retirement contributions not already deducted, sinking funds, investments, and debt payments above the required minimum. Avoid counting a future purchase as savings if it is really planned spending; label it clearly as a sinking fund.\n\n## Example with $2,500 take-home income\n\n- Needs: $1,250\n- Wants: $750\n- Savings and extra debt: $500\n\nIf rent alone makes the needs target impossible, try a temporary 65/15/20 plan or 70/20/10 plan. Protect essentials and establish some progress before worrying about the textbook split.\n\n## Example with $4,000 take-home income\n\n- Needs: $2,000\n- Wants: $1,200\n- Savings and extra debt: $800\n\nA household could choose to spend only $800 on wants and direct the other $400 to a home repair fund. The rule provides ceilings and priorities, not instructions to spend the entire allowance.\n\n## Example with $6,000 take-home income\n\n- Needs: $3,000\n- Wants: $1,800\n- Savings and extra debt: $1,200\n\nHigher income can create room to increase the savings rate. Keep lifestyle upgrades deliberate rather than automatically expanding wants to 30%.\n\n## When to modify the rule\n\nChange the percentages when essential costs are unusually high, income is temporarily low, aggressive debt payoff is a priority, or you are catching up on emergency savings. Use the monthly budget calculator to test several versions before choosing one.",
+}
+
+export default post
