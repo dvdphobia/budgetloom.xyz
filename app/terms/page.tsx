@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import { PageLayout } from '@/app/components/ds/PageLayout'
 import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Terms of Use',
   description: 'Terms of use for BudgetLoom calculators, printable editors, and educational guides.',
-  alternates: { canonical: `${site.url}/terms` },
-}
+  path: '/terms',
+  image: '/opengraph-image',
+})
 
 export default function TermsPage() {
   return (

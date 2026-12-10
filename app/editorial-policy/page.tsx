@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import { PageLayout } from '@/app/components/ds/PageLayout'
 import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Editorial Policy',
   description: 'How BudgetLoom creates, reviews, updates, and corrects its educational student tools and guides.',
-  alternates: { canonical: `${site.url}/editorial-policy` },
-}
+  path: '/editorial-policy',
+  image: '/opengraph-image',
+})
 
 export default function EditorialPolicyPage() {
   return (

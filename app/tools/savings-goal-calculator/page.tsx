@@ -3,30 +3,17 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import SavingsGoalCalculator from '@/app/components/SavingsGoalCalculator'
 import { ToolShell } from '@/app/components/ds/ToolShell'
-import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { getTool } from '@/lib/tools'
 
 const tool = getTool('savings-goal-calculator')
 
-export const metadata: Metadata = {
-  title: 'Free Savings Goal Calculator: Monthly Savings Plan',
+export const metadata: Metadata = buildMetadata({
+  title: 'Free Savings Goal Calculator',
   description:
-    'Calculate monthly savings contributions toward a personal goal with a free downloadable savings schedule.',
-  alternates: { canonical: `${site.url}/tools/savings-goal-calculator` },
-  openGraph: {
-    title: 'Free Savings Goal Calculator: Monthly Savings Plan',
-    description: 'Calculate a manageable monthly contribution toward your savings target.',
-    url: `${site.url}/tools/savings-goal-calculator`,
-    type: 'website',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Savings goal calculator' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Free Savings Goal Calculator: Monthly Savings Plan',
-    description: 'Calculate a manageable monthly contribution toward your savings target.',
-    images: ['/opengraph-image'],
-  },
-}
+    'Calculate monthly savings contributions toward a target goal with a free downloadable CSV savings schedule. Runs locally in your browser.',
+  path: '/tools/savings-goal-calculator',
+})
 
 export default function Page() {
   if (!tool) notFound()
@@ -35,7 +22,7 @@ export default function Page() {
       tool={tool}
       titleOverride="Savings goal calculator"
       descriptionOverride="Calculate a manageable monthly contribution toward your savings target. No signup required."
-      ogImagePath="/opengraph-image"
+      ogImagePath="/tools/savings-goal-calculator/opengraph-image"
       extraAfterWidget={
         <div className="callout">
           <h2>Prefer a 30-day sprint?</h2>

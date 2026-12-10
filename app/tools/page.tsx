@@ -5,19 +5,14 @@ import ToolDirectory from '@/app/components/ToolDirectory'
 import { Breadcrumbs } from '@/app/components/ds/Breadcrumbs'
 import { Container, Section } from '@/app/components/ds/Section'
 import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { toolCategories, tools } from '@/lib/tools'
 
-export const metadata: Metadata = {
-  title: 'Free Student Money and School Tools',
-  description: `All ${tools.length} free BudgetLoom tools for budgets, loans, grades, and everyday student costs. No sign-up. Each one runs in your browser.`,
-  alternates: { canonical: `${site.url}/tools` },
-  openGraph: {
-    title: 'Free Student Money and School Tools',
-    description: 'Budgets, loans, GPA, and everyday money tools. No sign-up.',
-    url: `${site.url}/tools`,
-    type: 'website',
-  },
-}
+export const metadata: Metadata = buildMetadata({
+  title: 'Free Student Money & School Tools',
+  description: `Browse all ${tools.length} free BudgetLoom tools for college budgets, student loans, GPA math, and printable planners. No sign-up required.`,
+  path: '/tools',
+})
 
 const cards = tools.map(tool => ({
   slug: tool.slug,

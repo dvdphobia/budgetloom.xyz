@@ -3,37 +3,17 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import BudgetCalculator from '@/app/components/BudgetCalculator'
 import { ToolShell } from '@/app/components/ds/ToolShell'
-import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { getTool } from '@/lib/tools'
 
 const tool = getTool('monthly-budget')
 
-export const metadata: Metadata = {
-  title: 'Free Budget Calculator: Plan Your Monthly Spending',
+export const metadata: Metadata = buildMetadata({
+  title: 'Free Monthly Budget Calculator',
   description:
-    'Use this free monthly budget calculator to compare income, needs, wants, savings, and debt payments using a flexible 50/30/20 starting point.',
-  alternates: { canonical: `${site.url}/budget-calculator` },
-  openGraph: {
-    title: 'Free Monthly Budget Calculator',
-    description: 'Calculate a realistic monthly budget from your take-home income.',
-    url: `${site.url}/budget-calculator`,
-    type: 'website',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'BudgetLoom free monthly budget calculator',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Free Monthly Budget Calculator',
-    description: 'Calculate a realistic monthly budget from your take-home income.',
-    images: ['/opengraph-image'],
-  },
-}
+    'Use this free monthly budget calculator to compare take-home income, needs, wants, savings, and debt payments in your browser with CSV export.',
+  path: '/budget-calculator',
+})
 
 export default function BudgetCalculatorPage() {
   if (!tool) notFound()
@@ -42,7 +22,7 @@ export default function BudgetCalculatorPage() {
       tool={tool}
       titleOverride="Monthly budget calculator"
       descriptionOverride="See where your take-home income is going and whether your current plan leaves money available—or asks you to spend more than you earn."
-      ogImagePath="/opengraph-image"
+      ogImagePath="/budget-calculator/opengraph-image"
       extraAfterWidget={
         <div className="callout">
           <h2>Save your plan on paper</h2>

@@ -7,6 +7,7 @@ import { ArticleLayout } from '../../components/ds/ArticleLayout'
 import { posts as staticPosts } from '@/lib/posts'
 import { getVisiblePosts, getVisiblePost } from '@/lib/content'
 import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { getTool } from '@/lib/tools'
 
 type Params = { slug: string }
@@ -26,35 +27,15 @@ export async function generateMetadata({
   const { slug } = await params
   const post = await getVisiblePost(slug)
   if (!post) return { title: 'Not Found' }
-  return {
+  return buildMetadata({
     title: post.title,
     description: post.description,
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: 'article',
-      url: `${site.url}/blog/${post.slug}`,
-      publishedTime: post.date,
-      modifiedTime: post.updatedAt ?? post.date,
-      authors: [site.publisher],
-      section: post.category,
-      images: [
-        {
-          url: `/blog/${post.slug}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.description,
-      images: [`/blog/${post.slug}/opengraph-image`],
-    },
-    alternates: { canonical: `${site.url}/blog/${post.slug}` },
-  }
+    path: `/blog/${post.slug}`,
+    type: 'article',
+    publishedTime: post.date,
+    modifiedTime: post.updatedAt ?? post.date,
+    section: post.category,
+  })
 }
 
 function slugify(text: string) {

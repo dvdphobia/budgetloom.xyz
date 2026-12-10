@@ -2,6 +2,11 @@ import type { MetadataRoute } from 'next'
 import { getVisiblePosts } from '@/lib/content'
 import { printables } from '@/lib/printables'
 import { toolCategories, tools } from '@/lib/tools'
+import redirectsList from '@/lib/redirects.json'
+
+const redirectSources = new Set(
+  (redirectsList as { source: string }[]).map(r => r.source)
+)
 
 export const revalidate = 3600
 
@@ -25,15 +30,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/contact`, priority: 0.3, changeFrequency: 'yearly' },
   ]
 
-  const blogPages: MetadataRoute.Sitemap = posts.map(post => {
-    const modified = new Date(post.date)
-    return {
-      url: `${base}/blog/${post.slug}`,
-      priority: 0.7,
-      changeFrequency: 'monthly' as const,
-      lastModified: Number.isNaN(modified.getTime()) ? undefined : modified,
-    }
-  })
+  const blogPages: MetadataRoute.Sitemap = posts
+    .filter(post => !redirectSources.has(`/blog/${post.slug}`))
+    .map(post => {
+      const stamp = post.updatedAt || (post as { updated?: string }).updated || post.date
+      const modified = new Date(stamp)
+      return {
+        url: `${base}/blog/${post.slug}`,
+        priority: 0.7,
+        changeFrequency: 'monthly' as const,
+        lastModified: Number.isNaN(modified.getTime()) ? undefined : modified,
+      }
+    })
 
   const printablePages: MetadataRoute.Sitemap = printables.map(p => ({
     url: `${base}/printables/${p.slug}`,
@@ -56,5 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const category of toolCategories) add(`${base}/tools/category/${category.slug}`, 0.65)
   for (const tool of tools) add(`${base}${tool.href}`, tool.builtHere ? 0.8 : 0.75)
 
-  return [...staticPages, ...catalogPages, ...blogPages, ...printablePages]
+  return [...staticPages, ...catalogPages, ...blogPages, ...printablePages].filter(
+    entry => !redirectSources.has(entry.url.replace(base, '') || '/')
+  )
 }

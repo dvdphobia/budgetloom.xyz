@@ -373,6 +373,7 @@ export const tools: ToolDefinition[] = [
     howTo: [
       { heading: 'Even split is for one shared check', body: 'Enter the subtotal, tax percent, and tip percent. The tip is calculated on the pre-tax subtotal. Add people so the total divides evenly.' },
       { heading: 'Roommate mode tracks who already paid', body: 'Each expense has a payer and a set of people who share it. Someone who paid is often also on the share list. The payoff list is the smallest set of transfers that settles the group.' },
+      { heading: 'Worked roommate example', body: 'Say three roommates share a $90 internet bill paid by Alex and a $60 grocery run paid by Jordan. The total is $150, or $50 per person. Alex already paid $90 (+$40), Jordan paid $60 (+$10), and Sam paid $0 (-$50), so Sam pays Alex $40 and Jordan $10 to settle everything in two transfers.' },
     ],
     faqs: [
       { q: 'Should the person who paid also be in the split?', a: 'Yes, if they used the thing they bought. Uncheck them only when they paid on behalf of everyone else and did not share the cost.' },
@@ -396,6 +397,7 @@ export const tools: ToolDefinition[] = [
     howTo: [
       { heading: 'Tip on the subtotal', body: 'The percentage applies to the bill before tax. If you prefer to tip on the after-tax total, raise the percentage slightly or add the tax into the bill and set tax to zero.' },
       { heading: 'Round in real life if you want', body: 'The result is exact. Paying the next whole dollar is a choice you can make at the table; the page shows the unrounded math first.' },
+      { heading: 'Worked restaurant example', body: 'On a $60 pre-tax meal with 8% tax ($4.80) and an 18% tip ($10.80), the combined total is $75.60. Split three ways, each person owes $25.20 before deciding whether to round up.' },
     ],
     faqs: [
       { q: 'Is tax included in the tip?', a: 'Not by default. Tax is added after the tip is calculated on the subtotal.' },
@@ -465,6 +467,7 @@ export const tools: ToolDefinition[] = [
     howTo: [
       { heading: 'Pick the question you actually have', body: '“What is 15% of 80?” is different from “12 is what percent of 80?” and from “the price moved from 80 to 92.” Each mode uses the inputs in a different order.' },
       { heading: 'Percent change needs a real starting number', body: 'Change is measured against the first amount. If the first amount is zero, percent change is undefined, and the page says so.' },
+      { heading: 'Worked example for grades and prices', body: 'If a textbook increases from $80 to $92, the difference is $12. Dividing $12 by the original $80 gives 0.15, or a +15% price increase. For a quiz score of 42 out of 50, dividing 42 by 50 gives 84%.' },
     ],
     faqs: [
       { q: 'Is a grade of 45 out of 50 the same mode?', a: 'Use “X is what percent of Y.” Enter 45 as the part and 50 as the whole.' },
@@ -488,6 +491,7 @@ export const tools: ToolDefinition[] = [
     howTo: [
       { heading: 'Apply the discount before tax', body: 'The sale price is the original price times the percent off. Sales tax, if you enter one, is calculated on that sale price rather than the original.' },
       { heading: 'Stack coupons carefully', body: 'This page applies one discount. If a store takes 20% and then another 10% off the reduced price, run it twice. That is not the same as 30% off.' },
+      { heading: 'Worked checkout example', body: 'Suppose a $120 backpack is 25% off in a region with 7% sales tax. You save $30, bringing the subtotal to $90. Sales tax of 7% on $90 adds $6.30, for a final checkout price of $96.30.' },
     ],
     faqs: [
       { q: 'Does “percent off” mean I pay that percent?', a: 'No. 25% off a $40 item means you save $10 and pay $30 before tax.' },
@@ -511,6 +515,7 @@ export const tools: ToolDefinition[] = [
     howTo: [
       { heading: 'Work for one block, then stop', body: 'The classic block is 25 minutes of focus and 5 minutes of break. After four focus blocks, the timer switches to a 15-minute break. Change the lengths before you start if your class schedule needs a different block.' },
       { heading: 'Leave the tab open', body: 'The timer uses this page’s clock. Closing the tab or the browser stops it. A sound plays at the end only if you turned sound on and started the timer yourself.' },
+      { heading: 'Worked study cycle example', body: 'Four classic 25-minute focus blocks with three 5-minute breaks and one 15-minute long break cover 130 minutes (just over two hours) of structured reading or problem sets without marathon burnout.' },
     ],
     faqs: [
       { q: 'Do you track my study sessions?', a: 'No. The round count lives in the page until you refresh or leave. It is not saved to an account.' },
@@ -534,6 +539,7 @@ export const tools: ToolDefinition[] = [
     howTo: [
       { heading: 'Paste the draft you are about to submit', body: 'The counter updates as you type. Words are split on whitespace. Characters include spaces, and a second total leaves spaces out for limits that work that way.' },
       { heading: 'Reading time is a rough pace', body: 'Reading time uses 200 words a minute. Speaking time uses 130. A technical paragraph takes longer than a text message, so treat the minutes as a guide.' },
+      { heading: 'Worked assignment check', body: 'A typical double-spaced 12-point Times New Roman essay runs about 250 to 275 words per page, so a 1,000-word draft lands near four pages and takes roughly 5 minutes to read silently or 7 to 8 minutes when read aloud for a presentation.' },
     ],
     faqs: [
       { q: 'Is my essay uploaded?', a: 'No. The count happens in the browser. BudgetLoom does not receive the text.' },

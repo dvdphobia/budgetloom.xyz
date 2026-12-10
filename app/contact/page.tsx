@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageLayout } from '@/app/components/ds/PageLayout'
 import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Contact',
   description: 'Contact the BudgetLoom team for tool feedback, corrections, sponsorships, or general questions.',
-  alternates: { canonical: `${site.url}/contact` },
-}
+  path: '/contact',
+  image: '/opengraph-image',
+})
 
 export default function ContactPage() {
   return (

@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
 import { PageLayout } from '@/app/components/ds/PageLayout'
 import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Privacy Policy',
   description: 'How BudgetLoom keeps calculations in your browser and handles analytics, local storage, ads, and optional email updates.',
-  alternates: { canonical: `${site.url}/privacy` },
-}
+  path: '/privacy',
+  image: '/opengraph-image',
+})
 
 export default function PrivacyPage() {
   return (

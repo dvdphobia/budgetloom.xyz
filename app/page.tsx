@@ -11,6 +11,7 @@ import { Chip } from './components/ds/Chip'
 import { FaqList } from './components/ds/FaqList'
 import { Section, Container } from './components/ds/Section'
 import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { getVisiblePosts } from '@/lib/content'
 import { featuredGuides, newTools, popularThisWeek } from '@/lib/popular'
 import { getCategory, getTool, kindLabel, toolCategories, tools } from '@/lib/tools'
@@ -20,21 +21,13 @@ const title = `BudgetLoom: ${tools.length} Free Student Tools, No Sign-Up`
 const description =
   'Free tools for college budgets, student loans, GPA, roommate bills, and printable planners. No sign-up. Everything runs in your browser.'
 
-export const metadata: Metadata = {
-  title: { absolute: title },
+export const metadata: Metadata = buildMetadata({
+  title,
   description,
-  alternates: { canonical: site.url },
-  openGraph: {
-    title,
-    description,
-    url: site.url,
-    siteName: site.name,
-    type: 'website',
-    locale: 'en_US',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'BudgetLoom free student tools' }],
-  },
-  twitter: { card: 'summary_large_image', title, description, images: ['/opengraph-image'] },
-}
+  path: '/',
+  image: '/opengraph-image',
+  absoluteTitle: true,
+})
 
 export const revalidate = 3600
 

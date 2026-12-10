@@ -2,14 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageLayout } from '@/app/components/ds/PageLayout'
 import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { tools } from '@/lib/tools'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'About BudgetLoom',
   description:
     'BudgetLoom is a free, privacy-first hub of in-browser money calculators, printable editors, and practical guides for college students.',
-  alternates: { canonical: `${site.url}/about` },
-}
+  path: '/about',
+})
 
 export default function AboutPage() {
   return (

@@ -9,27 +9,14 @@ import { Chip } from '../components/ds/Chip'
 import { Container, Section } from '../components/ds/Section'
 import { site } from '@/lib/config'
 import { getVisiblePosts } from '@/lib/content'
+import { buildMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Student Money & School Guides',
   description:
     'Practical guides for college students on budgeting, paying off student loans, meal prep, roommate rent, and GPA math.',
-  alternates: { canonical: `${site.url}/blog` },
-  openGraph: {
-    title: 'Student Money & School Guides',
-    description:
-      'Practical guides for college students on budgeting, loans, groceries, and school tools.',
-    url: `${site.url}/blog`,
-    type: 'website',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'BudgetLoom student guides' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Student Money & School Guides',
-    description: 'Practical guides for college students on budgeting, loans, groceries, and school tools.',
-    images: ['/opengraph-image'],
-  },
-}
+  path: '/blog',
+})
 
 const categoryOrder = ['Budgeting', 'Savings', 'Saving', 'Debt', 'Food', 'School', 'Campus life', 'Lifestyle']
 

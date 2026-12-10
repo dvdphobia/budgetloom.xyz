@@ -41,7 +41,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL },
 }
 
 const orgSchema = {
@@ -64,7 +63,7 @@ const websiteSchema = {
   publisher: { '@type': 'Organization', name: site.name, url: SITE_URL },
   potentialAction: {
     '@type': 'SearchAction',
-    target: `${SITE_URL}/?q={search_term_string}`,
+    target: `${SITE_URL}/tools?q={search_term_string}`,
     'query-input': 'required name=search_term_string',
   },
 }

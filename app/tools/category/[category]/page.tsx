@@ -8,6 +8,7 @@ import { Breadcrumbs } from '@/app/components/ds/Breadcrumbs'
 import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
 import { Container, Section } from '@/app/components/ds/Section'
 import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { posts as staticPosts } from '@/lib/posts'
 import {
   getCategory,
@@ -73,15 +74,12 @@ export async function generateMetadata({
   if (!category) return { title: 'Not Found' }
   const count = toolsInCategory(category.slug).length
   const title = `Free ${category.name} Tools`
-  const description = `${count} free ${category.name.toLowerCase()} tools. ${category.description} No sign-up. They run in your browser.`
-  const url = `${site.url}/tools/category/${category.slug}`
-  return {
+  const description = `${count} free ${category.name.toLowerCase()} tools for students. ${category.description} No sign-up; everything runs in your browser.`
+  return buildMetadata({
     title,
     description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, type: 'website' },
-    twitter: { card: 'summary_large_image', title, description },
-  }
+    path: `/tools/category/${category.slug}`,
+  })
 }
 
 export default async function CategoryPage({

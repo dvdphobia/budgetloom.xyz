@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { ArrowRight, Search } from 'lucide-react'
 
 export type HeroSearchItem = {
@@ -20,6 +20,14 @@ export default function HeroSearch({ tools }: { tools: HeroSearchItem[] }) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [activeIdx, setActiveIdx] = useState(-1)
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('q')
+    if (q) {
+      setQuery(q)
+      setOpen(true)
+    }
+  }, [])
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase()

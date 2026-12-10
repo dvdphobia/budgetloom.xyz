@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import PrintableToolPage from '@/app/components/printable-editor/PrintableToolPage'
-import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { printables } from '@/lib/printables'
 import { getPrintableTemplate } from '@/lib/printable-editor/templates'
 
@@ -15,26 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params
   const template = getPrintableTemplate(slug)
   if (!template) return { title: 'Not Found' }
-  const url = `${site.url}/printables/${slug}`
-  const ogImg = `/printables/${slug}/opengraph-image`
-  return {
+  return buildMetadata({
     title: template.seoTitle,
     description: template.description,
-    openGraph: {
-      title: template.seoTitle,
-      description: template.description,
-      type: 'website',
-      url,
-      images: [{ url: ogImg, width: 1200, height: 630, alt: template.seoTitle }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: template.seoTitle,
-      description: template.description,
-      images: [ogImg],
-    },
-    alternates: { canonical: url },
-  }
+    path: `/printables/${slug}`,
+  })
 }
 
 export default async function PrintablePage({ params }: { params: Promise<Params> }) {

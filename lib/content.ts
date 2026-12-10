@@ -1,5 +1,12 @@
 import { posts as staticPosts, getPostBySlug, type Post } from '@/lib/posts'
 import { query } from '@/lib/db'
+import redirectsList from '@/lib/redirects.json'
+
+const retiredBlogSlugs = new Set(
+  (redirectsList as { source: string }[])
+    .filter(r => r.source.startsWith('/blog/'))
+    .map(r => r.source.slice('/blog/'.length))
+)
 
 // Keep the original URLs available throughout gradual CMS migration.
 // A database row for the same slug wins. Unpublished and archived rows
@@ -89,19 +96,25 @@ async function selectPosts(whereSql: string, params: unknown[]): Promise<DbPost[
 
 function mergeVisible(rows: DbPost[]): PublicPost[] {
   const persisted = new Map(rows.map(row => [row.slug, row]))
-  const inherited = staticPosts.filter(post => !persisted.has(post.slug))
-  const published = rows.filter(row => row.published && !row.archived).map(toPost)
+  const inherited = staticPosts.filter(
+    post => !persisted.has(post.slug) && !retiredBlogSlugs.has(post.slug)
+  )
+  const published = rows
+    .filter(row => row.published && !row.archived && !retiredBlogSlugs.has(row.slug))
+    .map(toPost)
   return [...published, ...inherited].sort((a, b) => (b.date || '').localeCompare(a.date || ''))
 }
 
 export async function getVisiblePosts(): Promise<PublicPost[]> {
-  if (!hasDatabase()) return staticPosts
+  const fallback = staticPosts.filter(p => !retiredBlogSlugs.has(p.slug))
+  if (!hasDatabase()) return fallback
   const rows = await selectPosts('ORDER BY date DESC', [])
-  if (!rows) return staticPosts
+  if (!rows) return fallback
   return mergeVisible(rows)
 }
 
 export async function getVisiblePost(slug: string): Promise<PublicPost | null> {
+  if (retiredBlogSlugs.has(slug)) return null
   if (!hasDatabase()) return getPostBySlug(slug) ?? null
   const rows = await selectPosts('WHERE slug = $1 LIMIT 1', [slug])
   if (!rows) return getPostBySlug(slug) ?? null

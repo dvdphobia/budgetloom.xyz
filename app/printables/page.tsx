@@ -5,29 +5,15 @@ import Footer from '@/app/components/Footer'
 import { Breadcrumbs } from '@/app/components/ds/Breadcrumbs'
 import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
 import { Container, Section } from '@/app/components/ds/Section'
-import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { ALL_PRINTABLE_TEMPLATES } from '@/lib/printable-editor/templates'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Interactive Budget Printables & Template Editors',
   description:
     'Customize budget templates, savings challenges, meal planners, worksheets, spreadsheets, and debt trackers live in your browser. Export print-ready PDF, PNG, or CSV free.',
-  alternates: { canonical: `${site.url}/printables` },
-  openGraph: {
-    title: 'Interactive Budget Printables & Template Editors',
-    description:
-      'Customize templates live in your browser and export PDF, PNG (including Social Square & Phone Wallpaper), or CSV.',
-    url: `${site.url}/printables`,
-    type: 'website',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'BudgetLoom interactive printables' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Interactive Budget Printables & Template Editors',
-    description: 'Customize templates live in your browser and export PDF, PNG, or CSV.',
-    images: ['/opengraph-image'],
-  },
-}
+  path: '/printables',
+})
 
 export default function PrintablesPage() {
   return (

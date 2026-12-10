@@ -3,32 +3,17 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import SavingsChallengeBuilder from '@/app/components/SavingsChallengeBuilder'
 import { ToolShell } from '@/app/components/ds/ToolShell'
-import { site } from '@/lib/config'
+import { buildMetadata } from '@/lib/seo'
 import { getTool } from '@/lib/tools'
 
 const tool = getTool('savings-challenge-generator')
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Free 30-Day Savings Challenge Generator',
   description:
-    'Create a custom 30-day savings challenge with exact deposits, a printable schedule and a downloadable CSV.',
-  alternates: { canonical: `${site.url}/tools/savings-challenge-generator` },
-  openGraph: {
-    title: 'Free 30-Day Savings Challenge Generator',
-    description: 'Choose a goal and make thirty daily deposits that total the exact amount you pick.',
-    url: `${site.url}/tools/savings-challenge-generator`,
-    type: 'website',
-    images: [
-      { url: '/opengraph-image', width: 1200, height: 630, alt: '30-day savings challenge generator' },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Free 30-Day Savings Challenge Generator',
-    description: 'Choose a goal and make thirty daily deposits that total the exact amount you pick.',
-    images: ['/opengraph-image'],
-  },
-}
+    'Create a custom 30-day savings challenge with exact daily deposits, a printable schedule, and a downloadable CSV. Runs in your browser.',
+  path: '/tools/savings-challenge-generator',
+})
 
 export default function Page() {
   if (!tool) notFound()
@@ -37,7 +22,7 @@ export default function Page() {
       tool={tool}
       titleOverride="30-day savings challenge generator"
       descriptionOverride="Choose a goal and make thirty daily deposits that total the exact amount you pick."
-      ogImagePath="/opengraph-image"
+      ogImagePath="/tools/savings-challenge-generator/opengraph-image"
       extraAfterWidget={
         <div className="callout">
           <h2>Want a customized printable tracker?</h2>
