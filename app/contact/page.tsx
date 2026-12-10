@@ -1,28 +1,33 @@
-import Header from '../components/Header'
-import Footer from '../components/Footer'
-import Breadcrumbs from '../components/Breadcrumbs'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { PageLayout } from '@/app/components/ds/PageLayout'
+import { site } from '@/lib/config'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Contact BudgetLoom for partnership, press, or product questions.',
-  alternates: { canonical: 'https://budgetloom.xyz/contact' },
+  description: 'Contact the BudgetLoom team for tool feedback, corrections, sponsorships, or general questions.',
+  alternates: { canonical: `${site.url}/contact` },
 }
 
-export default function Contact() {
+export default function ContactPage() {
   return (
-    <>
-      <Header />
-      <main id="main" className="container section">
-        <article style={{ maxWidth: '640px', margin: '0 auto' }}>
-          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
-          <h1 className="article-title">Contact</h1>
-          <div className="article-body">
-            <p>For partnership, press, or product questions, reach out and we'll reply within 2 business days.</p>
-            <p>Email: <a href="mailto:hello@budgetloom.xyz">hello@budgetloom.xyz</a></p>
-          </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+    <PageLayout
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+      eyebrow="Get in touch"
+      title="Contact BudgetLoom"
+      description="Questions about a calculator, content corrections, or sponsorship inquiries."
+    >
+      <p>
+        For product feedback, formula bug reports, editorial corrections, or partnership inquiries, email us and we will reply within 2 business days.
+      </p>
+      <p>
+        <strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <h2>Reporting a correction</h2>
+      <p>
+        If a calculator result, printable export, or guide citation looks off, please include the page URL and what numbers you entered. We review and fix confirmed issues promptly under our{' '}
+        <Link href="/editorial-policy">Editorial Policy</Link>.
+      </p>
+    </PageLayout>
   )
 }

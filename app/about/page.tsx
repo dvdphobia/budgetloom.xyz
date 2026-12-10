@@ -1,40 +1,57 @@
-import Header from '../components/Header'
-import Footer from '../components/Footer'
-import Breadcrumbs from '../components/Breadcrumbs'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { PageLayout } from '@/app/components/ds/PageLayout'
+import { site } from '@/lib/config'
+import { tools } from '@/lib/tools'
 
-export const metadata = {
-  title: 'About',
-  description: 'BudgetLoom is a free set of browser tools, printables, and guides for student budgets and everyday money.',
-  alternates: { canonical: 'https://budgetloom.xyz/about' },
+export const metadata: Metadata = {
+  title: 'About BudgetLoom',
+  description:
+    'BudgetLoom is a free, privacy-first hub of in-browser money calculators, printable editors, and practical guides for college students.',
+  alternates: { canonical: `${site.url}/about` },
 }
 
-export default function About() {
+export default function AboutPage() {
   return (
-    <>
-      <Header />
-      <main id="main" className="container section">
-        <article style={{ maxWidth: '640px', margin: '0 auto' }}>
-          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
-          <h1 className="article-title">About BudgetLoom</h1>
-          <div className="article-body">
-            <p>BudgetLoom makes money simpler for students and anyone starting out. The free tools run in your browser. The printables and guides are there when you want something to keep.</p>
-            <p>Whether you are trying to pay off debt, cut grocery costs, or finally build a budget that sticks, our tools are designed to help you take the first step today.</p>
-            <h2>What we offer</h2>
-            <ul>
-              <li><strong>Browser tools</strong> — budgets, loan payoff, GPA, bill splits, and a study timer. No account, and what you type stays on your device.</li>
-              <li><strong>Budget printables</strong> — monthly budgets, expense trackers, savings challenges</li>
-              <li><strong>Money guides</strong> — no jargon, no fluff, just tips that work</li>
-              <li><strong>Meal planning tools</strong> to cut your grocery bill</li>
-              <li><strong>Debt payoff trackers</strong> to keep you motivated</li>
-            </ul>
-            <h2>How we make money</h2>
-            <p>BudgetLoom is reader-supported. We may earn commissions through affiliate links, including Amazon, at no extra cost to you. Our printables and guides are free. Advertising and affiliate commissions help keep the site available without paywalls.</p>
-            <h2>Our editorial approach</h2>
-            <p>We create educational content using established budgeting methods, transparent calculations, and practical examples. We review guides for clarity and update them when facts or recommendations change. BudgetLoom does not provide individualized financial, tax, legal, or investment advice.</p>
-          </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+    <PageLayout
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+      eyebrow="Mission & privacy"
+      title="About BudgetLoom"
+      description="Free in-browser money and school tools built for college students—with no sign-up walls and no uploads."
+    >
+      <p>
+        BudgetLoom exists to make everyday student math simpler: figuring out what apartment rent fits your take-home pay, splitting utility bills fairly with roommates, seeing how extra payments shrink a student loan, or checking what score you need on a final exam.
+      </p>
+
+      <h2>How our tools stay private</h2>
+      <p>
+        All {tools.length} calculators, study utilities, and interactive printable editors run directly inside your browser tab. BudgetLoom does not ask for an account, and we never upload the numbers, grades, or drafts you type. Tools that support saving remember your state strictly in your own browser’s local storage, which you can clear anytime.
+      </p>
+
+      <h2>What you can use here</h2>
+      <ul>
+        <li>
+          <Link href="/tools">Calculators &amp; school tools</Link> covering 50/30/20 budgets, student loans, credit cards, GPA, final grades, citations, Pomodoro sessions, and bill splitting.
+        </li>
+        <li>
+          <Link href="/printables">Interactive printable editors</Link> where you customize monthly budgets, savings challenges, meal plans, and debt trackers live and export print-ready PDF, PNG, or CSV files.
+        </li>
+        <li>
+          <Link href="/blog">Practical student guides</Link> with worked examples and primary-source links instead of filler.
+        </li>
+      </ul>
+
+      <h2>Editorial standards</h2>
+      <p>
+        Every guide and calculator is maintained by the BudgetLoom Editorial Team. We distinguish clearly between real-world references and hypothetical worked examples, verify every formula, and publish corrections promptly. Read our full <Link href="/editorial-policy">Editorial Policy</Link>.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Spot a broken formula, outdated citation, or edge case? Reach us at{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a> or visit the{' '}
+        <Link href="/contact">Contact page</Link>.
+      </p>
+    </PageLayout>
   )
 }

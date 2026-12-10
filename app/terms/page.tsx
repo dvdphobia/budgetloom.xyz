@@ -1,32 +1,36 @@
-import Header from '../components/Header'
-import Footer from '../components/Footer'
-import Breadcrumbs from '../components/Breadcrumbs'
+import type { Metadata } from 'next'
+import { PageLayout } from '@/app/components/ds/PageLayout'
+import { site } from '@/lib/config'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Terms of Use',
-  description: 'Terms of use for BudgetLoom.',
-  alternates: { canonical: 'https://budgetloom.xyz/terms' },
+  description: 'Terms of use for BudgetLoom calculators, printable editors, and educational guides.',
+  alternates: { canonical: `${site.url}/terms` },
 }
 
-export default function Terms() {
+export default function TermsPage() {
   return (
-    <>
-      <Header />
-      <main id="main" className="container section">
-        <article style={{ maxWidth: '640px', margin: '0 auto' }}>
-          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms' }]} />
-          <h1 className="article-title">Terms of Use</h1>
-          <div className="article-body">
-            <p><strong>Last updated:</strong> July 14, 2026</p>
-            <p>By using BudgetLoom, you agree to these terms. All content is for personal use only. Printables are digital downloads offered under the license described on each product page.</p>
-            <h2>Not financial advice</h2>
-            <p>We are not financial advisors. Our content is educational and should not replace professional financial advice. Always consult a qualified professional before making financial decisions.</p>
-            <h2>Limitation</h2>
-            <p>BudgetLoom is not liable for any financial decisions made based on content on this site.</p>
-          </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+    <PageLayout
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Terms' }]}
+      eyebrow="Legal"
+      title="Terms of Use"
+      description="Last updated: December 10, 2026"
+    >
+      <p>
+        By using BudgetLoom, you agree to these terms. All calculators, guides, and printable exports are provided free for personal, educational, and non-commercial use.
+      </p>
+      <h2>Educational estimates only</h2>
+      <p>
+        BudgetLoom is not a financial advisor, lender, tax preparer, or academic institution. Calculator outputs and guide examples are planning estimates only. Always verify important numbers with your loan servicer, lease, financial aid office, or syllabus.
+      </p>
+      <h2>Limitation of liability</h2>
+      <p>
+        BudgetLoom tools are provided &ldquo;as is&rdquo; without warranties of any kind. BudgetLoom is not liable for financial, academic, or personal decisions made using content or tools on this site.
+      </p>
+      <h2>Contact</h2>
+      <p>
+        Questions? Contact <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </PageLayout>
   )
 }

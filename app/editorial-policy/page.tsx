@@ -1,37 +1,45 @@
-import Header from '../components/Header'
-import Footer from '../components/Footer'
-import Breadcrumbs from '../components/Breadcrumbs'
+import type { Metadata } from 'next'
+import { PageLayout } from '@/app/components/ds/PageLayout'
+import { site } from '@/lib/config'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Editorial Policy',
-  description: 'How BudgetLoom creates, reviews, updates and corrects its educational budgeting resources.',
-  alternates: { canonical: 'https://budgetloom.xyz/editorial-policy' },
+  description: 'How BudgetLoom creates, reviews, updates, and corrects its educational student tools and guides.',
+  alternates: { canonical: `${site.url}/editorial-policy` },
 }
 
 export default function EditorialPolicyPage() {
   return (
-    <>
-      <Header />
-      <main id="main" className="container section">
-        <article style={{ maxWidth: '720px', margin: '0 auto' }}>
-          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Editorial Policy' }]} />
-          <h1 className="article-title">Our editorial standards</h1>
-          <div className="article-body">
-            <p>BudgetLoom provides general education about budgeting, planning expenses and saving money. Our resources are intended to help readers make their own informed decisions.</p>
-            <h2>Research and accuracy</h2>
-            <p>We aim to distinguish factual claims from examples and opinions, verify calculations, explain assumptions and use reliable references for material financial information. A worked example is not a promise about an individual's results.</p>
-            <h2>Original practical value</h2>
-            <p>We prefer useful worksheets, clear examples and functioning tools over repetitive articles written solely for search rankings. Suggested article topics are reviewed before publication.</p>
-            <h2>Corrections and updates</h2>
-            <p>Financial information can change. If you find an inaccurate article, calculation or printable, contact hello@budgetloom.xyz with the page and the issue so it can be reviewed and corrected.</p>
-            <h2>Advertising and affiliates</h2>
-            <p>Ads and affiliate links may support the website, but paid placements should be labeled and kept separate from editorial content. We do not invent product testing experiences or professional qualifications.</p>
-            <h2>Financial information limits</h2>
-            <p>BudgetLoom is not a substitute for personalized financial, tax, legal or investment advice. Seek appropriate qualified help when your circumstances require it.</p>
-          </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+    <PageLayout
+      breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Editorial Policy' }]}
+      eyebrow="Standards"
+      title="Our editorial standards"
+      description="How BudgetLoom researches, verifies, and updates its calculators, printable templates, and guides."
+    >
+      <p>
+        BudgetLoom provides general education about personal finance, budgeting, student loans, and academic planning. Our resources help students make informed decisions using transparent math.
+      </p>
+      <h2>Research and accuracy</h2>
+      <p>
+        We separate factual claims from hypothetical worked examples, test calculator formulas against standard financial and grading math, explain assumptions openly, and cite primary sources (such as Federal Student Aid, CFPB, IRS, or BLS) whenever statistics or policy rules are referenced. We never invent statistics or fabricated quotes.
+      </p>
+      <h2>Practical value first</h2>
+      <p>
+        Every guide pairs directly with a working in-browser tool or printable editor. We prefer concise steps and realistic student scenarios over search filler.
+      </p>
+      <h2>Corrections and updates</h2>
+      <p>
+        Loan rules, tax thresholds, and college costs change. If you spot an outdated reference or calculation bug, email{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a> with the page URL so we can review and update it.
+      </p>
+      <h2>Sponsors, ads, and affiliates</h2>
+      <p>
+        Optional sponsor slots and advertising help keep all tools free. Paid placements are always clearly labeled (&ldquo;Sponsor&rdquo; or &ldquo;Advertisement&rdquo;) and never appear inside calculators, printable editors, or exported files. Optional affiliate links do not change our recommendations.
+      </p>
+      <h2>Not individualized advice</h2>
+      <p>
+        BudgetLoom content is educational and is not a substitute for qualified financial, tax, legal, or academic advising.
+      </p>
+    </PageLayout>
   )
 }
