@@ -7,7 +7,7 @@ import BudgetCalculator from '../components/BudgetCalculator'
 import RelatedStrip from '../components/RelatedStrip'
 import { site } from '@/lib/config'
 
-export const metadata: Metadata = { title: 'Free Budget Calculator: Plan Your Monthly Spending', description: 'Use this free monthly budget calculator to compare income, needs, wants, savings, and debt payments using a flexible 50/30/20 starting point.', alternates: { canonical: `${site.url}/budget-calculator` }, openGraph: { title: 'Free Monthly Budget Calculator', description: 'Calculate a realistic monthly budget from your take-home income.', url: `${site.url}/budget-calculator`, type: 'website' } }
+export const metadata: Metadata = { title: 'Free Budget Calculator: Plan Your Monthly Spending', description: 'Use this free monthly budget calculator to compare income, needs, wants, savings, and debt payments using a flexible 50/30/20 starting point.', alternates: { canonical: `${site.url}/budget-calculator` }, openGraph: { title: 'Free Monthly Budget Calculator', description: 'Calculate a realistic monthly budget from your take-home income.', url: `${site.url}/budget-calculator`, type: 'website', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'BudgetLoom free budget printables and money guides' }] } }
 
 export default function BudgetCalculatorPage() {
   const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'BudgetLoom Monthly Budget Calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', url: `${site.url}/budget-calculator`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }
