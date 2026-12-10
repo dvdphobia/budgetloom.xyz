@@ -5,46 +5,44 @@
 
 ## Project Overview
 
-BudgetLoom is a niche content website focused on **budget printables + money-saving guides**.
-Monetized through Amazon affiliate links, Adsterra display ads, and email list building.
-Traffic strategy: Pinterest + organic Google search.
+BudgetLoom is a free hub of **in-browser student money & school tools, interactive printable editors, and practical college guides**: no sign-up walls, no file uploads, and everything runs locally in the browser.
+Monetized carefully through labeled sponsor slots (`lib/sponsors.ts`), blog-only AdSense (`NEXT_PUBLIC_ADSENSE_CLIENT`), optional Amazon affiliate recommendations inside guides, and optional MailerLite newsletter signups (`MAILERLITE_API_KEY`).
+Traffic strategy: organic Google search + social sharing (dynamic Open Graph cards and `/share-card` vertical 1080×1920 story PNGs).
 
-### SEO tool cluster (added 2026-07-22)
-- `/free-budget-template` targets budget template/free budget template and promotes the existing 12-page PDF.
-- `/monthly-budget-worksheet` targets monthly budget worksheet and includes a completed example.
-- `/budget-calculator` provides an interactive needs/wants/savings calculator.
-- `/free-budget-spreadsheet` provides `/budgetloom-monthly-budget.csv` for common spreadsheet apps.
-- All four routes are internally linked, use canonical metadata, and are included in the sitemap.
-- Eight supporting guides cover monthly budgeting, budget categories, 50/30/20 examples, irregular income, biweekly budgeting, monthly checklists, planner selection, and cash envelopes.
-- The budgeting cluster contains 23 total blog posts and produces 62 application routes in the verified production build.
+### Architecture & Redesign (2026)
+- **Weave Design System (`app/styles/*`, `docs/design-system.md`):** Semantic tokens for light and dark themes (`data-theme` + `prefers-color-scheme`), WCAG AA verified ink/emerald/amber/berry palette, fluid typography (`Bricolage Grotesque` display + `Inter` UI via `next/font/google`), and reusable components under `app/components/ds/`.
+- **Catalog (`lib/tools.ts`, `lib/popular.ts`):** 29 browser tools across 7 categories (`budget`, `debt`, `savings`, `school`, `everyday`, `study`, `printables`), including 19 dynamic `/tools/[slug]` calculators, 3 standalone calculators (`/budget-calculator`, `/tools/savings-goal-calculator`, `/tools/savings-challenge-generator`), and 7 interactive printable/spreadsheet editors (`/printables/[slug]` + `/free-budget-template`, `/monthly-budget-worksheet`, `/free-budget-spreadsheet`).
+- **Guides (`lib/posts/*.ts`, `lib/posts/index.ts`, `docs/content-plan.md`):** 24 college-student guides paired with BudgetLoom tools (19 rewritten, 5 new student guides), with 9 retired/merged guide URLs preserved via 301 redirects in `lib/redirects.json`.
+- **Technical SEO & Growth:** Central metadata builder (`lib/seo.ts`), dynamic Open Graph builder (`lib/og.tsx`), JSON-LD structured data (`Organization`, `WebSite` with `/tools?q=` `SearchAction`, `ItemList`, `CollectionPage`, `BreadcrumbList`, `WebApplication`/`SoftwareApplication`, `Article`, `FAQPage`), and `/share-card?kind=tool|post|printable&slug=` (`1080x1920` story PNG, `X-Robots-Tag: noindex`).
 
 - **Domain:** budgetloom.xyz (no www)
 - **GitHub:** https://github.com/dvdphobia/budgetloom.xyz.git
-- **Hosting:** Vercel free tier
-- **DNS/CDN:** Cloudflare (SSL/TLS must be "Full (strict)", NOT "Flexible")
-- **Branch:** master → origin/master
-- **Working directory:** ~/Desktop/workspace/websites/budget-printables
+- **Hosting:** Vercel
+- **DNS/CDN:** Cloudflare (SSL/TLS "Full (strict)", disable Email Address Obfuscation so `/cdn-cgi/l/email-protection` 404s never appear on `mailto:`)
+- **Primary branch:** `master`; active redesign branch: `redesign/budgetloom-2026`
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (Turbopack)
-- **React:** 18.3.1
+- **Framework:** Next.js 16.2.10 (Turbopack, App Router)
 - **Language:** TypeScript
-- **Styling:** Tailwind CSS v4 (@tailwindcss/postcss) + custom CSS in globals.css
-- **UI Components:** shadcn/ui (Button, Card, Input, Table, Badge, Switch, Select, Label, Separator, Textarea)
-- **Icons:** lucide-react
-- **Database:** Vercel Postgres (free 500MB) via `pg` library (NOT @vercel/postgres)
+- **Public Styling:** Split semantic CSS modules (`app/styles/{tokens,base,components,tools,printable,article}.css`) imported via `app/globals.css`
+- **Admin Styling:** Tailwind CSS v4 (`app/admin/admin.css`) isolated strictly inside `app/admin/layout.tsx` (`app/components/ui/*` shadcn components)
+- **Icons:** lucide-react + inline SVG `LogoMark` & `CategoryIcon`
+- **Database:** Vercel Postgres via `pg` Pool (`POSTGRES_URL`), with bundled `lib/posts/*.ts` fallback
 - **Auth:** bcryptjs + jose (JWT)
-- **Analytics:** Google Analytics G-CRZCXM56DQ
-- **Ads:** Adsterra (native banner, popunder, social bar)
+- **Analytics:** Google Analytics (`G-CRZCXM56DQ`) loaded with `lazyOnload`
+- **Monetization:** Labeled sponsor cards (`lib/sponsors.ts`), blog-only AdSense (`NEXT_PUBLIC_ADSENSE_CLIENT`), optional Amazon links, MailerLite API (`MAILERLITE_API_KEY`, `MAILERLITE_GROUP_ID`)
 
 ## Build & Verify Commands
 
 ```bash
-npm run lint
-npm run build
-git add -A && git commit -m "message" && git push
+npm run typecheck          # tsc --noEmit
+npm run build              # runs scripts/generate-printables.mjs prebuild + next build
+npm run check:site         # BASE=http://localhost:3100 node scripts/check-site.mjs --strict
+npm run lighthouse         # BASE=http://localhost:3100 node scripts/run-lighthouse.mjs after
 ```
+
+> **Note:** `prebuild` regenerates `public/printables/*.pdf`; discard unstaged binary churn via `git checkout -- public/printables` before committing code/doc changes.
 
 ## Project Structure
 
@@ -141,25 +139,34 @@ budget-printables/
 
 ## Content
 
-### Blog Posts (15 total in lib/posts.ts)
+### Blog Posts (24 active guides in `lib/posts/*.ts`, indexed in `lib/posts/index.ts`)
 
-1. 30-day-money-saving-challenge (Savings, 9 min)
-2. budget-meal-plan-for-one (Food, 8 min)
-3. how-to-build-a-budget-when-broke (Budgeting, 8 min)
-4. no-spend-weekend-ideas (Lifestyle, 6 min)
-5. how-to-build-1000-emergency-fund (Savings, 8 min)
-6. frugal-grocery-shopping-tips (Food, 9 min)
-7. cash-envelope-system (Budgeting, 7 min)
-8. how-to-pay-off-debt-fast (Debt, 8 min)
-9. zero-based-budgeting (Budgeting, 7 min)
-10. 50-30-20-rule (Budgeting, 6 min)
-11. no-spend-month-guide (Lifestyle, 7 min)
-12. save-money-on-utilities (Savings, 6 min)
-13. budgeting-for-beginners (Budgeting, 8 min)
-14. debt-snowball-vs-avalanche (Debt, 7 min)
-15. modern-home-office-setup-on-a-budget (Lifestyle, 9 min)
+1. `30-day-money-saving-challenge` (Saving)
+2. `50-30-20-budget-rule-examples` (Budgeting)
+3. `biweekly-budgeting-for-beginners` (Budgeting)
+4. `budget-categories-and-percentages` (Budgeting)
+5. `budget-meal-plan-for-one` (Food)
+6. `budget-printables-how-to-use` (Budgeting)
+7. `cash-envelope-categories` (Budgeting)
+8. `cheap-date-ideas` (Campus life)
+9. `free-fun-things-to-do` (Campus life)
+10. `frugal-grocery-shopping-tips` (Food)
+11. `how-to-budget-on-a-student-income` (Budgeting)
+12. `how-to-budget-with-irregular-income` (Budgeting)
+13. `how-to-build-a-budget-when-broke` (Budgeting)
+14. `how-to-make-a-monthly-budget` (Budgeting)
+15. `how-to-pay-off-debt-fast` (Debt)
+16. `how-to-pay-off-student-loans-faster` (Debt)
+17. `how-to-raise-your-gpa` (School)
+18. `how-to-save-1000-emergency-fund` (Saving)
+19. `how-to-split-rent-with-roommates` (Campus life)
+20. `how-to-stop-impulse-buying` (Budgeting)
+21. `monthly-budget-checklist` (Budgeting)
+22. `no-spend-month-guide` (Saving)
+23. `save-money-on-utilities` (Campus life)
+24. `what-grade-do-i-need-on-my-final` (School)
 
-Categories: Savings, Budgeting, Food, Debt, Lifestyle
+Plus **9 permanent 301 redirects** in `lib/redirects.json` covering merged/retired legacy blog slugs. See `docs/content-plan.md` for full rationale, keyword targets, and 15 future guide concepts.
 
 ### Printables (4 in lib/printables.ts + 4 PDFs in public/printables/)
 
@@ -284,34 +291,21 @@ Admin pages use `admin-shell` class on root div. CSS `body:has(.admin-shell)` ov
 
 ## Current Status
 
-### Working
-- 15 blog posts (all rewritten, research-based content)
-- 4 free printables (PDFs in public/printables/)
-- 18 Pinterest pins generated
-- Homepage, blog, printables, about, contact, privacy, terms pages
-- Admin CMS with shadcn/ui dashboard
-- Adsterra ads hardcoded (native banner on blog posts, popunder + social bar site-wide)
-- Google Analytics (G-CRZCXM56DQ)
-- Sitemap (26 URLs, accessible to Googlebot)
-- robots.txt (disallows /api/ and /admin/)
-- Mobile responsive (all breakpoints)
-- AI-generated logo + favicon
-- SEO hardening completed: consistent non-www/no-trailing-slash URLs, canonical metadata, robots/sitemap alignment
-- Dynamic 1200x630 Open Graph images for the site, every blog post, and every printable
-- Article and DigitalDocument structured data, visible publication dates, and stronger editorial disclosures
-- Admin routes explicitly set to noindex/nofollow
-- Bing IndexNow key is hosted from `/db72385a0c4840b6aa559005feacc25a.txt`; run `npm run indexnow` after deploying changed URLs
+### Working (verified on `redesign/budgetloom-2026`)
+- Unified **Weave** light/dark design system (`docs/design-system.md`) and audited baseline + after reports (`docs/audit.md`)
+- 29 free in-browser tools (19 `/tools/[slug]` calculators, 3 standalone calculators, 7 interactive printable/spreadsheet editors with PDF/PNG/CSV export)
+- 24 college-student guides (`lib/posts/*.ts`) + 9 301 redirects (`lib/redirects.json`) + CMS sync mode (`POST /api/admin/seed` with `{ mode: 'sync' }` triggered from `/admin/dashboard`)
+- Server-rendered `Header.tsx` (`<details>` mobile drawer + inline SVG `LogoMark`), lazy `SearchDialog`, sticky `ShareBar` + 1080×1920 `/share-card` PNG generator, and dynamic OG images (`lib/og.tsx`) across all core pages, tools, categories, printables, and posts
+- `lib/seo.ts` (`buildMetadata`), self-referencing canonicals, JSON-LD across all page types, ISR (`revalidate = 3600`) + `revalidatePath` on admin post saves/sync
+- Google Analytics (`G-CRZCXM56DQ`) via `lazyOnload` and blog-only AdSense script injection
+- Bing IndexNow key at `/db72385a0c4840b6aa559005feacc25a.txt` (`npm run indexnow`)
 
-### Pending / Not Done
-- Vercel Postgres not connected (DB env vars not set on Vercel)
-- JWT_SECRET env var not set on Vercel
-- DB not initialized or seeded (user needs to click "Initialize Database" in admin panel)
-- Admin password not changed (still admin/admin123)
-- Pinterest Business account not created
-- MailerLite not set up (email signup form exists but doesn't send)
-- Amazon Associates not fully approved
-- Google Search Console sitemap pending (was blocked, now fixed, waiting for Google to retry)
-- No OG images per page
+### Post-Deploy Ops Checklist
+- Verify Vercel env vars: `POSTGRES_URL`, `JWT_SECRET`, `NEXT_PUBLIC_ADSENSE_CLIENT` (+ slot IDs), optional `MAILERLITE_API_KEY` + `MAILERLITE_GROUP_ID`
+- Log in to `/admin/dashboard` (and change default admin credentials) -> click **"Sync rewritten guides to database"** so Postgres mirrors the 24 rewritten/new guides and archives retired slugs
+- In AdSense Auto ads settings, exclude interactive tool and printable routes (`/tools*`, `/printables*`, `/budget-calculator`, `/free-budget-*`, `/monthly-budget-worksheet`)
+- In Cloudflare Scrape Shield, disable Email Address Obfuscation to stop `/cdn-cgi/l/email-protection` 404s
+- Resubmit `https://budgetloom.xyz/sitemap.xml` in Google Search Console and run `npm run indexnow` after deploy; monitor field INP via Vercel Speed Insights if desired
 
 ### Blocked / Known Issues
 - Cloudflare 522 from some locations (SSL/TLS was Flexible, user changed to Full strict)

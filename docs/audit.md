@@ -240,3 +240,57 @@
 ### P2 — Polish & Growth
 10. **Growth & shareability:** Add `ShareBar` (native share, copy link with toast, X/WhatsApp/Reddit/Facebook/Pinterest/Email, 1080×1920 story card `/share-card`), static `lib/popular.ts` curated lists, and env-gated optional `NewsletterSignup`.
 11. **404 & Ops polish:** Add `app/not-found.tsx` with search and popular tools; note Cloudflare Email Obfuscation in ops checklist so `/cdn-cgi/l/email-protection` 404s are eliminated on live.
+
+---
+
+## 7. Post-Redesign Verification & Lighthouse Results (`after`)
+
+**Verified build & crawl (`http://localhost:3100`, branch `redesign/budgetloom-2026`):**
+- `npm run typecheck` (`tsc --noEmit`) and `npm run build` exited `0` (105 static/dynamic App Router entries).
+- `node scripts/check-site.mjs --strict` exited `0`:
+  - **69** sitemap URLs checked (`200 OK`, zero non-200 URLs, zero redirect conflicts).
+  - **122** internal URLs crawled (69 HTML pages + all `/share-card?kind=...&slug=...` PNG endpoints returning `200 image/png` with `X-Robots-Tag: noindex`).
+  - **9 / 9** configured 301 redirects in `lib/redirects.json` verified.
+  - **0** broken internal links, **0** duplicate/empty titles or descriptions, **0** missing/mismatched canonicals, **0** missing OG/Twitter tags or bad `og:image` responses, **0** `h1 != 1` pages, **0** heading-level skips, **0** images missing `alt`, and **0** JSON-LD validation errors.
+  - Only the 7 `/tools/category/*` directory index pages remain under 300 prose words (`206–282` words), by design as filtered tool catalogs with intros and guide links; every tool and blog post exceeds 300 words (`346–1,409` words).
+- **Interactive UI smoke tests:** `/admin/login` renders login form (`200 OK`); `/tools/gpa-calculator` updates computed GPA (`3.33 -> 2.81`); `/printables/budget-starter-bundle` downloads non-empty `.pdf` (`376,082` bytes), `.png` (`520,196` bytes), and `.csv` (`976` bytes); **zero** console/page errors across tested routes.
+
+> **Note:** Lab Lighthouse cannot measure INP directly; TBT (Total Blocking Time) is the lab proxy for responsiveness, and INP is marked as field-only.
+
+### Mobile (`after`)
+
+| Route | Perf | A11y | BP | SEO | LCP | CLS | TBT | INP | Weight | Unused JS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | 94 | 100 | 100 | 100 | 2.97s | 0.000 | 124ms | field only (lab proxy: TBT) | 557 KB | 103 KB |
+| `/tools` | 92 | 100 | 100 | 100 | 3.26s | 0.000 | 91ms | field only (lab proxy: TBT) | 486 KB | 103 KB |
+| `/tools/gpa-calculator` | 92 | 100 | 100 | 100 | 3.13s | 0.000 | 150ms | field only (lab proxy: TBT) | 518 KB | 102 KB |
+| `/tools/student-loan-payoff` | 93 | 100 | 100 | 100 | 3.12s | 0.000 | 97ms | field only (lab proxy: TBT) | 518 KB | 101 KB |
+| `/budget-calculator` | 92 | 100 | 100 | 100 | 3.12s | 0.000 | 144ms | field only (lab proxy: TBT) | 519 KB | 104 KB |
+| `/printables/budget-starter-bundle` | 89 | 93 | 100 | 100 | 3.61s | 0.000 | 93ms | field only (lab proxy: TBT) | 624 KB | 102 KB |
+| `/free-budget-template` | 89 | 93 | 100 | 100 | 3.61s | 0.000 | 111ms | field only (lab proxy: TBT) | 623 KB | 102 KB |
+| `/blog` | 93 | 100 | 100 | 100 | 3.12s | 0.000 | 92ms | field only (lab proxy: TBT) | 523 KB | 105 KB |
+| `/blog/how-to-make-a-monthly-budget` | 93 | 100 | 100 | 100 | 3.11s | 0.000 | 87ms | field only (lab proxy: TBT) | 521 KB | 105 KB |
+| `/blog/30-day-money-saving-challenge` | 93 | 100 | 100 | 100 | 3.11s | 0.000 | 137ms | field only (lab proxy: TBT) | 519 KB | 105 KB |
+
+### Desktop (`after`)
+
+| Route | Perf | A11y | BP | SEO | LCP | CLS | TBT | INP | Weight | Unused JS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | 100 | 100 | 100 | 100 | 0.65s | 0.000 | 0ms | field only (lab proxy: TBT) | 584 KB | 104 KB |
+| `/tools` | 100 | 100 | 100 | 100 | 0.64s | 0.000 | 0ms | field only (lab proxy: TBT) | 521 KB | 104 KB |
+| `/tools/gpa-calculator` | 100 | 100 | 100 | 100 | 0.68s | 0.000 | 0ms | field only (lab proxy: TBT) | 546 KB | 100 KB |
+| `/tools/student-loan-payoff` | 100 | 100 | 100 | 100 | 0.64s | 0.000 | 0ms | field only (lab proxy: TBT) | 545 KB | 104 KB |
+| `/budget-calculator` | 100 | 100 | 100 | 100 | 0.68s | 0.000 | 0ms | field only (lab proxy: TBT) | 546 KB | 104 KB |
+| `/printables/budget-starter-bundle` | 100 | 96 | 100 | 100 | 0.73s | 0.001 | 0ms | field only (lab proxy: TBT) | 651 KB | 102 KB |
+| `/free-budget-template` | 100 | 96 | 100 | 100 | 0.73s | 0.001 | 0ms | field only (lab proxy: TBT) | 651 KB | 102 KB |
+| `/blog` | 100 | 100 | 100 | 100 | 0.64s | 0.000 | 0ms | field only (lab proxy: TBT) | 587 KB | 103 KB |
+| `/blog/how-to-make-a-monthly-budget` | 100 | 100 | 100 | 100 | 0.68s | 0.000 | 0ms | field only (lab proxy: TBT) | 574 KB | 104 KB |
+| `/blog/30-day-money-saving-challenge` | 100 | 100 | 100 | 100 | 0.68s | 0.000 | 0ms | field only (lab proxy: TBT) | 571 KB | 103 KB |
+
+### Before vs After Highlights & Engineering Trade-Offs
+- **Desktop:** `100` Perf, `100` BP, `100` SEO, `0ms` TBT across all 10 routes (`0.64s–0.73s` LCP, `0.000–0.001` CLS), and `100` A11y on 8/10 routes (`96` on printable editors).
+- **Mobile Accessibility & CLS:** Improved A11y from `94–96` to `100` on 8/10 routes, eliminated the mobile `ShareBar` hydration shift (`0.000` CLS across all 10 routes), and brought mobile TBT under `150ms` across all routes (down from `225ms` on `/blog/30-day-money-saving-challenge`).
+- **Remaining lab constraints (documented intentionally):**
+  - **Mobile LCP (`2.97s–3.61s` vs `2.5s` goal):** Simulated slow-4G (1.6 Mbps) downloads `gtag/js` and the shared React/Next framework chunk (~100 KB unused JS reported across routes) before reporting hero LCP, even with an 11 KB gzipped public stylesheet and `display: 'optional'` fonts. Replacing `display: 'optional'` or removing analytics was rejected to avoid FOIT/CLS and preserve existing tracking.
+  - **Printable Editor Mobile A11y (`93` mobile / `96` desktop):** `PrintablePreviewSheet` scales an exact US Letter/A4 canvas down with CSS `transform: scale(...)` to fit 390px screens, which shrinks the interactive preview checklist/tile controls below 24×24px visually on narrow viewports. Increasing the inner DOM node size further would alter the exported PDF/PNG sheet proportions, so `.pe-sheet-check-btn` uses 24×24 CSS boxes inside the sheet while keeping layout parity with PDF/PNG exports.
+  - **INP measurement:** Lab Lighthouse cannot report real-user Interaction to Next Paint (`field only`); add Vercel Speed Insights or monitor CrUX once traffic accrues.
