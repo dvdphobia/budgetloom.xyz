@@ -1,12 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import { AppShell } from '../components/shell/AppShell'
 import { Breadcrumbs } from '../components/ds/Breadcrumbs'
 import { CategoryIcon } from '../components/ds/CategoryIcon'
 import { Chip } from '../components/ds/Chip'
-import { Container, Section } from '../components/ds/Section'
 import { site } from '@/lib/config'
 import { getVisiblePosts } from '@/lib/content'
 import { buildMetadata } from '@/lib/seo'
@@ -52,111 +50,114 @@ export default async function BlogPage() {
   }
 
   return (
-    <>
-      <Header />
-      <main id="main">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
-        />
+    <AppShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
 
-        <section className="tool-hero compact">
-          <Container>
-            <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Guides' }]} />
-            <span className="eyebrow">Practical student guides</span>
-            <h1>Money &amp; school guides</h1>
-            <p>
-              Clear steps, real worked examples, and zero fluff—each paired with a free BudgetLoom calculator or printable editor.
-            </p>
-            <div className="hero-chips" style={{ marginTop: 'var(--space-5)', marginBottom: 0 }}>
-              {categories.map(cat => (
-                <Chip
-                  key={cat}
-                  href={`#${cat.toLowerCase().replace(/\s+/g, '-')}`}
-                  category={cat}
-                >
-                  <CategoryIcon category={cat} size={14} />
-                  <span>{cat}</span>
-                </Chip>
-              ))}
+      <div className="jk-cat-hero">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Guides' }]} />
+        <div className="jk-status-row" style={{ marginTop: 4 }}>
+          <span className="jk-count-pill">{posts.length} guides</span>
+          <span className="jk-local-pill">
+            <span className="jk-dot" aria-hidden="true" />
+            <span>Paired with free tools</span>
+          </span>
+        </div>
+        <h1>Money &amp; school guides</h1>
+        <p>
+          Clear steps, real worked examples, and zero fluff—each paired with a free BudgetLoom calculator or printable editor.
+        </p>
+        <div className="hero-chips" style={{ marginTop: 'var(--space-4)', marginBottom: 0 }}>
+          {categories.map(cat => {
+            const count = posts.filter(p => p.category === cat).length
+            return (
+              <Chip
+                key={cat}
+                href={`#${cat.toLowerCase().replace(/\s+/g, '-')}`}
+                category={cat}
+              >
+                <CategoryIcon category={cat} size={13} />
+                <span>{cat}</span>
+                <span style={{ fontFamily: 'var(--font-mono), monospace', fontSize: '0.72rem', opacity: 0.8 }}>
+                  {count}
+                </span>
+              </Chip>
+            )
+          })}
+        </div>
+      </div>
+
+      {featured ? (
+        <Link href={`/blog/${featured.slug}`} className="blog-featured-card" prefetch={false}>
+          <div
+            className="blog-featured-cover guide-cover"
+            data-cat={featured.category.toLowerCase()}
+            style={{ height: 'auto', borderBottom: 0 }}
+          >
+            <span
+              className={`ds-chip ds-chip--${featured.category.toLowerCase().replace(/\s+/g, '-')}`}
+            >
+              {featured.category}
+            </span>
+            <span className="ds-badge ds-badge--highlight">Featured guide</span>
+          </div>
+          <div className="blog-featured-body">
+            <h2>{featured.title}</h2>
+            <p>{featured.description}</p>
+            <div className="card-meta">
+              <span>{featured.readTime} read</span>
+              {formatShortDate(featured.updatedAt || featured.date) ? (
+                <span>Updated {formatShortDate(featured.updatedAt || featured.date)}</span>
+              ) : null}
+              <span style={{ color: 'var(--primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                Read guide <ArrowRight size={14} aria-hidden="true" />
+              </span>
             </div>
-          </Container>
-        </section>
+          </div>
+        </Link>
+      ) : null}
 
-        <Section>
-          <Container>
-            {featured ? (
-              <Link href={`/blog/${featured.slug}`} className="blog-featured-card">
-                <div
-                  className="blog-featured-cover guide-cover"
-                  data-cat={featured.category.toLowerCase()}
-                  style={{ height: 'auto', borderBottom: 0 }}
-                >
-                  <span
-                    className={`ds-chip ds-chip--${featured.category.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    {featured.category}
-                  </span>
-                  <span className="ds-badge ds-badge--highlight">Featured guide</span>
-                </div>
-                <div className="blog-featured-body">
-                  <h2>{featured.title}</h2>
-                  <p>{featured.description}</p>
-                  <div className="card-meta">
-                    <span>{featured.readTime} read</span>
-                    {formatShortDate(featured.updatedAt || featured.date) ? (
-                      <span>Updated {formatShortDate(featured.updatedAt || featured.date)}</span>
-                    ) : null}
-                    <span style={{ color: 'var(--primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      Read guide <ArrowRight size={14} aria-hidden="true" />
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+        {categories.map(cat => {
+          const catPosts = posts.filter(p => p.category === cat)
+          if (catPosts.length === 0) return null
+          const catId = cat.toLowerCase().replace(/\s+/g, '-')
+          return (
+            <section
+              key={cat}
+              id={catId}
+              className="jk-cat-section"
+              style={{ scrollMarginTop: '72px' }}
+            >
+              <div className="jk-sec-head" style={{ marginBottom: 0 }}>
+                <h2>{cat}</h2>
+                <span className="jk-count-pill">{catPosts.length} guides</span>
+              </div>
+              <div className="jk-compact-grid">
+                {catPosts.map(post => (
+                  <Link href={`/blog/${post.slug}`} className="jk-compact-card" key={post.slug} prefetch={false}>
+                    <span className="cat-icon-sq" data-cat="guides" style={{ marginTop: 2 }}>
+                      <CategoryIcon category={post.category} size={13} />
                     </span>
-                  </div>
-                </div>
-              </Link>
-            ) : null}
-
-            {categories.map(cat => {
-              const catPosts = posts.filter(p => p.category === cat)
-              if (catPosts.length === 0) return null
-              const catId = cat.toLowerCase().replace(/\s+/g, '-')
-              return (
-                <section
-                  key={cat}
-                  id={catId}
-                  style={{ marginBottom: 'var(--space-12)', scrollMarginTop: '84px' }}
-                >
-                  <div className="section-header">
-                    <h2>{cat}</h2>
-                  </div>
-                  <div className="grid">
-                    {catPosts.map(post => (
-                      <Link href={`/blog/${post.slug}`} className="card" key={post.slug}>
-                        <div className="guide-cover" data-cat={post.category.toLowerCase()}>
-                          <span className={`ds-chip ds-chip--${catId}`}>
-                            <CategoryIcon category={post.category} size={13} />
-                            <span>{post.category}</span>
-                          </span>
-                        </div>
-                        <div className="card-body">
-                          <h3>{post.title}</h3>
-                          <p>{post.description}</p>
-                          <div className="card-meta">
-                            <span>{post.readTime} read</span>
-                            {formatShortDate(post.updatedAt || post.date) ? (
-                              <span>Updated {formatShortDate(post.updatedAt || post.date)}</span>
-                            ) : null}
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </section>
-              )
-            })}
-          </Container>
-        </Section>
-      </main>
-      <Footer />
-    </>
+                    <div>
+                      <h3>{post.title}</h3>
+                      <p>{post.description}</p>
+                      <div className="card-meta" style={{ marginTop: 6 }}>
+                        <span>{post.readTime} read</span>
+                        {formatShortDate(post.updatedAt || post.date) ? (
+                          <span>Updated {formatShortDate(post.updatedAt || post.date)}</span>
+                        ) : null}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )
+        })}
+      </div>
+    </AppShell>
   )
 }

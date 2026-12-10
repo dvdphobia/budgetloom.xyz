@@ -211,6 +211,8 @@
 .ds-chip--campus-life { background: var(--cat-everyday-bg); color: var(--cat-everyday-fg); border-color: transparent; }
 .ds-chip--study { background: var(--cat-study-bg); color: var(--cat-study-fg); border-color: transparent; }
 .ds-chip--printables { background: var(--cat-printables-bg); color: var(--cat-printables-fg); border-color: transparent; }
+.ds-chip--templates { background: var(--cat-templates-bg); color: var(--cat-templates-fg); border-color: transparent; }
+.ds-chip--guides { background: var(--cat-guides-bg); color: var(--cat-guides-fg); border-color: transparent; }
 
 .ds-badge {
   display: inline-flex;
@@ -881,6 +883,16 @@
 
 .faq-item summary::-webkit-details-marker {
   display: none;
+}
+
+.faq-item summary svg {
+  transition: transform var(--dur-fast) var(--ease);
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.faq-item[open] summary svg {
+  transform: rotate(180deg);
 }
 
 .faq-item h3 {

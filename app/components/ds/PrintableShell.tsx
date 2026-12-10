@@ -1,14 +1,13 @@
 import Link from 'next/link'
 import { Check, Download, Lock } from 'lucide-react'
-import Header from '@/app/components/Header'
-import Footer from '@/app/components/Footer'
+import { AppShell } from '@/app/components/shell/AppShell'
+import { ToolVisitTracker } from '@/app/components/shell/ToolVisitTracker'
 import SponsorBanner from '@/app/components/SponsorBanner'
 import PrintableEditor from '@/app/components/printable-editor/PrintableEditor'
 import { Breadcrumbs } from './Breadcrumbs'
 import { CategoryIcon } from './CategoryIcon'
 import { Chip } from './Chip'
 import { FaqList } from './FaqList'
-import { Container, Section } from './Section'
 import { ShareBar } from './ShareBar'
 import { site } from '@/lib/config'
 import { getPostsForCategory, getPostsForTool } from '@/lib/posts'
@@ -39,8 +38,13 @@ export function PrintableShell({
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
 
   const mappedToolSlug = templateToolMap[template.id]
+  const mappedTool = mappedToolSlug ? getTool(mappedToolSlug) : null
+  const categorySlug = mappedTool?.category || 'printables'
+  const categoryObj = getCategory(categorySlug)
+  const categoryHref = categorySlug === 'printables' ? '/printables' : `/tools/category/${categorySlug}`
+
   const byTool = mappedToolSlug ? getPostsForTool(mappedToolSlug, 3) : []
-  const relatedGuides = byTool.length > 0 ? byTool : getPostsForCategory('printables', 3)
+  const relatedGuides = byTool.length > 0 ? byTool : getPostsForCategory(categorySlug, 3)
 
   const appSchema = {
     '@context': 'https://schema.org',
@@ -58,126 +62,127 @@ export function PrintableShell({
   }
 
   return (
-    <>
-      <Header />
-      <main id="main" className="pe-page-main">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
+    <AppShell>
+      {mappedToolSlug ? <ToolVisitTracker slug={mappedToolSlug} /> : null}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
+      />
+
+      <div className="jk-tool-header-compact pe-hero-section">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Tools', href: '/tools' },
+            { label: categoryObj?.name || 'Printables', href: categoryHref },
+            { label: template.name },
+          ]}
         />
 
-        <section className="tool-hero compact pe-hero-section">
-          <Container className="pe-container">
-            <Breadcrumbs
-              items={[
-                { label: 'Home', href: '/' },
-                { label: 'Tools', href: '/tools' },
-                { label: 'Printables', href: '/tools/category/printables' },
-                { label: template.name },
-              ]}
-            />
-            <Chip href="/tools/category/printables" category="printables">
-              <CategoryIcon category="printables" size={14} />
+        <div className="jk-tool-meta-bar">
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
+            <Chip href={categoryHref} category={categorySlug}>
+              <CategoryIcon category={categorySlug} size={13} />
               <span>{template.eyebrow}</span>
             </Chip>
-            <h1>{template.name}</h1>
-            <p>{template.description}</p>
-            <div className="trust-row">
-              <span>
-                <Check size={14} aria-hidden="true" /> Live in-browser editor
-              </span>
-              <span>
-                <Download size={14} aria-hidden="true" /> PDF, PNG, Social Square, Phone Wallpaper &amp; CSV
-              </span>
-              <span>
-                <Lock size={14} aria-hidden="true" /> Auto-saves locally · Zero uploads
-              </span>
-            </div>
-          </Container>
-        </section>
+            <span className="jk-local-pill">
+              <span className="jk-dot" aria-hidden="true" />
+              <span>Auto-saves locally</span>
+            </span>
+          </div>
 
-        <Section className="tool-section pe-editor-section">
-          <Container className="pe-container">
-            <div className="tool-action-row pe-topbar-share-wrap">
-              <ShareBar
-                title={`${template.name} — BudgetLoom`}
-                url={url}
-                ogImage={ogImg}
-                storyCardHref={`/share-card?kind=printable&slug=${template.id}`}
-              />
-            </div>
+          <div className="pe-topbar-share-wrap">
+            <ShareBar
+              title={`${template.name} — BudgetLoom`}
+              url={url}
+              ogImage={ogImg}
+              storyCardHref={`/share-card?kind=printable&slug=${template.id}`}
+            />
+          </div>
+        </div>
 
-            <div className="pe-sponsor-wrap">
-              <SponsorBanner slot="toolPage" />
-            </div>
+        <h1>{template.name}</h1>
+        <p>{template.description}</p>
+      </div>
 
-            <PrintableEditor templateId={template.id} />
+      {/* Interactive printable editor above the fold */}
+      <PrintableEditor templateId={template.id} />
 
-            <div className="pe-below-editor">
-              <p className="local-note">
-                Everything runs in your browser. Edits auto-save to this device’s localStorage, and PDF, PNG (including Social Square and Phone Wallpaper presets), and CSV exports are generated locally with no uploads.
-              </p>
+      <div className="pe-below-editor">
+        {/* Slim sponsor slot strictly below the tool */}
+        <div className="pe-sponsor-wrap">
+          <SponsorBanner slot="toolPage" />
+        </div>
 
-              {template.howTo.length > 0 ? (
-                <div className="article-body tool-copy">
-                  {template.howTo.map(section => (
-                    <div key={section.heading}>
-                      <h2>{section.heading}</h2>
-                      <p>{section.body}</p>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
+        <div className="trust-row" style={{ marginTop: 'var(--space-2)' }}>
+          <span>
+            <Check size={14} aria-hidden="true" /> Live in-browser editor
+          </span>
+          <span>
+            <Download size={14} aria-hidden="true" /> PDF, PNG, Social Square, Phone Wallpaper &amp; CSV
+          </span>
+          <span>
+            <Lock size={14} aria-hidden="true" /> Auto-saves locally · Zero uploads
+          </span>
+        </div>
 
-              <FaqList title="Questions" items={template.faqs} />
+        {template.howTo.length > 0 ? (
+          <div className="article-body tool-copy">
+            {template.howTo.map(section => (
+              <div key={section.heading}>
+                <h2>{section.heading}</h2>
+                <p>{section.body}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
 
-              {related.length > 0 ? (
-                <div className="related-tools">
-                  <h2>Related tools</h2>
-                  <div className="tool-grid">
-                    {related.map(item => (
-                      <Link key={item.slug} href={item.href} className="tool-card" prefetch={false}>
-                        <div className="tool-card-top">
-                          <span className="tool-card-kicker" data-cat={item.category}>
-                            <CategoryIcon category={item.category} size={13} />
-                            {getCategory(item.category)?.name}
-                          </span>
-                          <span className="ds-badge">{kindLabel[item.kind]}</span>
-                        </div>
-                        <h3>{item.title}</h3>
-                        <p>{item.summary}</p>
-                      </Link>
-                    ))}
+        <FaqList title="Frequently asked questions" items={template.faqs} />
+
+        {related.length > 0 ? (
+          <section className="related-tools" aria-labelledby="pe-related-tools">
+            <h2 id="pe-related-tools">Related tools</h2>
+            <div className="jk-compact-grid">
+              {related.map(item => (
+                <Link key={item.slug} href={item.href} className="jk-compact-card" prefetch={false}>
+                  <span className="cat-icon-sq" data-cat={item.category} style={{ marginTop: 2 }}>
+                    <CategoryIcon category={item.category} size={13} />
+                  </span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.summary}</p>
+                    <span className="ds-badge" style={{ marginTop: 6 }}>
+                      {getCategory(item.category)?.name} · {kindLabel[item.kind]}
+                    </span>
                   </div>
-                </div>
-              ) : null}
-
-              {relatedGuides.length > 0 ? (
-                <div className="related-tools">
-                  <h2>Related guides</h2>
-                  <div className="grid">
-                    {relatedGuides.map(post => (
-                      <Link key={post.slug} href={`/blog/${post.slug}`} className="card" prefetch={false}>
-                        <div className="card-body">
-                          <span className={`ds-chip ds-chip--${post.category.toLowerCase().replace(/\s+/g, '-')}`}>
-                            {post.category}
-                          </span>
-                          <h3>{post.title}</h3>
-                          <p>{post.description}</p>
-                          <div className="card-meta">
-                            <span>{post.readTime} read</span>
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
+                </Link>
+              ))}
             </div>
-          </Container>
-        </Section>
-      </main>
-      <Footer />
-    </>
+          </section>
+        ) : null}
+
+        {relatedGuides.length > 0 ? (
+          <section className="related-tools" aria-labelledby="pe-related-guides">
+            <h2 id="pe-related-guides">Related guides</h2>
+            <div className="jk-compact-grid">
+              {relatedGuides.map(post => (
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="jk-compact-card" prefetch={false}>
+                  <span className="cat-icon-sq" data-cat="guides" style={{ marginTop: 2 }}>
+                    <CategoryIcon category={post.category} size={13} />
+                  </span>
+                  <div>
+                    <h3>{post.title}</h3>
+                    <p>{post.description}</p>
+                    <span className="ds-badge" style={{ marginTop: 6 }}>
+                      {post.category} · {post.readTime} read
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </div>
+    </AppShell>
   )
 }

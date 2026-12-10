@@ -86,6 +86,7 @@ export function getPostsForCategory(categorySlug: string, limit = 3): Post[] {
     everyday: ['Food', 'Lifestyle', 'Campus life', 'Budgeting'],
     study: ['School', 'Lifestyle', 'Campus life'],
     printables: ['Budgeting', 'Savings', 'Saving', 'Food'],
+    templates: ['Budgeting', 'Savings', 'Saving'],
   }
   const cats = map[categorySlug] || []
   const seen = new Set(byTool.map(p => p.slug))

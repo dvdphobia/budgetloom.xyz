@@ -4,19 +4,20 @@
   color-scheme: light dark;
 
   /* Light palette */
-  --bg: #FAFAF7;
+  --bg: #FCFCFA;
+  --sidebar-bg: #F4F3EE;
   --surface: #FFFFFF;
-  --surface-2: #F3F3EE;
-  --border: #E3E3DC;
-  --border-strong: #CFCFC6;
+  --surface-2: #F3F2EC;
+  --border: #E6E5DE;
+  --border-strong: #D2D0C6;
 
-  --text: #14171C;
-  --text-muted: #4D5560;
-  --text-subtle: #646B76;
+  --text: #14171A;
+  --text-muted: #525860;
+  --text-subtle: #666D76;
 
-  --primary: #0A7A55;
-  --primary-hover: #086445;
-  --primary-soft: #E3F4EC;
+  --primary: #058C5F;
+  --primary-hover: #04724D;
+  --primary-soft: #E2F6EE;
   --on-primary: #FFFFFF;
 
   --highlighter: #FFD54A;
@@ -41,6 +42,10 @@
   --cat-study-bg: #E3F5F9;
   --cat-printables-fg: #BE185D;
   --cat-printables-bg: #FCE9F1;
+  --cat-templates-fg: #7E22CE;
+  --cat-templates-bg: #F3E8FF;
+  --cat-guides-fg: #0F766E;
+  --cat-guides-bg: #E1F5F2;
 
   /* Calculator dark card (consistent high contrast) */
   --calc-panel-bg: #12171D;
@@ -96,9 +101,12 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Layout */
-  --container: 1120px;
+  --container: 1100px;
   --container-narrow: 780px;
-  --measure: 68ch;
+  --measure: 70ch;
+  --sidebar-w: 248px;
+  --mobile-topbar-h: 54px;
+  --main-max: 1100px;
 
   /* Legacy & shadcn token aliases */
   --green: var(--primary);
@@ -164,20 +172,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0D1013;
-    --surface: #151A1F;
-    --surface-2: #1C2329;
-    --border: #2A3239;
-    --border-strong: #3A444D;
+    --bg: #0E1012;
+    --sidebar-bg: #131619;
+    --surface: #161A1E;
+    --surface-2: #1E2329;
+    --border: #262C33;
+    --border-strong: #363E47;
 
-    --text: #ECEFF2;
-    --text-muted: #A9B3BD;
-    --text-subtle: #8A96A1;
+    --text: #F1F3F5;
+    --text-muted: #9FA8B3;
+    --text-subtle: #828C98;
 
-    --primary: #43D69C;
-    --primary-hover: #62E2B0;
-    --primary-soft: #12352A;
-    --on-primary: #062A1C;
+    --primary: #34D399;
+    --primary-hover: #52E0AC;
+    --primary-soft: #102D22;
+    --on-primary: #062218;
 
     --coral: #FF7854;
     --coral-text: #FF8A66;
@@ -199,6 +208,10 @@
     --cat-study-bg: #0F2A33;
     --cat-printables-fg: #F48FB6;
     --cat-printables-bg: #361626;
+    --cat-templates-fg: #D8B4FE;
+    --cat-templates-bg: #2A173B;
+    --cat-guides-fg: #5EEAD4;
+    --cat-guides-bg: #102C2A;
 
     --green-light: #1F513E;
     --amber-light: #2E230B;
@@ -212,20 +225,21 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0D1013;
-  --surface: #151A1F;
-  --surface-2: #1C2329;
-  --border: #2A3239;
-  --border-strong: #3A444D;
+  --bg: #0E1012;
+  --sidebar-bg: #131619;
+  --surface: #161A1E;
+  --surface-2: #1E2329;
+  --border: #262C33;
+  --border-strong: #363E47;
 
-  --text: #ECEFF2;
-  --text-muted: #A9B3BD;
-  --text-subtle: #8A96A1;
+  --text: #F1F3F5;
+  --text-muted: #9FA8B3;
+  --text-subtle: #828C98;
 
-  --primary: #43D69C;
-  --primary-hover: #62E2B0;
-  --primary-soft: #12352A;
-  --on-primary: #062A1C;
+  --primary: #34D399;
+  --primary-hover: #52E0AC;
+  --primary-soft: #102D22;
+  --on-primary: #062218;
 
   --coral: #FF7854;
   --coral-text: #FF8A66;
@@ -247,6 +261,10 @@
   --cat-study-bg: #0F2A33;
   --cat-printables-fg: #F48FB6;
   --cat-printables-bg: #361626;
+  --cat-templates-fg: #D8B4FE;
+  --cat-templates-bg: #2A173B;
+  --cat-guides-fg: #5EEAD4;
+  --cat-guides-bg: #102C2A;
 
   --green-light: #1F513E;
   --amber-light: #2E230B;

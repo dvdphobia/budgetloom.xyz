@@ -4,6 +4,10 @@ export const site = {
   description: "Free tools for college budgets, loans, grades, and everyday money. No sign-up. Everything runs in your browser, plus printables and practical guides.",
   email: "hello@budgetloom.xyz",
   publisher: "BudgetLoom Editorial Team",
+  makerName: "BudgetLoom",
+  githubUrl: "https://github.com/dvdphobia/budgetloom.xyz",
+  xHandle: "@budgetloom",
+  xUrl: "https://x.com/budgetloom",
 };
 
 export const monetization = {

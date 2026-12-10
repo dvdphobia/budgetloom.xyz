@@ -13,6 +13,8 @@ const CATEGORY_COLORS: Record<string, { fg: string; bg: string }> = {
   lifestyle: { fg: '#8A5A00', bg: '#FDF3DC' },
   study: { fg: '#0E7490', bg: '#E3F5F9' },
   printables: { fg: '#BE185D', bg: '#FCE9F1' },
+  templates: { fg: '#7E22CE', bg: '#F3E8FF' },
+  guides: { fg: '#0F766E', bg: '#E1F5F2' },
 }
 
 export function renderOg({

@@ -15,7 +15,7 @@ export type DirectoryTool = {
   keywords: string[]
 }
 
-export type DirectoryCategory = { slug: ToolCategorySlug | 'all'; name: string }
+export type DirectoryCategory = { slug: ToolCategorySlug | 'all'; name: string; count?: number }
 
 export default function ToolDirectory({
   tools,
@@ -45,25 +45,13 @@ export default function ToolDirectory({
     }
   }, [lockedCategory, categories])
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return
-      const target = event.target as HTMLElement | null
-      if (
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.isContentEditable)
-      ) {
-        return
-      }
-      event.preventDefault()
-      document.getElementById('tool-search')?.focus()
+  const countsByCategory = useMemo(() => {
+    const map = new Map<string, number>()
+    for (const t of tools) {
+      map.set(t.category, (map.get(t.category) || 0) + 1)
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+    return map
+  }, [tools])
 
   const poolSize = lockedCategory
     ? tools.filter(tool => tool.category === lockedCategory).length
@@ -88,13 +76,13 @@ export default function ToolDirectory({
   return (
     <div className="directory" id="tools">
       <label htmlFor="tool-search" className="sr-only">
-        Search tools
+        Filter tools
       </label>
       <div className="hub-search">
         <input
           id="tool-search"
           type="search"
-          placeholder="Search GPA, rent, loans, tip, citation..."
+          placeholder="Filter tools by name or keyword (GPA, rent, loan, tip, PDF)..."
           value={query}
           autoComplete="off"
           enterKeyHint="search"
@@ -105,7 +93,7 @@ export default function ToolDirectory({
       <div className="hub-chips" role="toolbar" aria-label="Filter by category">
         {lockedCategory ? (
           <Link href="/tools" className="hub-chip">
-            All tools
+            All tools ({tools.length})
           </Link>
         ) : (
           <button
@@ -114,20 +102,21 @@ export default function ToolDirectory({
             aria-pressed={category === 'all'}
             onClick={() => setCategory('all')}
           >
-            All
+            All <span className="sb-count" style={{ marginLeft: 4 }}>{tools.length}</span>
           </button>
         )}
         {categories
           .filter(item => item.slug !== 'all')
-          .map(item =>
-            lockedCategory ? (
+          .map(item => {
+            const catCount = item.count ?? countsByCategory.get(item.slug) ?? 0
+            return lockedCategory ? (
               <Link
                 key={item.slug}
                 href={`/tools/category/${item.slug}`}
                 className={`hub-chip ${item.slug === lockedCategory ? 'is-on' : ''}`}
                 aria-current={item.slug === lockedCategory ? 'page' : undefined}
               >
-                {item.name}
+                {item.name} <span style={{ opacity: 0.8, fontFamily: 'var(--font-mono), monospace', fontSize: '0.74rem' }}>{catCount}</span>
               </Link>
             ) : (
               <button
@@ -137,33 +126,39 @@ export default function ToolDirectory({
                 aria-pressed={category === item.slug}
                 onClick={() => setCategory(item.slug)}
               >
-                {item.name}
+                {item.name} <span style={{ opacity: 0.8, fontFamily: 'var(--font-mono), monospace', fontSize: '0.74rem', marginLeft: 4 }}>{catCount}</span>
               </button>
             )
-          )}
+          })}
       </div>
 
-      <p className="hub-count" aria-live="polite">
+      <p className="hub-count" aria-live="polite" style={{ fontFamily: 'var(--font-mono), monospace', fontSize: '0.8rem' }}>
         {filtered.length === poolSize && query.trim() === ''
           ? `${poolSize} free tools`
           : `${filtered.length} of ${poolSize} tools`}
       </p>
 
       {filtered.length === 0 ? (
-        <p className="hub-empty">Nothing matches that. Try GPA, rent, loan, or tip.</p>
+        <p className="hub-empty">Nothing matches that filter. Try GPA, rent, loan, split, or PDF.</p>
       ) : (
-        <div className="tool-grid">
+        <div className="jk-compact-grid">
           {filtered.map(tool => (
-            <Link key={tool.slug} href={tool.href} className="tool-card" prefetch={false}>
-              <div className="tool-card-top">
-                <span className="tool-card-kicker" data-cat={tool.category}>
-                  <CategoryIcon category={tool.category} size={13} />
-                  {names.get(tool.category) || tool.category}
-                </span>
-                <span className="ds-badge">{kindLabel[tool.kind]}</span>
+            <Link key={tool.slug} href={tool.href} className="jk-compact-card" prefetch={false}>
+              <span className="cat-icon-sq" data-cat={tool.category} style={{ marginTop: 2 }}>
+                <CategoryIcon category={tool.category} size={13} />
+              </span>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.4rem', marginBottom: 2 }}>
+                  <CardHeading style={{ fontSize: '0.88rem', fontWeight: 700, margin: 0 }}>
+                    {tool.title}
+                  </CardHeading>
+                </div>
+                <p>{tool.summary}</p>
+                <div style={{ display: 'flex', gap: '0.35rem', marginTop: 6, flexWrap: 'wrap' }}>
+                  <span className="ds-badge">{names.get(tool.category) || tool.category}</span>
+                  <span className="ds-badge">{kindLabel[tool.kind]}</span>
+                </div>
               </div>
-              <CardHeading className="tool-card-title">{tool.title}</CardHeading>
-              <p>{tool.summary}</p>
             </Link>
           ))}
         </div>

@@ -1,21 +1,9 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import Header from '@/app/components/Header'
-import Footer from '@/app/components/Footer'
-import HeroSearch from '@/app/components/HeroSearch'
+import { AppShell } from '@/app/components/shell/AppShell'
 import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
-import { Container, Section } from '@/app/components/ds/Section'
 import { popularThisWeek } from '@/lib/popular'
 import { getCategory, getTool, kindLabel, tools } from '@/lib/tools'
-
-const searchCards = tools.map(tool => ({
-  slug: tool.slug,
-  href: tool.href,
-  title: tool.title,
-  summary: tool.summary,
-  category: tool.category,
-  keywords: tool.keywords,
-}))
 
 export default function NotFound() {
   const popular = popularThisWeek.tools
@@ -23,52 +11,44 @@ export default function NotFound() {
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
 
   return (
-    <>
-      <Header />
-      <main id="main">
-        <section className="tool-hero compact">
-          <Container>
-            <span className="eyebrow">404 · Page not found</span>
-            <h1>We couldn’t find that page.</h1>
-            <p style={{ marginBottom: 'var(--space-6)' }}>
-              The link may have moved or been typed wrong. Search all {tools.length} free tools below or jump straight to a popular calculator.
-            </p>
-            <HeroSearch tools={searchCards} />
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
-              <Link href="/tools" className="ds-btn ds-btn--primary">
-                Browse all tools <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <Link href="/blog" className="ds-btn ds-btn--ghost">
-                Read student guides
-              </Link>
-            </div>
-          </Container>
-        </section>
+    <AppShell>
+      <div className="jk-cat-hero">
+        <span className="eyebrow">404 · Page not found</span>
+        <h1>We couldn’t find that page.</h1>
+        <p style={{ marginBottom: 'var(--space-5)' }}>
+          The link may have moved or been typed wrong. Press <kbd className="sb-kbd">⌘K</kbd> to search all {tools.length} tools or jump straight to a popular calculator.
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
+          <Link href="/tools" className="ds-btn ds-btn--primary">
+            Browse all tools <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+          <Link href="/blog" className="ds-btn ds-btn--ghost">
+            Read student guides
+          </Link>
+        </div>
+      </div>
 
-        <Section>
-          <Container>
-            <div className="section-header">
-              <h2>Popular tools</h2>
-            </div>
-            <div className="tool-grid">
-              {popular.map(tool => (
-                <Link key={tool.slug} href={tool.href} className="tool-card">
-                  <div className="tool-card-top">
-                    <span className="tool-card-kicker" data-cat={tool.category}>
-                      <CategoryIcon category={tool.category} size={13} />
-                      {getCategory(tool.category)?.name}
-                    </span>
-                    <span className="ds-badge">{kindLabel[tool.kind]}</span>
-                  </div>
-                  <h3>{tool.title}</h3>
-                  <p>{tool.summary}</p>
-                </Link>
-              ))}
-            </div>
-          </Container>
-        </Section>
-      </main>
-      <Footer />
-    </>
+      <section aria-labelledby="not-found-popular">
+        <div className="jk-sec-head">
+          <h2 id="not-found-popular">Popular tools</h2>
+        </div>
+        <div className="jk-compact-grid">
+          {popular.map(tool => (
+            <Link key={tool.slug} href={tool.href} className="jk-compact-card">
+              <span className="cat-icon-sq" data-cat={tool.category} style={{ marginTop: 2 }}>
+                <CategoryIcon category={tool.category} size={13} />
+              </span>
+              <div>
+                <h3>{tool.title}</h3>
+                <p>{tool.summary}</p>
+                <span className="ds-badge" style={{ marginTop: 6 }}>
+                  {getCategory(tool.category)?.name} · {kindLabel[tool.kind]}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </AppShell>
   )
 }

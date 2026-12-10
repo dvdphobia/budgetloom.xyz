@@ -82,6 +82,10 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           ? 'printable-meal-planner'
           : 'monthly-budget')
   const primaryTool = getTool(defaultToolSlug) || null
+  const matchingTools = (post.tools?.length ? post.tools : [defaultToolSlug])
+    .map(toolSlug => getTool(toolSlug))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
+    .slice(0, 2)
 
   const affiliateCard =
     post.affiliate === 'mealPrepContainers'
@@ -131,6 +135,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         storyCardHref={`/share-card?kind=post&slug=${post.slug}`}
         tocItems={tocItems}
         primaryTool={primaryTool}
+        matchingTools={matchingTools}
         relatedPosts={relatedPosts}
         afterBody={
           <>

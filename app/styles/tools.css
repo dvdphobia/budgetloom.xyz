@@ -225,6 +225,8 @@
 .tool-card-kicker[data-cat="everyday"] { color: var(--cat-everyday-fg); background: var(--cat-everyday-bg); }
 .tool-card-kicker[data-cat="study"] { color: var(--cat-study-fg); background: var(--cat-study-bg); }
 .tool-card-kicker[data-cat="printables"] { color: var(--cat-printables-fg); background: var(--cat-printables-bg); }
+.tool-card-kicker[data-cat="templates"] { color: var(--cat-templates-fg); background: var(--cat-templates-bg); }
+.tool-card-kicker[data-cat="guides"] { color: var(--cat-guides-fg); background: var(--cat-guides-bg); }
 
 .tool-card-title,
 .tool-card h2,

@@ -234,7 +234,7 @@
   color: var(--primary);
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1240px) {
   .article-grid-layout {
     grid-template-columns: 1fr;
   }

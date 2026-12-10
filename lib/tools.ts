@@ -1,4 +1,12 @@
-export type ToolCategorySlug = 'budget' | 'debt' | 'savings' | 'school' | 'everyday' | 'study' | 'printables'
+export type ToolCategorySlug =
+  | 'budget'
+  | 'savings'
+  | 'debt'
+  | 'school'
+  | 'study'
+  | 'everyday'
+  | 'printables'
+  | 'templates'
 
 export type ToolKind = 'calculator' | 'printable' | 'worksheet' | 'timer' | 'text'
 
@@ -23,13 +31,14 @@ export type ToolDefinition = {
 }
 
 export const toolCategories: { slug: ToolCategorySlug; name: string; description: string }[] = [
-  { slug: 'budget', name: 'Budget', description: 'Plan take-home pay, rent, and the subscriptions that quietly add up.' },
-  { slug: 'debt', name: 'Debt', description: 'Estimate student loan, credit card, snowball, and avalanche payoff timelines.' },
-  { slug: 'savings', name: 'Savings', description: 'Set a savings goal, test compound growth, and size an emergency fund.' },
-  { slug: 'school', name: 'School', description: 'GPA, the final exam score you still need, and a basic APA or MLA citation.' },
-  { slug: 'everyday', name: 'Everyday', description: 'Tips, roommate bills, hourly pay, discounts, percentages, and currency planning rates.' },
+  { slug: 'budget', name: 'Money & Budget', description: 'Plan take-home pay, rent, and the subscriptions that quietly add up.' },
+  { slug: 'savings', name: 'Saving', description: 'Set a savings goal, test compound growth, and size an emergency fund.' },
+  { slug: 'debt', name: 'Loans & Debt', description: 'Estimate student loan, credit card, snowball, and avalanche payoff timelines.' },
+  { slug: 'school', name: 'Grades & GPA', description: 'GPA, the final exam score you still need, and a basic APA or MLA citation.' },
   { slug: 'study', name: 'Study', description: 'A pomodoro timer and a word counter for assignments. Both stay on your device.' },
-  { slug: 'printables', name: 'Printables', description: 'Interactive in-browser printable editors with live preview and instant PDF, PNG, and CSV export.' },
+  { slug: 'everyday', name: 'Bills & Roommates', description: 'Split roommate bills, calculate tips, check hourly pay, and run quick everyday math.' },
+  { slug: 'printables', name: 'Printables', description: 'Interactive in-browser printable planners with live preview and instant PDF, PNG, and CSV export.' },
+  { slug: 'templates', name: 'Templates', description: 'Fillable monthly budget templates, worksheets, and live spreadsheets you can export.' },
 ]
 
 const planning = 'These figures are planning estimates. They are not financial, tax, or academic advice.'
@@ -556,7 +565,7 @@ export const tools: ToolDefinition[] = [
     seoTitle: 'Free Printable Budget Template Editor: Monthly 50/30/20 PDF & PNG',
     description: 'Customize a free monthly budget template with take-home income, 50/30/20 or custom splits, and instant PDF, PNG, or CSV export.',
     summary: 'Customize a 50/30/20 monthly budget sheet and export PDF, PNG, or CSV.',
-    category: 'printables',
+    category: 'templates',
     kind: 'printable',
     keywords: ['pdf', 'printable', 'budget template', '50/30/20', 'editor', 'png'],
     builtHere: false,
@@ -572,7 +581,7 @@ export const tools: ToolDefinition[] = [
     seoTitle: 'Free Monthly Budget Worksheet Editor (Fillable PDF, PNG & CSV)',
     description: 'Fill out and customize a monthly budget worksheet with planned vs actual columns, due dates, auto-totals, and PDF/PNG/CSV export.',
     summary: 'Fillable monthly worksheet with auto-totals and PDF/CSV export.',
-    category: 'printables',
+    category: 'templates',
     kind: 'worksheet',
     keywords: ['worksheet', 'printable', 'fillable', 'example budget', 'pdf'],
     builtHere: false,
@@ -588,7 +597,7 @@ export const tools: ToolDefinition[] = [
     seoTitle: 'Free Budget Spreadsheet Builder: Live Monthly Editor, CSV & PDF',
     description: 'Edit a monthly budget spreadsheet live in the browser with planned, actual, and variance columns, then export CSV, PDF, or PNG.',
     summary: 'Live monthly budget spreadsheet with CSV, PDF, and PNG export.',
-    category: 'printables',
+    category: 'templates',
     kind: 'worksheet',
     keywords: ['spreadsheet', 'csv', 'excel', 'google sheets', 'editor'],
     builtHere: false,

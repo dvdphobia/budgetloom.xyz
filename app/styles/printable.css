@@ -678,7 +678,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1180px) {
   .pe-workspace {
     grid-template-columns: 1fr;
   }
@@ -709,6 +709,10 @@
 }
 
 @media print {
+  .app-sidebar,
+  .mobile-topbar,
+  .app-drawer-backdrop,
+  .jk-footer,
   .site-header,
   .site-footer,
   .ad-placement,
@@ -726,6 +730,13 @@
   .pe-preview-head,
   .pe-below-editor {
     display: none !important;
+  }
+  .app-main-wrap {
+    margin-left: 0 !important;
+  }
+  .app-main-inner {
+    max-width: none !important;
+    padding: 0 !important;
   }
   body {
     color: #000000;

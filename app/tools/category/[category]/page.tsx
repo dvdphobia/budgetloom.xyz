@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import Header from '@/app/components/Header'
-import Footer from '@/app/components/Footer'
+import { ArrowRight } from 'lucide-react'
+import { AppShell } from '@/app/components/shell/AppShell'
+import { ToolMiniPreview } from '@/app/components/shell/ToolMiniPreview'
 import ToolDirectory from '@/app/components/ToolDirectory'
 import { Breadcrumbs } from '@/app/components/ds/Breadcrumbs'
 import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
-import { Container, Section } from '@/app/components/ds/Section'
 import { site } from '@/lib/config'
-import { buildMetadata } from '@/lib/seo'
+import { featuredByCategory } from '@/lib/popular'
 import { getPostsForCategory } from '@/lib/posts'
+import { buildMetadata } from '@/lib/seo'
 import {
   getCategory,
   toolCategories,
@@ -26,41 +27,38 @@ export function generateStaticParams() {
 
 export const dynamicParams = false
 
-const categoryCopy: Record<ToolCategorySlug, { intro: string; postCategories: string[] }> = {
+const categoryCopy: Record<ToolCategorySlug, { intro: string }> = {
   budget: {
     intro:
       'Build a paycheck-by-paycheck spending plan, sanity-check apartment rent against take-home income, and catch recurring subscriptions before they drain your checking account.',
-    postCategories: ['Budgeting'],
-  },
-  debt: {
-    intro:
-      'Model federal or private student loan payoff timelines, compare credit card interest costs, and test debt snowball versus avalanche strategies side by side.',
-    postCategories: ['Debt', 'Budgeting'],
   },
   savings: {
     intro:
       'Pick a realistic emergency fund target, break down monthly or 30-day savings milestones, and see how consistent small deposits compound over time.',
-    postCategories: ['Savings', 'Saving'],
+  },
+  debt: {
+    intro:
+      'Model federal or private student loan payoff timelines, compare credit card interest costs, and test debt snowball versus avalanche strategies side by side.',
   },
   school: {
     intro:
       'Calculate weighted semester and cumulative GPA, find out the exact score needed on a final exam, and format clean APA or MLA reference drafts.',
-    postCategories: ['School', 'Budgeting'],
-  },
-  everyday: {
-    intro:
-      'Split rent and groceries fairly with roommates, check what an hourly campus job pays per month, convert travel currencies, and run quick discount or tip math.',
-    postCategories: ['Food', 'Lifestyle', 'Budgeting'],
   },
   study: {
     intro:
       'Run focused Pomodoro study intervals with scheduled breaks or check essay word, character, and estimated reading counts right inside your browser.',
-    postCategories: ['School', 'Lifestyle'],
+  },
+  everyday: {
+    intro:
+      'Split rent and groceries fairly with roommates, check what an hourly campus job pays per month, convert travel currencies, and run quick discount or tip math.',
   },
   printables: {
     intro:
       'Customize monthly budgets, savings challenges, weekly meal planners, and debt trackers live in your browser, then export clean Letter or A4 PDFs, PNGs, or CSV spreadsheets.',
-    postCategories: ['Budgeting', 'Savings', 'Food'],
+  },
+  templates: {
+    intro:
+      'Edit fillable 50/30/20 monthly templates, planned-vs-actual worksheets, and live spreadsheets right in your browser with instant PDF, PNG, or CSV export.',
   },
 }
 
@@ -91,7 +89,14 @@ export default async function CategoryPage({
   const category = getCategory(slug)
   if (!category) notFound()
 
+  const catIndex = toolCategories.findIndex(c => c.slug === category.slug)
+  const catNumber = String(Math.max(0, catIndex) + 1).padStart(2, '0')
   const catTools = toolsInCategory(category.slug)
+  const featuredSlugs = featuredByCategory[category.slug] || []
+  const featuredTools = featuredSlugs
+    .map(s => catTools.find(t => t.slug === s))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
+
   const cards = tools.map(tool => ({
     slug: tool.slug,
     href: tool.href,
@@ -119,85 +124,113 @@ export default async function CategoryPage({
   }
 
   return (
-    <>
-      <Header />
-      <main id="main">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }}
+    <AppShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }}
+      />
+
+      <div className="jk-cat-hero">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Tools', href: '/tools' },
+            { label: category.name },
+          ]}
         />
-        <section className="tool-hero compact">
-          <Container>
-            <Breadcrumbs
-              items={[
-                { label: 'Home', href: '/' },
-                { label: 'Tools', href: '/tools' },
-                { label: category.name },
-              ]}
-            />
-            <span className={`ds-chip ds-chip--${category.slug}`}>
-              <CategoryIcon category={category.slug} size={14} />
-              <span>{category.name}</span>
-            </span>
-            <h1>{category.name} tools</h1>
-            <p>{category.description}</p>
-            <p style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-base)' }}>
-              {meta.intro}
-            </p>
-          </Container>
-        </section>
 
-        <Section>
-          <Container>
-            <ToolDirectory
-              tools={cards}
-              categories={toolCategories.map(item => ({
-                slug: item.slug,
-                name: item.name,
-              }))}
-              lockedCategory={category.slug as ToolCategorySlug}
-              headingLevel="h2"
-            />
-          </Container>
-        </Section>
+        <div className="jk-cat-eyebrow" style={{ marginTop: 4 }}>
+          <span className="jk-cat-num">{catNumber}</span>
+          <span className="cat-icon-sq" data-cat={category.slug}>
+            <CategoryIcon category={category.slug} size={13} />
+          </span>
+          <span className="jk-cat-tag">Category</span>
+        </div>
 
-        {relatedGuides.length > 0 ? (
-          <Section tinted>
-            <Container>
-              <div className="section-header">
-                <div>
-                  <span className="eyebrow">Step-by-step guides</span>
-                  <h2>Related student guides</h2>
+        <h1>{category.name} tools</h1>
+        <p>{meta.intro}</p>
+
+        <div className="jk-status-row" style={{ marginTop: '0.85rem' }}>
+          <span className="jk-count-pill">{catTools.length} tools</span>
+          <span className="jk-local-pill">
+            <span className="jk-dot" aria-hidden="true" />
+            <span>Everything runs locally</span>
+          </span>
+        </div>
+      </div>
+
+      {featuredTools.length > 0 ? (
+        <section style={{ marginBottom: '2rem' }} aria-labelledby="cat-featured-heading">
+          <div className="jk-sec-head">
+            <h2 id="cat-featured-heading">Featured in {category.name}</h2>
+          </div>
+          <div className="jk-featured-grid">
+            {featuredTools.map(tool => (
+              <Link key={tool.slug} href={tool.href} className="jk-bento-card" prefetch={false}>
+                <div className="jk-preview-stage">
+                  <ToolMiniPreview slug={tool.slug} category={tool.category} />
                 </div>
-                <Link href="/blog" className="ds-btn ds-btn--ghost ds-btn--sm">
-                  All guides
-                </Link>
-              </div>
-              <div className="grid">
-                {relatedGuides.map(post => (
-                  <Link href={`/blog/${post.slug}`} className="card" key={post.slug}>
-                    <div className="guide-cover" data-cat={post.category.toLowerCase()}>
-                      <span
-                        className={`ds-chip ds-chip--${post.category.toLowerCase().replace(/\s+/g, '-')}`}
-                      >
-                        {post.category}
-                      </span>
-                    </div>
-                    <div className="card-body">
-                      <h3>{post.title}</h3>
-                      <p>{post.description}</p>
-                      <div className="card-meta">
-                        <span>{post.readTime} read</span>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </Container>
-          </Section>
-        ) : null}
-      </main>
-      <Footer />
-    </>
+                <div className="jk-bento-body">
+                  <div className="jk-bento-title-row">
+                    <span className="cat-icon-sq" data-cat={tool.category}>
+                      <CategoryIcon category={tool.category} size={13} />
+                    </span>
+                    <h3>{tool.title}</h3>
+                  </div>
+                  <p>{tool.summary}</p>
+                  <div className="jk-bento-foot">
+                    <span>Open tool</span>
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="cat-all-tools-heading">
+        <div className="jk-sec-head">
+          <h2 id="cat-all-tools-heading">All {category.name} tools</h2>
+        </div>
+        <ToolDirectory
+          tools={cards}
+          categories={toolCategories.map(item => ({
+            slug: item.slug,
+            name: item.name,
+            count: toolsInCategory(item.slug).length,
+          }))}
+          lockedCategory={category.slug as ToolCategorySlug}
+          headingLevel="h3"
+        />
+      </section>
+
+      {relatedGuides.length > 0 ? (
+        <section className="related-tools" aria-labelledby="cat-guides-heading">
+          <div className="jk-sec-head">
+            <h2 id="cat-guides-heading">Related student guides</h2>
+            <Link href="/blog" className="jk-all-link">
+              All guides <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="jk-compact-grid">
+            {relatedGuides.map(post => (
+              <Link href={`/blog/${post.slug}`} className="jk-compact-card" key={post.slug} prefetch={false}>
+                <span className="cat-icon-sq" data-cat="guides" style={{ marginTop: 2 }}>
+                  <CategoryIcon category={post.category} size={13} />
+                </span>
+                <div>
+                  <h3>{post.title}</h3>
+                  <p>{post.description}</p>
+                  <span className="ds-badge" style={{ marginTop: 6 }}>
+                    {post.category} · {post.readTime} read
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </AppShell>
   )
 }
