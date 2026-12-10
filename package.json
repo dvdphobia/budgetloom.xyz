@@ -10,7 +10,10 @@
     "indexnow": "node scripts/submit-indexnow.mjs",
     "generate:printables": "node scripts/generate-printables.mjs",
     "prebuild": "node scripts/generate-printables.mjs",
-    "predev": "node scripts/generate-printables.mjs"
+    "predev": "node scripts/generate-printables.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "lighthouse": "node scripts/run-lighthouse.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
