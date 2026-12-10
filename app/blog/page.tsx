@@ -4,12 +4,13 @@ import Link from 'next/link'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { CardCover, Icon } from '../components/Icons'
 import { getVisiblePosts } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Money Guides',
   description: 'Free guides on budgeting, saving money, meal planning, debt payoff, and no-spend challenges.',
-  alternates: { canonical: 'https://budgetloom.xyz/blog' },
-}
+  path: '/blog',
+})
 
 const categoryIcons: Record<string, { label: string, cat: string }> = {
   'Savings': { label: 'Savings', cat: 'savings' },

@@ -1,12 +1,13 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Breadcrumbs from '../components/Breadcrumbs'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Privacy Policy',
   description: 'Privacy policy for BudgetLoom.',
-  alternates: { canonical: 'https://budgetloom.xyz/privacy' },
-}
+  path: '/privacy',
+})
 
 export default function Privacy() {
   return (

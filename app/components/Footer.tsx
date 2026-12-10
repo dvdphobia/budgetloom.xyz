@@ -30,6 +30,7 @@ export default function Footer() {
             <Link href="/blog#budgeting">Budgeting</Link>
             <Link href="/blog#food">Food</Link>
             <Link href="/blog#debt">Debt</Link>
+            <Link href="/blog#lifestyle">Lifestyle</Link>
             <Link href="/printables">Printables</Link>
             <Link href="/free-budget-template">Budget Template</Link>
             <Link href="/budget-calculator">Budget Calculator</Link>

@@ -5,13 +5,17 @@ import Footer from '../components/Footer'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { Icon, PrintablePreview } from '../components/Icons'
 import { site } from '@/lib/config'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Free Budget Template: Printable Monthly Budget PDF',
   description: 'Download a free printable budget template with a monthly budget worksheet, expense tracker, savings tracker, and debt payoff sheet.',
-  alternates: { canonical: `${site.url}/free-budget-template` },
-  openGraph: { title: 'Free Budget Template and Monthly Budget Worksheet', description: 'Plan income, expenses, savings, and debt with this free printable budget template.', url: `${site.url}/free-budget-template`, type: 'website' },
-}
+  path: '/free-budget-template',
+  openGraph: {
+    title: 'Free Budget Template and Monthly Budget Worksheet',
+    description: 'Plan income, expenses, savings, and debt with this free printable budget template.',
+  },
+})
 
 const faqs = [
   ['Is the budget template really free?', 'Yes. The PDF is free to download and no email address is required.'],

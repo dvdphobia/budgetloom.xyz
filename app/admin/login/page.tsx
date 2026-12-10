@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/app/components/ui/button'
 import { Input } from '@/app/components/ui/input'
 import { Label } from '@/app/components/ui/label'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/app/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader } from '@/app/components/ui/card'
 
 export default function AdminLoginPage() {
   const [username, setUsername] = useState('')
@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center admin-shell" style={{ background: '#0c1a1e' }}>
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">BudgetLoom Admin</CardTitle>
+          <h1 className="text-2xl font-semibold leading-none tracking-tight">BudgetLoom Admin</h1>
           <CardDescription>Sign in to manage your site</CardDescription>
         </CardHeader>
         <CardContent>

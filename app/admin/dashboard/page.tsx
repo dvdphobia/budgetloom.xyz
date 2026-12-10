@@ -50,7 +50,7 @@ export default function OverviewPage() {
     <div className="space-y-12 max-w-4xl">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-semibold">Dashboard</h1>
+        <h2 className="text-3xl font-semibold">Dashboard</h2>
         <p className="text-sm text-muted-foreground mt-1">Manage content and site settings</p>
       </div>
 

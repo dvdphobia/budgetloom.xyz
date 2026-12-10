@@ -5,8 +5,17 @@ import Footer from '../components/Footer'
 import Breadcrumbs from '../components/Breadcrumbs'
 import BudgetCalculator from '../components/BudgetCalculator'
 import { site } from '@/lib/config'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Free Budget Calculator: Plan Your Monthly Spending', description: 'Use this free monthly budget calculator to compare income, needs, wants, savings, and debt payments using a flexible 50/30/20 starting point.', alternates: { canonical: `${site.url}/budget-calculator` }, openGraph: { title: 'Free Monthly Budget Calculator', description: 'Calculate a realistic monthly budget from your take-home income.', url: `${site.url}/budget-calculator`, type: 'website' } }
+export const metadata: Metadata = pageMetadata({
+  title: 'Free Budget Calculator: Plan Your Monthly Spending',
+  description: 'Use this free monthly budget calculator to compare income, needs, wants, savings, and debt payments using a flexible 50/30/20 starting point.',
+  path: '/budget-calculator',
+  openGraph: {
+    title: 'Free Monthly Budget Calculator',
+    description: 'Calculate a realistic monthly budget from your take-home income.',
+  },
+})
 
 export default function BudgetCalculatorPage() {
   const schema = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'BudgetLoom Monthly Budget Calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Any', url: `${site.url}/budget-calculator`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }

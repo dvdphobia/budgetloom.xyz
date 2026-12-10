@@ -2,6 +2,43 @@ import { Pool } from 'pg'
 
 let pool: Pool | null = null
 
+// pg v8 treats require/prefer/verify-ca like verify-full. pg v9 will weaken
+// those modes, so spell verify-full out. Never reserialize the connection
+// string: that can change credential encoding.
+export function normalizePostgresConnectionString(connectionString: string): string {
+  const queryIndex = connectionString.indexOf('?')
+  if (queryIndex === -1) return connectionString
+
+  const base = connectionString.slice(0, queryIndex)
+  const parts = connectionString.slice(queryIndex + 1).split('&').map(part => {
+    const eq = part.indexOf('=')
+    const key = (eq === -1 ? part : part.slice(0, eq)).toLowerCase()
+    const rawValue = eq === -1 ? '' : part.slice(eq + 1)
+    let value = rawValue
+    try {
+      value = decodeURIComponent(rawValue.replace(/\+/g, '%2B'))
+    } catch {
+      value = rawValue
+    }
+
+    if (key === 'sslmode') {
+      const mode = value.toLowerCase()
+      if (process.env.NODE_ENV === 'production' && (mode === 'disable' || mode === 'allow' || mode === 'no-verify')) {
+        throw new Error('Insecure PostgreSQL SSL configuration')
+      }
+      if (mode === 'require' || mode === 'prefer' || mode === 'verify-ca') return 'sslmode=verify-full'
+    }
+
+    if (key === 'ssl' && process.env.NODE_ENV === 'production' && (value === '0' || value.toLowerCase() === 'false')) {
+      throw new Error('Insecure PostgreSQL SSL configuration')
+    }
+
+    return part
+  })
+
+  return `${base}?${parts.join('&')}`
+}
+
 function getPool(): Pool {
   if (pool) return pool
 
@@ -19,26 +56,13 @@ function getPool(): Pool {
     throw new Error('No database connection string found. Set POSTGRES_URL in Vercel environment variables.')
   }
 
-  // pg v8 interprets 'require'/'prefer'/'verify-ca' as 'verify-full', but
-  // pg v9 will adopt weaker libpq semantics for those modes. Preserve strict
-  // certificate and hostname verification explicitly for managed DB URLs.
-  const url = new URL(connectionString)
-  const sslMode = url.searchParams.get('sslmode')?.toLowerCase()
-  if (sslMode === 'require' || sslMode === 'prefer' || sslMode === 'verify-ca') {
-    url.searchParams.set('sslmode', 'verify-full')
-  }
-
-  // Connection-string SSL options override the Pool's ssl object in node-postgres.
-  // Do not let a deployed URL silently disable TLS or certificate verification.
-  if (process.env.NODE_ENV === 'production' && (
-    ['disable', 'allow', 'no-verify'].includes(sslMode || '') ||
-    ['0', 'false'].includes(url.searchParams.get('ssl')?.toLowerCase() || '')
-  )) {
-    throw new Error('Insecure PostgreSQL SSL configuration')
-  }
+  // Rewrite only the sslmode query parameter. Parsing the whole URL with
+  // `new URL()` re-encodes the userinfo and can break passwords that contain
+  // reserved characters, which takes every database-backed page down.
+  const normalized = normalizePostgresConnectionString(connectionString)
 
   pool = new Pool({
-    connectionString: url.toString(),
+    connectionString: normalized,
     ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: true } : undefined,
     max: 10,
     idleTimeoutMillis: 30000,

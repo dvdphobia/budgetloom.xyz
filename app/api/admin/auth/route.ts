@@ -1,7 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { query } from '@/lib/db'
 import bcrypt from 'bcryptjs'
-import { signToken } from '@/lib/auth'
+import { signToken, verifyToken } from '@/lib/auth'
+
+export const dynamic = 'force-dynamic'
+
+const noStore = { 'Cache-Control': 'no-store' }
+
+// The dashboard uses this to check the existing session. POST is login only.
+export async function GET(request: NextRequest) {
+  try {
+    const authenticated = await verifyToken(request)
+    if (!authenticated) return NextResponse.json({ authenticated: false }, { status: 401, headers: noStore })
+    return NextResponse.json({ authenticated: true }, { headers: noStore })
+  } catch {
+    return NextResponse.json({ authenticated: false }, { status: 401, headers: noStore })
+  }
+}
 
 // Edge / WAF rate limiting is still required for public login traffic.
 export async function POST(request: NextRequest) {

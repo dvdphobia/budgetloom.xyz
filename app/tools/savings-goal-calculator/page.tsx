@@ -4,12 +4,13 @@ import Header from '@/app/components/Header'
 import Footer from '@/app/components/Footer'
 import Breadcrumbs from '@/app/components/Breadcrumbs'
 import SavingsGoalCalculator from '@/app/components/SavingsGoalCalculator'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
- title: 'Free Savings Goal Calculator: Monthly Savings Plan',
- description: 'Calculate monthly savings contributions toward a personal goal with a free downloadable savings schedule.',
- alternates:{canonical:'https://budgetloom.xyz/tools/savings-goal-calculator'}
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'Free Savings Goal Calculator: Monthly Savings Plan',
+  description: 'Calculate monthly savings contributions toward a personal goal with a free downloadable savings schedule.',
+  path: '/tools/savings-goal-calculator',
+})
 export default function Page() {
  return <><Header/><main id="main"><section className="tool-hero compact"><div className="container narrow">
   <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Savings goal calculator'}]}/>

@@ -22,17 +22,26 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname()
 
   useEffect(() => {
-    fetch('/api/admin/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) })
-      .then(res => setAuthed(res.status !== 401 ? true : false))
-      .catch(() => setAuthed(false))
+    let cancelled = false
+    fetch('/api/admin/auth')
+      .then(res => {
+        if (!cancelled) setAuthed(res.ok)
+      })
+      .catch(() => {
+        if (!cancelled) setAuthed(false)
+      })
+    return () => { cancelled = true }
   }, [])
+
+  useEffect(() => {
+    if (authed === false) router.push('/admin/login')
+  }, [authed, router])
 
   if (authed === null) {
     return <div className="min-h-screen flex items-center justify-center text-white" style={{ background: '#0c1a1e' }}>Loading...</div>
   }
 
   if (!authed) {
-    router.push('/admin/login')
     return null
   }
 
