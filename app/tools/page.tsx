@@ -35,7 +35,7 @@ export default function ToolsIndexPage() {
       <main id="main" className="container hub-wrap section">
         <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools' }]} />
         <h1 className="article-title">All free tools</h1>
-        <p className="article-sub">Search the full list. Every calculator runs in your browser, and the printables stay free to download.</p>
+        <p className="article-sub">Search the full list. Every calculator and printable editor runs in your browser with instant PDF, PNG, and CSV export.</p>
         <ToolDirectory
           tools={cards}
           categories={toolCategories.map(category => ({ slug: category.slug, name: category.name }))}
