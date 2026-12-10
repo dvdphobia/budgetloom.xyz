@@ -1,13 +1,94 @@
 import type { Post } from './types'
 
 const post: Post = {
-  slug: "save-money-on-utilities",
-  title: "12 Easy Ways to Save Money on Utilities",
-  description: "Cut your electric, water, and gas bills 20-30% with simple changes. LED bulbs, cold water washing, smart thermostats, phantom power, and free energy audits.",
-  date: "2026-07-14",
-  category: "Savings",
-  readTime: "7 min",
-  content: "## Utilities are silent budget killers\n\nUtilities are the bills you pay without thinking. They show up every month, auto-deduct from your account, and you never look at the amount.\n\nThe average household spends $300-500/month on utilities — electricity, water, gas, internet, and phone. Most people can cut that by 20-30% with changes that do not affect comfort. That is $600-1,800/year.\n\nUnlike groceries, where you see every purchase, utility savings are invisible. You do not see the $15 you saved by washing in cold water. You just see a slightly lower bill. This is why most people never optimize utilities — the savings are real but not obvious.\n\nHere are 12 changes that actually work, organized from easiest to most impactful.\n\n## Quick wins (free, do today)\n\n### 1. Switch to LED bulbs\n\nLED bulbs use 75% less energy than incandescent and last 10-25x longer. A single LED bulb saves $5-10/year. If your home has 20 bulbs, that is $100-200/year.\n\nThe upfront cost is $2-5 per bulb. They pay for themselves in 2-3 months.\n\n### 2. Unplug devices you are not using\n\n\"Phantom power\" or \"vampire draw\" is the electricity devices consume when plugged in but turned off. TVs, chargers, computers, microwaves, coffee makers — anything with a standby light or clock draws power 24/7.\n\nPhantom power costs the average household $100-200/year. Plug devices into power strips and turn the strip off when not in use. Or just unplug devices you use less than daily.\n\n### 3. Lower your water heater temperature\n\nMost water heaters are set to 140F by default. Lowering to 120F saves 4-22% on water heating costs with no noticeable difference in shower temperature. It also prevents scalding.\n\nThis takes 2 minutes. Find the dial on your water heater (usually a knob on the side) and turn it down one notch.\n\n### 4. Wash clothes in cold water\n\nHeating water is 90% of a washing machine's energy use. Cold water cleans most clothes just as well. Switch to cold water for all loads except heavily soiled items.\n\nIf you do 4 loads per week, this saves $50-100/year.\n\n## Weekly habits (small effort, big savings)\n\n### 5. Take shorter showers\n\nEvery minute in the shower uses 2.5 gallons of water and the energy to heat it. Cutting your shower from 15 to 8 minutes saves 17.5 gallons per shower. For a family of 4, that is 2,500+ gallons per month.\n\nSet a timer. Most phones have one. Aim for 5-8 minutes.\n\n### 6. Run the dishwasher only when full\n\nA full dishwasher uses less water than washing the same dishes by hand. But running a half-empty dishwasher wastes the same amount of water and energy as a full load.\n\nWait until it is full. If you have 3 plates and need one, wash it by hand. Do not run the machine for 3 plates.\n\n### 7. Air dry clothes when possible\n\nDryers are one of the biggest energy hogs in your home. A single dryer cycle uses 3-6 kWh — about $0.50-1.00 per load. If you do 5 loads per week, that is $130-260/year.\n\nHang clothes on a drying rack or outdoor line. It takes 10 minutes to hang and clothes last longer without dryer heat damage.\n\n## Bigger changes (require some investment, pay off in months)\n\n### 8. Use a programmable thermostat\n\nMore than half of your utility bill goes to heating and cooling. A programmable thermostat lets you set different temperatures for when you are home, asleep, and away.\n\nSet it 5-7 degrees lower in winter when you are at work or asleep. Set it 5-7 degrees higher in summer. This saves 10-15% on heating and cooling costs — $100-300/year for most homes.\n\nA basic programmable thermostat costs $25-50. Smart thermostats (Nest, Ecobee) cost $100-250 but learn your patterns and save more.\n\n### 9. Seal windows and doors\n\nDrafts around windows and doors waste 10-20% of your heating and cooling. You are paying to heat or cool the outside.\n\nBuy weather stripping ($5-15 at any hardware store) and seal gaps around doors and windows. For windows you do not open in winter, use window film ($10-20 for a whole house kit). This is a one-time 1-hour project that saves $100-300/year.\n\n### 10. Use ceiling fans instead of AC when possible\n\nCeiling fans use 1-5% of the electricity an AC unit uses. They do not lower the room temperature, but they make you feel 4-6 degrees cooler due to wind chill.\n\nRun the fan counterclockwise in summer (pushes air down, creates breeze). Run clockwise in winter (pulls air up, circulates warm air). Turn fans off when you leave the room — fans cool people, not rooms.\n\n## Long-term strategies\n\n### 11. Compare providers\n\nIn some states and countries, you can choose your electricity or gas provider. If you live in a deregulated market, compare rates annually. Switching providers can save 10-20% with no change to your service.\n\nSearch \"energy choice\" or \"compare electricity rates\" plus your location. Even if you cannot choose your provider, you can often choose a different rate plan (time-of-use vs flat rate) that saves money if you shift usage to off-peak hours.\n\n### 12. Request a free energy audit\n\nMany utility companies offer free home energy audits. A technician comes to your home, checks insulation, windows, appliances, and heating/cooling systems, and gives you a list of recommendations specific to your home.\n\nSome utilities even provide free LED bulbs, showerheads, or smart strips as part of the audit. Contact your utility company and ask. The audit is free and the recommendations can save hundreds per year.\n\n## How much can you save?\n\n| Change | Annual Savings | Effort |\n|---|---|---|\n| LED bulbs (20 bulbs) | $100-200 | 30 min, one time |\n| Unplug phantom devices | $100-200 | 5 min per day |\n| Lower water heater to 120F | $20-60 | 2 min, one time |\n| Cold water washing | $50-100 | 0 (just switch settings) |\n| Shorter showers (family of 4) | $80-150 | Daily habit |\n| Programmable thermostat | $100-300 | 1 hour setup |\n| Weather stripping | $100-300 | 1 hour, one time |\n| Air dry clothes | $130-260 | 10 min per load |\n\nUsing 5-7 of these saves most households $400-800/year. All 12 together can save $600-1,500/year.\n\n## Track your savings\n\nUse a monthly expense tracker to compare your utility bills month to month. Seeing the numbers drop is motivating. When you can see that your electric bill went from $180 to $130, the changes feel worth it.\n\nDownload the Budget Starter Bundle for a free expense tracker and monthly budget worksheet.",
+  slug: 'save-money-on-utilities',
+  title: 'How to Lower Electric, Water & Wi-Fi Bills in a Student Apartment',
+  seoTitle: 'Save Money on Student Apartment Utilities',
+  description:
+    'Practical ways college roommates can trim electric, heating, cooling, water, and internet bills—plus how to split utilities fairly every month.',
+  date: '2026-07-14',
+  updated: '2026-12-10',
+  keyword: 'save money on apartment utilities',
+  intent: 'informational / how-to',
+  category: 'Campus life',
+  readTime: '',
+  tools: ['split-the-bill', 'rent-affordability'],
+  content: `Moving into your first off-campus apartment often brings a surprise right after move-in: rent was only the base price. Electric, gas, water, and Wi-Fi can easily add $70 to $140 per roommate unless you build smart habits and split bills cleanly from week one.
+
+[[tool:split-the-bill]]
+
+## 1. Control heating and cooling—your biggest utility lever
+
+According to the U.S. Department of Energy (Energy Saver), heating and cooling typically account for the largest share of a home's utility bill. You do not need an expensive smart thermostat to keep that cost under control:
+
+- Set the thermostat a few degrees cooler in winter when everyone is on campus or asleep (layering a hoodie indoors beats heating an empty apartment all afternoon).
+- Set cooling a few degrees warmer in summer when the apartment is empty, and run ceiling or box fans only in rooms you are actually sitting in.
+- Close blinds on sun-facing windows during hot afternoons, and open them on sunny winter mornings for free warmth.
+- Check that furniture or heavy curtains are not blocking vents or baseboard heaters.
+
+## 2. Cut "always-on" plug and lighting waste
+
+A shared four-bedroom apartment often runs four monitors, game consoles, TVs, speakers, and coffee makers simultaneously:
+
+- Put desk monitors, printers, and TV/console setups on simple power strips you flip off before leaving for weekend trips or break.
+- Swap burnt-out hallway or kitchen bulbs to inexpensive LEDs if the landlord left older bulbs installed.
+- Turn off lights when leaving shared kitchens and bathrooms—it sounds basic until four roommates leave six lights burning overnight.
+
+## 3. Trim laundry, hot water, and dish costs
+
+Water heating is another major energy user in most apartments. Three effortless apartment habits lower both electric/gas and water bills simultaneously:
+
+- Wash everyday clothes on the **cold water** setting (modern detergents clean great in cold water and shrink fewer shirts).
+- Run full dishwasher and washing machine loads instead of three tiny cycles a week—and clean the dryer lint trap every load so clothes dry in one cycle instead of two.
+- Report dripping faucets or constantly running toilet flappers to maintenance immediately; a silent running toilet wastes hundreds of gallons and inflates shared water bills fast.
+
+## 4. Stop overpaying for apartment Wi-Fi
+
+Internet providers love pitching "gigabit pro" plans to four college students, even though standard 100–300 Mbps plans comfortably handle four simultaneous Zoom lectures and video streaming.
+
+- Check whether your campus or city offers discounted student internet tiers.
+- Skip paying a $12–$15 monthly modem/router rental fee if you are staying at least a full year—a reliable $50–$70 used or budget router often pays for itself within six months.
+- Call or chat with support when a 12-month promo rate expires and ask for current retention pricing before switching providers.
+
+## 5. Agree on a clear roommate utility-split system
+
+Utility tension starts when one roommate pays the electric bill on time and chases three Venmo requests for ten days. Set two simple rules during move-in week:
+
+1. **Assign bill ownership evenly:** One roommate puts Wi-Fi in their name, another puts electric/gas in theirs, so no single person fronts every bill.
+2. **Track and settle monthly in one place:** Drop each posted bill into our [bill splitter](/tools/split-the-bill) on the 1st of the month so everyone settles net differences cleanly in one transfer.
+
+## Worked example: shaving $64 a month off a hypothetical 3-roommate utility total
+
+Suppose three roommates split **$210** in monthly electric, water, and Wi-Fi ($70 each):
+
+| Utility Change | Estimated Monthly Savings | New Per-Roommate Share |
+| --- | --- | --- |
+| Shift thermostat 4°F while everyone is in class + cold laundry | ~$28 off electric/gas | -$9.33 |
+| Drop overpriced gigabit plan down to 250 Mbps + own router | ~$25 off Wi-Fi | -$8.33 |
+| Flip power strips off + fix running toilet flapper via maintenance | ~$11 off electric/water | -$3.67 |
+| **Total apartment reduction** | **~$64 saved/month** | **Drops $70 -> ~$48.67 each** |
+
+Before signing your next lease, always add estimated seasonal electric, gas, and Wi-Fi onto base rent inside the [rent affordability calculator](/tools/rent-affordability) so winter bills never catch you off guard.
+
+## FAQ
+
+### Should utility bills be split equally if one roommate works from home?
+
+For most student apartments, splitting utilities evenly keeps life simple and drama-free—unless one roommate runs high-draw equipment like a portable space heater or dedicated AC unit nonstop, in which case agree on a fair extra share upfront.
+
+### How can we keep winter heating bills predictable?
+
+Check whether your utility company offers free "budget billing" (levelized monthly payments based on the building's 12-month average) so January does not spike to double September's bill.
+
+### Should utilities stay on over summer break if nobody is there?
+
+If everyone leaves for three months and sublets are not allowed, verify lease rules first—you usually keep basic power/water active for fridge/safety, turn thermostats way back, unplug appliances, and pause cable or non-contract Wi-Fi if permitted.
+
+## Sources
+
+- [U.S. Department of Energy — Energy Saver: Heating and Cooling](https://www.energy.gov/energysaver/heating-and-cooling)
+- [U.S. Department of Energy — Energy Saver: Water Heating & Laundry Tips](https://www.energy.gov/energysaver/water-heating)
+`,
 }
 
 export default post
