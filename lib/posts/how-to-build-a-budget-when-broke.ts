@@ -1,13 +1,97 @@
 import type { Post } from './types'
 
 const post: Post = {
-  slug: "how-to-build-a-budget-when-broke",
-  title: "How to Build a Budget When You Feel Broke",
-  description: "A practical step-by-step guide to budgeting when money is tight. Learn the Four Walls method, zero-based budgeting, and where to find money you did not know you had.",
-  date: "2026-07-07",
-  category: "Budgeting",
-  readTime: "8 min",
-  content: "## The problem with budget advice when you are broke\n\nMost budget guides assume you have money left over at the end of the month. They tell you to \"save 20% of your income\" or \"invest the difference.\" That advice is useless when 100% of your income goes to rent, food, and bills — and sometimes that is not enough.\n\nWhen you are broke, budgeting is not about optimizing. It is about surviving. You need a different approach.\n\nThis guide is for people who have no margin. If you have $0 or negative money at the end of the month, start here.\n\n## Step 1: Find out where your money is actually going\n\nYou cannot fix what you cannot see. Before you cut anything, you need to know exactly what is happening.\n\nPull your last two months of bank and credit card statements. Write down every single charge. Do not estimate. Look at the actual numbers.\n\nSort everything into three buckets:\n\n- Fixed costs: rent, car payment, insurance, phone, internet\n- Variable costs: groceries, gas, utilities\n- Discretionary: eating out, subscriptions, shopping, entertainment\n\nMost people who feel broke are not overspending on big things. They are leaking $5-15 at a time — a subscription they forgot about, a coffee every morning, a delivery fee on an order they could have picked up. These small leaks add up to $100-300/month.\n\nThis step is uncomfortable. Seeing the numbers forces you to confront spending you have been avoiding. Do it anyway.\n\n## Step 2: Cover the Four Walls first\n\nWhen money is tight, you cannot pay everyone. You need a priority order. The Four Walls method, popularized by Dave Ramsey, gives you one:\n\n1. Food. Groceries, not restaurants. This comes first because you need to eat.\n2. Shelter. Rent or mortgage. Keep your home.\n3. Utilities. Electricity, water, gas. Keep the lights on.\n4. Transportation. Gas, car payment, bus fare. You need to get to work.\n\nEverything else is secondary. Credit cards, personal loans, medical bills, subscriptions — these wait until the Four Walls are covered.\n\nIf you cannot cover all four, start at the top and work down. Food before shelter. Shelter before utilities. Utilities before transportation. This is not about ignoring other bills. It is about making sure you survive the month.\n\n## Step 3: Cut everything that is not a Wall\n\nGo back to your three buckets. Everything in the discretionary column gets cut or paused:\n\n- Cancel streaming subscriptions. You can re-add them later. Use the library for free movies.\n- Stop eating out. Even one $15 meal is money that should go to groceries.\n- Pause the gym. Walk or run outside. Use free YouTube workouts.\n- Cancel app subscriptions. Audit your phone for recurring charges.\n- Switch to store brands for groceries. The price difference is 20-40%.\n\nIf this feels extreme, remember: this is temporary. You are not cutting these forever. You are cutting them until your income exceeds your basic costs.\n\n## Step 4: Switch to zero-based budgeting\n\nZero-based budgeting means every dollar has a job before the month starts. Income minus expenses equals zero. Nothing is unassigned.\n\nHere is how it works:\n\n1. Write down your total monthly income (after taxes).\n2. Subtract your Four Walls costs.\n3. Subtract minimum payments on debts.\n4. Whatever is left goes to one thing: building a small buffer.\n\nIf the number is negative, you have two options: cut more or earn more. Usually both.\n\nIf the number is zero, you are breaking even. That is a starting point, not a failure.\n\nIf the number is positive, put every extra dollar toward a $500 starter emergency fund. Not investing, not debt payoff, not treats. A $500 buffer stops you from going deeper into debt when the car breaks down or a bill is higher than expected.\n\nWriting your budget by hand makes it real. A budget planner notebook helps you see the numbers, adjust throughout the month, and track what actually happens versus what you planned.\n\n## Step 5: Find money you did not know you had\n\nCutting is only half the equation. The other half is finding money that is already available to you.\n\n### Negotiate one bill (30 minutes, saves $10-40/month)\n\nCall your phone or internet provider. Say: \"I am considering switching to a competitor. Is there a better rate you can offer?\" This works more often than people expect. The call takes ten minutes.\n\n### Sell what you are not using (earns $30-200)\n\nWalk through your home with a box. Anything you have not touched in 6 months goes in. List it on Facebook Marketplace or eBay. Old phones, clothes, electronics, furniture. One person's clutter is another person's bargain.\n\n### Claim benefits you qualify for\n\nIf your income is low, you may qualify for programs you have not checked:\n\n- SNAP (food assistance) — eligibility varies by state\n- WIC if you have children under 5\n- LIHEAP (energy bill assistance)\n- Medicaid for healthcare\n- Free phone service through Lifeline\n\nThere is no shame in using programs designed for this exact situation. That is what they exist for.\n\n### Increase income by $200/month\n\nCutting has a floor. Income does not. Even $200/month extra changes everything when you are broke:\n\n- Delivery driving (DoorDash, Uber Eats) — 2-3 hours on weekends\n- Pet sitting or dog walking\n- Selling baked goods or crafts\n- Freelance work: writing, design, admin on Fiverr or Upwork\n- Online tutoring or teaching English\n\n## Step 6: Track weekly, not monthly\n\nMonthly budgets fail because by the time you realize you are off track, the month is over. Check in weekly instead.\n\nEvery Sunday, spend 10 minutes reviewing:\n- What did I spend this week?\n- Is there enough left for the Four Walls next week?\n- What needs to change?\n\nUse a printable expense tracker. Write it down. The act of physically recording spending makes you more conscious of it.\n\n## Step 7: Build a $500 buffer\n\nDo not try to save 3 months of expenses. That feels impossible when you are broke. Instead, aim for $500.\n\n$500 covers most small emergencies: a car repair, a medical bill, a utility spike. It means the next surprise does not push you into credit card debt.\n\nSave it in a separate account. Not checking — you will spend it. A basic savings account at a different bank from your main account. Out of sight, out of temptation.\n\nOnce you have $500, you can start thinking about debt payoff. But the buffer comes first. Read our guide on building a $1,000 emergency fund for the next step.\n\n## Common mistakes\n\n### Trying to pay off debt before having a buffer\n\nIf you put every extra dollar toward credit card debt but have no savings, the next emergency puts you back in debt. Build the $500 buffer first, then attack debt.\n\n### Budgeting in your head\n\nMental budgets do not work. Numbers disappear. Write it down — on paper, in a spreadsheet, or in a budget notebook. The physical act of writing makes it real.\n\n### Giving up after one bad month\n\nThe first month of budgeting is the hardest. You will mess up. You will overspend in a category. That is normal. Adjust and try again next month. Budgeting is a skill, and skills take practice.\n\n### Not asking for help\n\nIf you cannot cover the Four Walls, talk to your creditors before you miss a payment. Most utility companies, landlords, and lenders have hardship programs. They would rather get partial payment on time than no payment at all.\n\n## Get the free budget starter pack\n\nStart with a printable budget worksheet and expense tracker. The Budget Starter Bundle includes:\n\n- Monthly budget worksheet\n- Expense tracker\n- Savings tracker\n- Debt payoff chart\n\nDownload it free, print it, and fill it in today. The first step is always the hardest.",
+  slug: 'how-to-build-a-budget-when-broke',
+  title: 'How to Build a Bare-Bones Budget When Money Is Tight',
+  seoTitle: 'Bare-Bones Budget When Money Is Tight',
+  description:
+    'Protect housing, food, transit, and classes first with a bare-bones college budget, priority order, and short-term cash stretches that keep you afloat.',
+  date: '2026-07-07',
+  updated: '2026-12-10',
+  keyword: 'how to budget when broke college',
+  intent: 'informational / crisis-budgeting',
+  category: 'Budgeting',
+  readTime: '',
+  tools: ['monthly-budget', 'emergency-fund'],
+  content: `When your checking balance is tiny and rent or groceries are coming up fast, standard percentage rules do not help. You need a bare-bones budget: a temporary survival plan that protects housing, food, classes, and transit until cash flow improves.
+
+[[tool:monthly-budget]]
+
+## Step 1: Switch temporarily to the Four Walls
+
+A bare-bones budget strips everything down to the essentials required to stay housed, fed, healthy, and enrolled in classes:
+
+1. **Housing and basic utilities:** Your share of rent, electricity, water, and basic Wi-Fi needed for coursework.
+2. **Basic groceries:** Simple, filling staples you cook yourself—not delivery apps or convenience snacks.
+3. **Transportation to work and campus:** Bus pass, minimal gas, or bike upkeep.
+4. **Health and class survival:** Essential prescriptions and mandatory course materials.
+
+Everything outside those Four Walls—streaming, dining out, rideshares, clothes, and extra debt payments above minimums—gets paused temporarily until the gap closes.
+
+## Step 2: Calculate your exact survival number
+
+Open your banking app or our [monthly budget calculator](/budget-calculator) and add up only the Four Walls plus minimum required debt payments. That sum is your **bare-bones floor**.
+
+Compare that floor against the dependable cash you actually have this month (work shifts, aid slice, checking balance). Knowing whether your shortfall is $80 or $350 turns vague panic into a specific math problem you can solve.
+
+## Step 3: Pause subscriptions and call before missing a bill
+
+If income falls short of your bare-bones floor, take three immediate steps before any bill goes overdue:
+
+- **Cancel or pause every nonessential subscription today:** Streaming, gym add-ons, delivery memberships, and cloud upgrades free up $25 to $80 right away. Check every recurring charge with the [subscription cost tracker](/tools/subscription-tracker).
+- **Contact creditors or utilities before a due date passes:** Ask about hardship deferrals, due-date shifts, or installment plans rather than silently missing payments and racking up late fees.
+- **Check campus emergency resources:** Many colleges run student food pantries, short-term emergency micro-grants, or textbook loan libraries through the Dean of Students or financial aid office—zero shame in using support your tuition fees help fund.
+
+> Important: Do not put groceries on a high-APR credit card unless you have exhausted pantry, campus, and family options—minimum payments make next month's bare-bones floor even higher.
+
+## Worked example: trimming a $1,180 month down to a $920 bare-bones budget
+
+Say a student's work hours drop during midterms, cutting expected monthly cash from $1,200 down to **$940**. Here is how switching to a bare-bones budget closes the gap without touching rent:
+
+| Expense Line | Normal Plan | Bare-Bones Mode | Monthly Savings |
+| --- | --- | --- | --- |
+| Shared rent + Wi-Fi + electric | $540 | $540 | $0 (protected) |
+| Groceries (staples, batch cooking) | $240 | $175 | $65 |
+| Campus bus pass + phone plan | $75 | $75 | $0 (protected) |
+| Subscriptions (music, video, delivery) | $55 | $0 (paused) | $55 |
+| Coffee, takeout, weekend spending | $180 | $40 (cap) | $140 |
+| Minimum card payment | $35 | $35 | $0 (protected) |
+| Textbook / buffer reserve | $55 | $55 | $0 |
+| **Total monthly cash needed** | **$1,180** | **$920** | **$260 saved** |
+
+With a **$920** bare-bones floor against **$940** in dependable cash, rent and food are fully covered and $20 stays intact as a tiny checking cushion.
+
+## Step 4: Low-income cash stretches that actually move the needle
+
+When you have already cut obvious wants, look at the three levers that save real cash on a tight student income:
+
+- **Food:** Shop store brands, cook batches of rice, beans, oats, eggs, and frozen vegetables, and combine campus pantry visits with a $25 weekly produce list.
+- **Textbooks:** Borrow reserves from the campus library, rent digital editions, or check older editions with your professor before paying full bookstore prices.
+- **Bills:** Ask your phone carrier about lower-data prepaid student plans; dropping from an $80 postpaid plan to a $25 prepaid plan saves $55 every single month.
+
+## Step 5: Rebuild a micro-buffer as soon as hours bounce back
+
+A bare-bones budget is a bridge, not a permanent lifestyle. Once your paycheck or summer hours recover, keep two or three of the easiest cuts in place for 60 days and route that extra cash into a starter safety net using the [emergency fund calculator](/tools/emergency-fund). Even $250 in reserve keeps the next slow week from feeling like a crisis.
+
+## FAQ
+
+### What if even my bare-bones floor is higher than my income?
+
+Focus on increasing immediate cash or lowering cash outlay for food and books: visit your campus food pantry, pick up short-term campus event shifts or tutoring hours, and speak with your school's financial aid office about emergency aid adjustments or cost-of-attendance appeals.
+
+### Should I pay extra toward credit cards while broke?
+
+No. Pay only the required minimum payments to avoid late fees and credit damage while protecting housing, food, and transit first. Resume extra principal payments once your essentials and tiny cash buffer are stable.
+
+### How long should I stay on a bare-bones budget?
+
+Use it for 30 to 90 days—long enough to clear an income dip, catch up on a past-due bill, or build a $200 to $500 starter cushion—then gradually add back one or two low-cost wants you genuinely enjoy.
+
+## Sources
+
+- [Consumer Financial Protection Bureau — Dealing with a drop in income](https://www.consumerfinance.gov/consumer-tools/money-as-you-grow/teens-and-young-adults/budgeting/)
+- [Federal Student Aid — Emergency aid and budgeting resources](https://studentaid.gov/resources/prepare-for-college/students/budgeting)
+`,
 }
 
 export default post

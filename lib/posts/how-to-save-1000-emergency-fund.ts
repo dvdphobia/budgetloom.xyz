@@ -1,13 +1,91 @@
 import type { Post } from './types'
 
 const post: Post = {
-  slug: "how-to-save-1000-emergency-fund",
-  title: "How to Build a $1,000 Emergency Fund Fast",
-  description: "A practical plan to save your first $1,000 emergency fund. Three speed options, where to keep it, what counts as an emergency, and how to rebuild after using it.",
-  date: "2026-07-14",
-  category: "Savings",
-  readTime: "8 min",
-  content: "## Why $1,000 first?\n\nBefore investing, before paying off debt aggressively, before anything else: build a $1,000 emergency fund.\n\nWhy $1,000? Because it covers the most common financial surprises. A car repair. A medical bill. A utility spike. A week of missed work. Without $1,000, these events push you into credit card debt, which compounds the problem.\n\n$1,000 is not your final savings goal. It is the floor. The minimum to stop the cycle of debt. Once you have it, you can shift focus to debt payoff or a larger emergency fund.\n\nThe average American cannot cover a $400 emergency without borrowing. $1,000 puts you ahead of most people.\n\n## Three ways to get there\n\nPick the speed that fits your situation. All three end at the same place.\n\n### Speed 1: The 30-Day Sprint ($33/day)\n\nIf you can find $33/day for 30 days, you have $1,000. This requires aggressive cuts and possibly extra income.\n\nWhere $33/day comes from:\n- Cancel 3-4 subscriptions: $30-60/month\n- Cook all meals at home: $15-25/day savings vs eating out\n- No-spend weekends (2 per month): $200-300 total\n- Sell 3-5 items you do not use: $50-200\n- Weekend side gig (delivery, pet sitting): $100-200\n\nThis is hard. It requires daily commitment. But it is only 30 days, and the result is permanent: a financial floor that stops the debt cycle.\n\n### Speed 2: The 90-Day Plan ($11/day or $77/week)\n\nThree months at $11/day. This is the sweet spot for most people — challenging but sustainable.\n\nBreak it into three phases:\n\nMonth 1: Cut and find. Cancel subscriptions, switch to store brands, negotiate one bill. Target: $200 saved.\nMonth 2: Sell and earn. Sell unwanted items, pick up one weekend gig. Target: $350 saved.\nMonth 3: Automate and sustain. Set up automatic transfer of $11/day. Target: $450 saved.\n\nTotal: $1,000 in 90 days.\n\n### Speed 3: The 6-Month Slow Build ($5.50/day or $167/month)\n\nIf your income is tight and cutting is not enough, this is the realistic path. Save $167/month for 6 months.\n\nThis requires almost no daily sacrifice — just consistent monthly saving. The risk is lower motivation because progress feels slow. Use a visual tracker to stay engaged.\n\n## Where to find the money\n\n### Cut expenses\n- Cancel 2-3 subscriptions you barely use: $20-60/month\n- Switch to store-brand groceries for one month: $30-80/month\n- Call your phone or internet provider and ask for a lower rate: $10-40/month\n- Stop eating out for 30 days: $200-400/month\n- Use a no-spend weekend twice per month: $200-300/month\n\n### Earn extra\n- Sell old clothes, electronics, or furniture on Facebook Marketplace: $50-300\n- Delivery driving (DoorDash, Uber Eats) on weekends: $100-200/weekend\n- Pet sitting or dog walking: $50-100/week\n- Freelance work on Fiverr or Upwork: $100-500/project\n- Online tutoring or teaching English: $100-300/month\n\n### Use windfalls\n- Tax refund: put 50-100% toward the fund\n- Birthday or holiday money: deposit directly\n- Work bonus or overtime pay: redirect before you spend it\n- Cashback rewards from credit cards or apps like Ibotta\n\n## Where to keep it\n\nNot in your checking account. Money in checking gets spent. The whole point of an emergency fund is that it is there when you need it, not tempting you every day.\n\n### Option 1: High-yield savings account (recommended)\n\nA separate savings account at a different bank from your checking. Look for one paying 4-5% APY. The money earns interest while sitting there. Transfer takes 1-3 business days, which prevents impulse spending but is fast enough for real emergencies.\n\n### Option 2: Money market account\n\nSimilar to a savings account but may come with a debit card for faster access. Slightly higher interest than basic savings.\n\n### Option 3: A separate checking account\n\nIf you need same-day access, open a second checking account at a different bank. No debit card in your wallet. Transfer online only. Less interest but faster access.\n\nDo not put it in:\n- An investment account (too volatile, may lose value when you need it)\n- A CD (penalties for early withdrawal)\n- A jar in your kitchen (inflation eats it, and it is not safe)\n\n## What counts as an emergency\n\nDefine this before you need it. If you do not define it, everything becomes an emergency.\n\nAn emergency is:\n- Car repair needed to get to work\n- Medical or dental bill not covered by insurance\n- Home repair (broken water heater, leaking roof)\n- Job loss or income gap\n- Essential travel (family emergency, funeral)\n\nAn emergency is not:\n- A sale on something you have been wanting\n- A vacation\n- Holiday gifts\n- A new phone when yours works fine\n- Dinner out because you are tired\n\nWhen in doubt, ask: \"If I do not spend this money, will something bad happen?\" If the answer is no, it is not an emergency.\n\n## How to use the fund without derailing\n\nThe first time you use the fund, it feels like failure. It is not. That is what it is for.\n\nWhen you spend from the fund:\n1. Use only what is necessary. If the car repair is $600, take $600, not $1,000.\n2. Transfer the exact amount. Do not round up.\n3. The next day, start rebuilding. Switch to the 90-day plan or the 6-month plan to refill.\n4. Do not wait until it is fully rebuilt to use it again if another emergency hits. That is the point — it is a buffer, not a wall.\n\n## After $1,000: what is next?\n\n$1,000 is the starter. Once you have it, two paths:\n\n### Path A: Build to 3 months of expenses\n\nMultiply your monthly essential expenses by 3. If your Four Walls (food, shelter, utilities, transportation) cost $2,000/month, your next goal is $6,000. This covers a job loss or major income disruption.\n\n### Path B: Pay off debt\n\nIf you have high-interest debt (credit cards at 15-25%), the interest is costing you more than your savings earns. Keep the $1,000 as a buffer, then redirect all extra money to debt payoff. Read our guide on paying off debt faster for the snowball and avalanche methods.\n\nDo not do both at once. Pick one, focus, then switch. Splitting effort between saving and debt payoff means neither gets done fast enough.\n\n## Get the free savings tracker\n\nPrint a savings tracker and color in each milestone. Visual progress keeps you motivated when the goal feels far away.\n\nThe Budget Starter Bundle includes a savings tracker, savings goal worksheet, and a $1,000 milestone chart. Download it free and start your first $1,000 today.",
+  slug: 'how-to-save-1000-emergency-fund',
+  title: 'How to Build a $500–$1,000 Student Emergency Fund',
+  seoTitle: 'How to Build a $1,000 Student Emergency Fund',
+  description:
+    'Start with a $500 campus safety net, grow it toward $1,000 without starving your budget, and know what actually counts as an emergency.',
+  date: '2026-07-14',
+  updated: '2026-12-10',
+  keyword: 'student emergency fund',
+  intent: 'informational / calculator-assisted',
+  category: 'Saving',
+  readTime: '',
+  tools: ['emergency-fund', 'savings-goal-calculator'],
+  content: `One broken laptop hinge, flat tire, or delayed financial aid check can push a semester off the rails if your checking account sits near zero. Start by sizing a practical starter emergency fund below—even $500 changes everything in college.
+
+[[embed:emergency-fund]]
+
+## Why $500 comes before $1,000 (and why three months comes later)
+
+Standard personal finance advice tells people to save three to six months of living expenses immediately. For a full-time college student earning $1,000 to $1,500 a month, a $6,000 savings goal feels so distant it stops you from saving $25 today.
+
+Break your safety net into three realistic milestones instead:
+
+1. **Milestone 1 ($250 to $500):** Covers an urgent prescription, transit pass replacement, cracked phone screen, or winter utility spike without putting anything on a credit card.
+2. **Milestone 2 ($1,000):** Covers a laptop repair, flight home for a family emergency, or a delayed paycheck/sublet deposit.
+3. **Milestone 3 (1 to 3 months of bare-bones expenses):** Built gradually after graduation or during full-time summer internships.
+
+## Where to park your student emergency fund
+
+Keep emergency money boring, liquid, and separate from your everyday debit card:
+
+- **Use an FDIC-insured or NCUA-insured savings account** (ideally a fee-free high-yield savings account with zero monthly maintenance fee and zero minimum balance requirement).
+- **Avoid locking it into CDs or investments** that charge early withdrawal penalties or drop in value right when your laptop dies during finals week.
+- **Avoid leaving it inside your main checking account** where Saturday night takeout quietly nibbles it down.
+
+## Worked example: reaching $500 in 16 weeks (and $1,000 by year-end)
+
+Suppose you want **$500** saved before next semester without cutting into rent or basic groceries:
+
+- **Automatic paycheck transfer:** Move **$20 every Friday** (or $40 every biweekly paycheck) straight into savings = **$320 over 16 weeks**.
+- **One weekend sell-off:** Sell an unused graphing calculator, old textbook, desk lamp, or jacket you have not worn this year = **$80**.
+- **Two low-spend weeks:** Cook pantry staples and skip delivery twice a month for four months = **$100**.
+- **Result:** **$500** sitting in reserve before next term begins. Keep that $20 weekly habit running plus a small slice of summer work or a tax refund, and you cross **$1,000** smoothly inside the same academic year.
+
+You can map out the exact monthly deposit timeline for any target date in our [savings goal calculator](/tools/savings-goal-calculator).
+
+## What counts as a real emergency (and what does not)
+
+Writing down three quick rules prevents your emergency fund from turning into a "concert ticket and spring break" fund:
+
+| Real Emergency | Not an Emergency (Use a Sinking Fund Instead) |
+| --- | --- |
+| Broken laptop needed for classes | Concert tickets or weekend festival passes |
+| Urgent dental/medical co-pay | Holiday gifts or formal attire |
+| Car tire/brake repair to reach work | Next semester's textbook purchase |
+| Unexpected delayed financial aid or shift cut | Upgrading a working phone or headphones |
+
+When you do use the fund for a real emergency, do not feel guilty—that is literally why you built it. Just pause optional upgrades briefly and rebuild the used slice at $20 to $40 a check.
+
+## Five fast ways to seed your first $250
+
+1. **Direct a tax refund or scholarship overage** before spending it—putting half into savings gives an instant head start.
+2. **Run a single 30-day sprint** with the [30-day savings challenge generator](/tools/savings-challenge-generator).
+3. **Audit forgotten subscriptions** with the [subscription cost tracker](/tools/subscription-tracker) and transfer the canceled $12 to $30 a month automatically on the same day.
+4. **Sell unused semester textbooks** right after finals while campus demand is highest.
+5. **Save half of any birthday cash or one-off weekend tutoring payout.**
+
+## FAQ
+
+### Should I build $500 of emergency savings before paying extra on student loans?
+
+Yes—while continuing to pay required minimums on all debts. Without a small cash cushion, the very next unexpected repair lands back on a 20%+ APR credit card, undoing your extra loan progress. The Consumer Financial Protection Bureau highlights starter emergency savings as a core buffer against high-cost borrowing.
+
+### Will having $1,000 in savings ruin my financial aid?
+
+For federal aid (FAFSA), student assets are assessed under federal formulas published by Federal Student Aid, and modest checking/savings balances generally have a limited effect compared to income—though every family's Student Aid Index calculation varies. Never keep yourself financially vulnerable out of fear; review official Federal Student Aid guidance for your household situation.
+
+### How much is enough once I graduate?
+
+Once you transition to full-time post-grad rent and utilities, aim to grow your $1,000 starter cushion toward three months of core survival expenses inside a high-yield savings account.
+
+## Sources
+
+- [Consumer Financial Protection Bureau — Essential guide to building an emergency fund](https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/)
+- [Federal Student Aid — Preparing and budgeting for college](https://studentaid.gov/resources/prepare-for-college/students/budgeting)
+`,
 }
 
 export default post
