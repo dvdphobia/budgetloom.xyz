@@ -1,31 +1,50 @@
-'use client'
-
 import Link from 'next/link'
-import Image from 'next/image'
-import { useState } from 'react'
+import { Menu } from 'lucide-react'
+import LogoMark from '@/app/components/ds/LogoMark'
+import { ThemeToggle } from '@/app/components/ds/ThemeToggle'
+import { SearchDialog } from '@/app/components/ds/SearchDialog'
+import { tools } from '@/lib/tools'
+
+const searchItems = tools.map(t => ({
+  slug: t.slug,
+  href: t.href,
+  title: t.title,
+  summary: t.summary,
+  category: t.category,
+  keywords: t.keywords,
+}))
 
 export default function Header() {
-  const [open, setOpen] = useState(false)
-
   return (
-    <header className="header">
-      <div className="container header-inner">
-        <Link href="/" className="logo" onClick={() => setOpen(false)}>
-          <Image src="/logo.png" alt="" width={28} height={28} sizes="28px" priority style={{ borderRadius: 6 }} />
-          BudgetLoom
+    <header className="site-header">
+      <div className="container site-header-inner">
+        <Link href="/" className="site-logo">
+          <LogoMark size={28} />
+          <span>BudgetLoom</span>
         </Link>
-        <button className="mobile-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M3 12h18M3 6h18M3 18h18" />}
-          </svg>
-        </button>
-        <nav className={`nav ${open ? 'open' : ''}`} onClick={() => setOpen(false)} aria-label="Main navigation">
+
+        <nav className="site-nav" aria-label="Main navigation">
           <Link href="/tools">Tools</Link>
-          <Link href="/blog">Guides</Link>
           <Link href="/printables">Printables</Link>
+          <Link href="/blog">Guides</Link>
           <Link href="/about">About</Link>
-          <Link href="/#free-library" className="nav-cta">Free Library</Link>
         </nav>
+
+        <div className="site-header-actions">
+          <SearchDialog items={searchItems} />
+          <ThemeToggle />
+          <details className="site-mobile-menu">
+            <summary className="site-mobile-summary" aria-label="Open navigation menu">
+              <Menu size={18} aria-hidden="true" />
+            </summary>
+            <nav className="site-mobile-drawer" aria-label="Mobile navigation">
+              <Link href="/tools">Tools</Link>
+              <Link href="/printables">Printables</Link>
+              <Link href="/blog">Guides</Link>
+              <Link href="/about">About</Link>
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   )

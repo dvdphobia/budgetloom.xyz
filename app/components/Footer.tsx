@@ -1,52 +1,61 @@
 import Link from 'next/link'
-import { LogoMark, Icon } from './Icons'
+import LogoMark from '@/app/components/ds/LogoMark'
+import NewsletterSignup from '@/app/components/NewsletterSignup'
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="site-footer">
       <div className="container">
-        <div className="footer-grid">
+        <NewsletterSignup compact tag="footer" />
+        <div className="site-footer-grid">
           <div>
-            <div className="footer-brand">
+            <Link href="/" className="site-footer-brand">
               <LogoMark size={24} />
-              <span className="footer-brand-name">BudgetLoom</span>
-            </div>
-            <p className="footer-desc">
-              Free money and school tools for college students, plus budget printables and practical guides. No sign-up. Calculations stay in your browser.
+              <span>BudgetLoom</span>
+            </Link>
+            <p className="site-footer-desc">
+              Free money and school tools for college students. No sign-up, no uploads, and calculations stay in your browser.
             </p>
-            <div className="footer-social" style={{ marginTop: '1rem' }}>
-              <a href="https://pinterest.com/budgetloom" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
-                <Icon.pin />
-              </a>
-              <a href="mailto:hello@budgetloom.xyz" aria-label="Email">
-                <Icon.mail />
-              </a>
-            </div>
           </div>
-          <div className="footer-col">
-            <h4>Explore</h4>
+
+          <div className="site-footer-col">
+            <p className="site-footer-heading">Categories</p>
             <Link href="/tools">All tools</Link>
-            <Link href="/tools/category/budget">Budget tools</Link>
-            <Link href="/tools/category/debt">Debt tools</Link>
-            <Link href="/tools/category/school">School tools</Link>
+            <Link href="/tools/category/budget">Budget</Link>
+            <Link href="/tools/category/debt">Debt</Link>
+            <Link href="/tools/category/savings">Savings</Link>
+            <Link href="/tools/category/school">School</Link>
+            <Link href="/tools/category/everyday">Everyday</Link>
+            <Link href="/tools/category/study">Study</Link>
+            <Link href="/tools/category/printables">Printables</Link>
+          </div>
+
+          <div className="site-footer-col">
+            <p className="site-footer-heading">Popular</p>
             <Link href="/tools/gpa-calculator">GPA calculator</Link>
             <Link href="/tools/student-loan-payoff">Student loan payoff</Link>
+            <Link href="/tools/split-the-bill">Bill splitter</Link>
             <Link href="/budget-calculator">Monthly budget</Link>
-            <Link href="/blog">Guides</Link>
-            <Link href="/printables">Printables</Link>
-            <Link href="/about">About</Link>
+            <Link href="/free-budget-template">Budget template</Link>
+            <Link href="/blog">Student guides</Link>
+            <Link href="/printables">Printable editors</Link>
           </div>
-          <div className="footer-col">
-            <h4>Legal</h4>
-            <Link href="/editorial-policy">Editorial Policy</Link>
+
+          <div className="site-footer-col">
+            <p className="site-footer-heading">BudgetLoom</p>
+            <Link href="/about">About</Link>
+            <Link href="/editorial-policy">Editorial policy</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
             <Link href="/contact">Contact</Link>
           </div>
         </div>
-        <div className="footer-bottom">
+
+        <div className="site-footer-bottom">
           <div>&copy; {new Date().getFullYear()} BudgetLoom</div>
-          <div>Reader-supported. We may earn commissions from affiliate links.</div>
+          <div>
+            Educational tools only. Reader-supported via labeled sponsors and optional affiliate links.
+          </div>
         </div>
       </div>
     </footer>
