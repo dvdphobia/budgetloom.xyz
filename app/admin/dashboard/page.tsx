@@ -46,6 +46,27 @@ export default function OverviewPage() {
     setLoading(false)
   }
 
+  async function syncGuides() {
+    if (!window.confirm('Overwrite existing database posts for all bundled slugs and archive merged/retired slugs?')) {
+      return
+    }
+    setLoading(true); setSeedMsg('')
+    try {
+      const res = await fetch('/api/admin/seed', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'sync' }),
+      })
+      const data = await res.json()
+      setSeedMsg(
+        res.ok
+          ? `Synced ${data.postsSynced} guides and archived ${data.postsArchived} retired/merged posts!`
+          : `Error: ${data.error}`
+      )
+    } catch { setSeedMsg('Network error') }
+    setLoading(false)
+  }
+
   return (
     <div className="space-y-12 max-w-4xl">
       {/* Header */}
@@ -108,12 +129,15 @@ export default function OverviewPage() {
           <p className="text-xs text-muted-foreground mt-1">Initialize tables and seed sample data</p>
         </div>
 
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button onClick={initDB} disabled={loading} variant="outline">
             Initialize
           </Button>
           <Button onClick={seedContent} disabled={loading} variant="outline">
             Seed data
+          </Button>
+          <Button onClick={syncGuides} disabled={loading} variant="outline">
+            Sync rewritten guides to database
           </Button>
         </div>
 
