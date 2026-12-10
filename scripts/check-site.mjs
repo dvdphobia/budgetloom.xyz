@@ -43,6 +43,7 @@ function normalizePath(urlStr) {
     const u = new URL(urlStr, BASE)
     let p = u.pathname
     if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1)
+    if (p === '/share-card' && u.search) return p + u.search
     return p || '/'
   } catch {
     return urlStr
@@ -238,7 +239,7 @@ function extractInternalLinks(html, pageUrl) {
       if (p.startsWith('/api/') || p === '/api' || p.startsWith('/admin/') || p === '/admin' || p.startsWith('/_next/')) {
         continue
       }
-      links.add(BASE + p)
+      links.add(BASE + p + (p === '/share-card' ? resolved.search : ''))
     } catch {
       // ignore invalid URLs
     }

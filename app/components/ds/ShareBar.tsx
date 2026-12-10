@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Check, Copy, Download, Mail, Share2 } from 'lucide-react'
 import { Toast } from './Toast'
 
@@ -17,13 +17,8 @@ export function ShareBar({
   storyCardHref?: string
   compact?: boolean
 }) {
-  const [canNativeShare, setCanNativeShare] = useState(false)
   const [copied, setCopied] = useState(false)
   const [toastMsg, setToastMsg] = useState<string | null>(null)
-
-  useEffect(() => {
-    setCanNativeShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function')
-  }, [])
 
   const copyLink = async () => {
     try {
@@ -37,11 +32,15 @@ export function ShareBar({
   }
 
   const nativeShare = async () => {
-    try {
-      await navigator.share({ title, url })
-    } catch {
-      // User dismissed share sheet
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url })
+      } catch {
+        // User dismissed share sheet
+      }
+      return
     }
+    await copyLink()
   }
 
   const encodedTitle = encodeURIComponent(title)
@@ -57,12 +56,10 @@ export function ShareBar({
         <span>{copied ? 'Copied' : 'Copy link'}</span>
       </button>
 
-      {canNativeShare ? (
-        <button type="button" className="share-btn" onClick={nativeShare}>
-          <Share2 size={15} aria-hidden="true" />
-          <span>Share</span>
-        </button>
-      ) : null}
+      <button type="button" className="share-btn" onClick={nativeShare}>
+        <Share2 size={15} aria-hidden="true" />
+        <span>Share</span>
+      </button>
 
       <a
         className="share-btn"
@@ -125,7 +122,7 @@ export function ShareBar({
       </a>
 
       {storyCardHref ? (
-        <a className="share-btn" href={storyCardHref} download="budgetloom-story.png">
+        <a className="share-btn" href={storyCardHref} download="budgetloom-story.png" rel="nofollow">
           <Download size={14} aria-hidden="true" />
           <span>Story image</span>
         </a>
