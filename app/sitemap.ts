@@ -24,12 +24,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/contact`, priority: 0.3, changeFrequency: 'yearly' },
   ]
 
-  const blogPages: MetadataRoute.Sitemap = posts.map(post => ({
-    url: `${base}/blog/${post.slug}`,
-    priority: 0.7,
-    changeFrequency: 'monthly',
-    lastModified: new Date(post.date),
-  }))
+  const blogPages: MetadataRoute.Sitemap = posts.map(post => {
+    const modified = new Date(post.date)
+    return {
+      url: `${base}/blog/${post.slug}`,
+      priority: 0.7,
+      changeFrequency: 'monthly' as const,
+      lastModified: Number.isNaN(modified.getTime()) ? undefined : modified,
+    }
+  })
 
   const printablePages: MetadataRoute.Sitemap = printables.map(p => ({
     url: `${base}/printables/${p.slug}`,

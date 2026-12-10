@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   category: 'personal finance',
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }], shortcut: '/favicon.svg' },
   openGraph: {
-    title: 'BudgetLoom — Free Budget Printables & Money-Saving Guides',
-    description: 'Free budget printables, savings challenges, and practical money guides.',
-    url: SITE_URL,
+    // Title and description are filled from each page's own metadata.
+    // "./" resolves against the current path so shares are not all the homepage.
+    url: './',
     siteName: 'BudgetLoom',
     type: 'website',
     locale: 'en_US',
