@@ -1,13 +1,83 @@
 import type { Post } from './types'
 
 const post: Post = {
-  slug: "how-to-pay-off-debt-fast",
-  title: "How to Pay Off Debt Faster (Even on a Low Income)",
-  description: "Debt snowball vs avalanche explained with a real example, step-by-step plan, where to find extra money, and how to stay motivated when progress feels slow.",
-  date: "2026-07-14",
-  category: "Debt",
-  readTime: "10 min",
-  content: "## Debt is expensive\n\nCredit card debt at 20% interest means a $1,000 balance costs you $200/year just in interest. That is money you are burning for nothing. The longer the debt sits, the more it costs.\n\nThe faster you pay it off, the more money stays in your pocket. But \"faster\" requires a strategy. Without one, you make minimum payments for years and pay 2-3x the original amount.\n\nThis guide covers two payoff methods, a real example with numbers, and what to do when your income is low.\n\n## Two payoff methods\n\n### The Debt Snowball\n\nPay off your smallest balance first, regardless of interest rate. When that debt is gone, roll its payment into the next smallest balance.\n\n- Best for: People who need motivation to stay the course\n- Pros: Quick wins. Eliminating debts one by one feels good. Behavioral research shows people stick with the snowball method longer.\n- Cons: You may pay more in interest overall if your smallest debts are not your highest-interest ones.\n\n### The Debt Avalanche\n\nPay off your highest interest debt first. When that is gone, roll its payment into the next highest interest debt.\n\n- Best for: People who are disciplined and motivated by math\n- Pros: Mathematically the cheapest option. You save the most money in interest.\n- Cons: If your highest-interest debt is also your largest balance, it takes a long time to see the first \"win.\" Some people lose motivation and quit.\n\n### A real example\n\nSay you have four debts:\n\n| Debt | Balance | Interest Rate | Minimum Payment |\n|---|---|---|---|\n| Credit Card A | $500 | 22% | $25 |\n| Credit Card B | $3,000 | 18% | $60 |\n| Car Loan | $8,000 | 6% | $200 |\n| Student Loan | $15,000 | 5% | $150 |\n\nTotal minimum payments: $435/month.\n\nYou find an extra $200/month to put toward debt. Total debt payment budget: $635/month.\n\n**Snowball order**: Credit Card A first ($500 balance). You pay $225/month (minimum + extra) and clear it in about 3 months. Then roll that $225 into Credit Card B. You are now paying $285/month on Card B. It is gone in about 11 months. Then roll into the car loan, then the student loan.\n\n**Avalanche order**: Credit Card A first anyway (it is both smallest and highest rate). Then Credit Card B (18%). Then car loan (6%). Then student loan (5%). In this case, the order is the same — but if the car loan was $2,000 and Card B was $5,000, the orders would differ.\n\nThe avalanche saves more in interest. The snowball gives faster psychological wins. Pick the one you will actually finish.\n\n## Which one should you pick?\n\nIf your highest-interest debt is also your smallest balance, the question is moot — both methods start in the same place.\n\nIf they differ:\n- You have struggled with motivation before: snowball\n- You are disciplined and want to save the most: avalanche\n- You are not sure: start with snowball, switch to avalanche once you have momentum\n\nThe best method is the one you will not quit.\n\n## Step-by-step plan\n\n1. List every debt: balance, interest rate, minimum payment. Write it on paper or use a debt inventory printable.\n2. Pick your method: snowball (smallest balance first) or avalanche (highest rate first).\n3. Pay the minimum on every debt, every month. Never miss a minimum — that triggers late fees and credit score damage.\n4. Put every extra dollar toward your target debt (the first one in your chosen order).\n5. When the target debt is paid off, do not spend that freed-up money. Roll the entire payment (minimum + extra) into the next debt in your order.\n6. Repeat until every debt is gone.\n\nThe key is step 5. When you pay off a debt, that freed payment does not go back into your budget. It goes into the next debt. This is the \"snowball\" or \"avalanche\" — the payment grows as each debt falls.\n\n## Find extra money for debt\n\nYou need extra money beyond minimum payments to make either method work. Where does it come from?\n\n### Cut expenses\n- Cancel subscriptions you barely use: $20-60/month\n- Stop eating out: $200-400/month\n- Switch to store brands: $30-80/month\n- Negotiate one bill (phone, internet, insurance): $10-40/month\n\n### Earn extra\n- Sell items you do not use: $50-300 one-time\n- Delivery driving on weekends: $100-200/weekend\n- Freelance work: $100-500/project\n- Pet sitting or tutoring: $50-200/week\n\n### Redirect windfalls\n- Tax refund: 100% toward debt\n- Work bonus: 100% toward debt\n- Birthday or holiday money: redirect before you spend it\n- Cashback rewards: apply directly to debt\n\n## What if your income is too low?\n\nIf you cannot find extra money because your income barely covers the Four Walls (food, shelter, utilities, transportation), focus on this order:\n\n1. Build a $500 starter emergency fund first. This prevents new debt when something breaks.\n2. Pay minimums on all debts. Do not skip — missed payments damage your credit and increase your interest rates.\n3. Increase income by $200-300/month with a side gig. Even one weekend of delivery driving per month changes the math.\n4. Once you have the $500 buffer, redirect all extra money to debt payoff using the snowball method.\n\nRead our guide on budgeting when you are broke for the full Four Walls system.\n\n## Stay motivated\n\nDebt payoff is a marathon. If you have $20,000 in debt and can pay $500/month, it takes 40 months. That is over 3 years. Motivation is the bottleneck.\n\n### Track visually\n\nPrint a debt payoff chart. Color in each square as you pay down the balance. Seeing the chart fill up is more motivating than seeing a number change on a screen.\n\n### Celebrate milestones\n\nEvery time a debt is fully paid off, celebrate — but not by spending. Tell a friend. Take a photo of the $0 balance. Write the date. These small celebrations keep you going.\n\n### Remember the cost of not doing this\n\n$20,000 in debt at 18% average interest costs $3,600/year in interest alone. That is $300/month you are paying for nothing. Every month you delay, you lose $300. Every month you pay it down, you recover some of that.\n\n## Debt consolidation: when it helps\n\nConsolidation means combining multiple debts into one loan with a lower interest rate. It can help if:\n\n- You qualify for a personal loan at 8-12% and your credit cards are at 18-25%\n- You use a 0% balance transfer credit card and pay it off before the promotional period ends\n- You are not adding new debt while paying off the consolidated loan\n\nConsolidation does not help if:\n- You consolidate and then run up the credit cards again\n- The new loan has fees that offset the interest savings\n- You use your home as collateral (risk losing it if you cannot pay)\n\n## Get the debt payoff planner\n\nThe Debt Payoff Planner includes:\n\n- Debt inventory sheet (balance, rate, minimum for each debt)\n- Snowball tracker\n- Avalanche tracker\n- Milestone charts (first debt paid, 25%, 50%, 75%, debt-free)\n\nDownload it free and fill in your debt inventory today. The first step is knowing the full number.",
+  slug: 'how-to-pay-off-debt-fast',
+  title: 'How to Pay Off Credit Card Debt in College Without Wrecking Rent',
+  seoTitle: 'Pay Off Credit Card Debt in College',
+  description:
+    'See how minimum payments keep high-APR credit card balances lingering, compare snowball vs. avalanche payoff, and build a realistic student payoff plan.',
+  date: '2026-07-14',
+  updated: '2026-12-10',
+  keyword: 'pay off credit card debt college',
+  intent: 'informational / calculator-assisted',
+  category: 'Debt',
+  readTime: '',
+  tools: ['credit-card-payoff', 'debt-snowball-avalanche'],
+  content: `A credit card balance from textbooks, car repairs, or spring break feels small until monthly interest charges keep swallowing half of every minimum payment. Plug your real balance and APR into the calculator below to see how much time and interest even $25 extra per month saves.
+
+[[embed:credit-card-payoff]]
+
+## Step 1: Stop adding new charges to the card you are paying off
+
+Paying $100 toward a credit card while swiping another $120 for takeout leaves you deeper in debt and paying high APR interest on everyday meals from day one—because once you carry a balance past the statement due date, most cards lose their interest-free grace period on new purchases.
+
+Switch everyday spending to a debit card or cash envelope temporarily while paying down the card balance.
+
+## Step 2: Check your starter cushion before going all-in
+
+Before throwing every spare dollar at debt, keep **$250 to $500** sitting in a starter emergency savings bucket while paying required minimums on time. Without that tiny cash buffer, the next flat tire or medical co-pay goes right back on the credit card.
+
+## Step 3: Pick Debt Avalanche or Debt Snowball
+
+If you only have one credit card, simply pay the minimum plus whatever steady extra amount fits your monthly budget. If you carry two or more cards or small loans, compare both proven payoff orders in our [debt snowball vs. avalanche calculator](/tools/debt-snowball-avalanche):
+
+- **Debt Avalanche (saves the most interest):** Pay minimums on everything, then put every extra dollar toward the balance with the **highest APR**. Mathematically fastest and cheapest.
+- **Debt Snowball (builds quick momentum):** Pay minimums on everything, then put every extra dollar toward the **smallest dollar balance** first to knock out an entire monthly bill quickly.
+
+When a balance reaches zero, roll its old minimum payment into the next target debt. According to the Consumer Financial Protection Bureau, reviewing your credit card statement's minimum-payment warning table shows directly how paying more than the minimum dramatically shortens payoff time and cuts total interest.
+
+## Worked example: $1,200 credit card at 22% APR
+
+Suppose a student carries a **$1,200** credit card balance at **22% APR** with a typical **$35** monthly payment versus stepping up to **$75** or **$120** a month:
+
+- **At $35/month (bare minimum pace):** Most of your payment gets eaten by roughly $22/month of initial interest, stretching payoff past four years and costing hundreds of dollars in extra interest.
+- **At $75/month:** You pay the balance down in roughly **19 months**, cutting total interest dramatically.
+- **At $120/month (for example, during summer work):** You clear the entire **$1,200** in roughly **11 months** and keep hundreds of dollars out of card interest.
+
+Run your exact balance, APR, and monthly payment above to see your own exact months left and total interest.
+
+## Four ways to free an extra $40 to $100 a month in college
+
+1. **Pause unused subscriptions:** Cancel streaming or delivery passes until the card hits $0.
+2. **Cook two extra dinners per week:** Redirect the $25–$40 saved from delivery straight into your payment on payday.
+3. **Sell unused gear or textbooks:** Put one weekend Marketplace haul straight toward principal.
+4. **Route half of a tax refund or summer bonus:** Even a single $200 lump-sum payment wipes out months of compounding interest at 20%+ APR.
+
+## What to avoid while paying off student credit cards
+
+- **Never miss a minimum payment:** Even one 30-day late mark hurts your credit history and triggers late fees and penalty APRs. Set autopay for at least the minimum.
+- **Never skip rent or groceries for extra card payments:** Housing, food, and transit always come first.
+- **Be careful with "0% balance transfer" offers:** They typically charge a 3% to 5% upfront transfer fee and jump to a steep standard APR if you do not clear the full balance before the promo window ends.
+
+## FAQ
+
+### Should I pay off credit card debt before federal student loans?
+
+Almost always yes on credit cards first (while paying required minimums on all loans). Credit card APRs are typically much higher than federal student loan interest rates, and federal loans offer income-driven repayment and deferment protections that credit cards do not.
+
+### Does carrying a small credit card balance improve my credit score?
+
+No—that is a persistent myth. Paying your statement balance in full every month builds positive payment history while charging $0 in interest.
+
+### What if I cannot afford the minimum payment this month?
+
+Call the number on the back of your card before the due date passes and ask for a hardship program or temporary reduced payment plan. Card issuers often have structured relief options if you call proactively.
+
+## Sources
+
+- [Consumer Financial Protection Bureau — Strategies for paying down credit card debt](https://www.consumerfinance.gov/ask-cfpb/what-is-the-best-way-to-pay-off-credit-card-debt-en-2055/)
+- [Consumer Financial Protection Bureau — Understanding minimum payments](https://www.consumerfinance.gov/ask-cfpb/what-does-the-minimum-payment-warning-box-on-my-credit-card-statement-mean-en-1623/)
+`,
 }
 
 export default post

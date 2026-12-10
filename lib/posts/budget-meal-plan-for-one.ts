@@ -1,13 +1,90 @@
 import type { Post } from './types'
 
 const post: Post = {
-  slug: "budget-meal-plan-for-one",
-  title: "Budget Meal Plan for One: Eat for $40 a Week",
-  description: "A complete 7-day meal plan for one person on a $40 weekly budget. Includes shopping list with prices, daily meals, prep strategy, and food waste tips.",
-  date: "2026-07-07",
-  category: "Food",
-  readTime: "8 min",
-  content: "## Why cooking for one is harder than it looks\n\nGrocery stores sell in family sizes. Recipes serve four to six. And when you buy fresh produce for one, half of it rots before you finish it.\n\nThe result: most people cooking for one either overspend on groceries or overspend on takeout. The average single person spends $300-450/month on food. This plan cuts that to $160-180.\n\n$40 a week is tight but doable. It requires three things: a short ingredient list, batch cooking, and zero waste.\n\n## The $40 shopping list\n\nPrices vary by store and region. These are average US prices at budget grocers like Aldi, Walmart, or Trader Joe's. If you live somewhere expensive, adjust by swapping to frozen or generic.\n\n### Proteins ($14)\n- 1 dozen eggs — $2.50\n- 1 lb chicken thighs — $4.00\n- 1 lb dried beans (black or pinto) — $1.50\n- 1 lb dried lentils — $1.50\n- 1 can tuna — $1.00\n- 1 lb ground turkey or beef — $3.50\n\n### Grains and pantry ($10)\n- 2 lb bag rice — $2.00\n- 1 lb pasta — $1.00\n- 1 lb rolled oats — $2.50\n- 1 jar tomato sauce — $1.50\n- 1 loaf bread — $1.50\n- 1 bag flour tortillas — $1.50\n\n### Produce ($9)\n- 1 bag frozen mixed vegetables — $1.50\n- 1 bag frozen stir-fry vegetables — $1.50\n- 2 onions — $1.00\n- 1 head garlic — $0.50\n- 2 sweet potatoes — $1.50\n- 1 bag spinach or lettuce — $2.00\n- 3 bananas — $1.00\n\n### Dairy and misc ($7)\n- 1 block cheese (cheddar or mozzarella) — $3.00\n- 1/2 gallon milk or alternative — $2.00\n- Cooking oil, salt, pepper (pantry staples, not counted weekly) — $2.00\n\nTotal: $40\n\n## 7-day meal plan\n\nThis plan uses each ingredient at least twice. Cook dinners large enough for leftovers the next day. Breakfast and lunch are fast and repeat.\n\n### Day 1 (Sunday — prep day)\n- Breakfast: Oatmeal with banana and a splash of milk\n- Lunch: Egg sandwich (egg fried in a pan, on toast with cheese)\n- Dinner: Chicken stir-fry (chicken thighs, frozen stir-fry vegetables, soy sauce or stir-fry sauce, over rice). Cook enough rice for 3 days. Cook enough chicken for 2 dinners.\n\n### Day 2 (Monday)\n- Breakfast: Oatmeal with banana\n- Lunch: Leftover chicken stir-fry from Sunday\n- Dinner: Rice and beans (cook a pot of black beans or lentils with onion and garlic, serve over rice). Make enough beans for 3 meals.\n\n### Day 3 (Tuesday)\n- Breakfast: 2 eggs, scrambled, with toast\n- Lunch: Leftover rice and beans\n- Dinner: Tuna melt (tuna mixed with mayo or oil, on toast with cheese, broiled). Side of spinach salad.\n\n### Day 4 (Wednesday)\n- Breakfast: Oatmeal with banana\n- Lunch: Leftover rice and beans\n- Dinner: Pasta with tomato sauce and a side salad. Cook enough pasta for 2 dinners.\n\n### Day 5 (Thursday)\n- Breakfast: 2 eggs with toast\n- Lunch: Leftover pasta\n- Dinner: Chicken and vegetable rice bowl (use remaining chicken from Sunday, frozen mixed vegetables, over remaining rice)\n\n### Day 6 (Friday)\n- Breakfast: Oatmeal with banana\n- Lunch: Egg sandwich or leftover beans on toast\n- Dinner: Sweet potato stuffed with leftover beans, topped with cheese. Bake or microwave the sweet potato, scoop out some flesh, fill with beans and cheese.\n\n### Day 7 (Saturday)\n- Breakfast: Pancakes from oats (blend oats with egg and banana, fry in a pan)\n- Lunch: Quesadilla (tortilla, cheese, any leftover beans or chicken)\n- Dinner: Lentil soup (cook remaining lentils with onion, garlic, frozen vegetables, and water. Season with salt, pepper, and whatever spices you have). Serve with bread.\n\n## The prep strategy\n\nYou do not need to cook every day. Cook twice and eat all week.\n\n### Sunday session (45 minutes)\n1. Cook 3 cups of rice. This lasts 4-5 meals.\n2. Cook chicken thighs in a pan with oil, salt, and pepper. This gives you protein for 3 meals.\n3. Start a pot of beans if using dried beans. They take 1-2 hours to simmer but require zero attention.\n\n### Wednesday session (20 minutes)\n1. Cook pasta for 2 dinners.\n2. Hard-boil 4 eggs for quick breakfasts and lunches.\n3. Chop remaining vegetables for salads and bowls.\n\nIf you have meal prep containers, divide everything into single portions. This prevents overeating and makes grab-and-go lunches automatic.\n\n## How to avoid food waste when cooking for one\n\nFood waste is the biggest budget killer for single cooks. A bag of spinach goes slimy in 3 days. Chicken spoils in 2-3 days in the fridge.\n\n- Freeze what you will not eat in 3 days. Cooked chicken, rice, beans, and bread all freeze well.\n- Buy frozen vegetables instead of fresh. They cost less, last months, and have the same nutrition.\n- Use the same ingredient three ways. Chicken becomes stir-fry, then rice bowl, then quesadilla. Beans become a side, then a soup, then a taco filling.\n- Plan one \"clean the fridge\" meal per week. Friday or Saturday, use every leftover. Lentil soup with whatever vegetables remain. Quesadilla with whatever protein and cheese are left.\n- Do not buy fresh herbs. They cost $2-3 and rot before you finish them. Use dried spices instead.\n\n## Adapting the plan\n\n### Vegetarian\nSwap chicken and tuna for extra eggs, beans, lentils, and cheese. Add peanut butter for more protein. The cost drops to about $32/week since meat is the most expensive category.\n\n### Gluten-free\nSwap pasta for rice (already in the plan), bread for rice cakes or gluten-free bread, and tortillas for corn tortillas. Check that your oats are certified gluten-free.\n\n### Higher budget ($60/week)\nAdd fresh fruit (apples, oranges), yogurt, a second vegetable, and a treat (chocolate, nuts, or wine). The base plan covers nutrition. Extra budget goes to variety.\n\n## Common mistakes\n\n### Buying fresh everything\nFresh produce spoils. Frozen vegetables are cheaper, last longer, and are just as nutritious. Use fresh for things you eat raw (spinach, bananas). Use frozen for everything you cook.\n\n### Cooking one portion at a time\nCooking one serving of rice or pasta wastes time and energy. Cook 3-4 servings, refrigerate or freeze the rest. Reheating takes 2 minutes.\n\n### No plan for leftovers\nIf you cook chicken on Sunday with no plan for Monday, you will order takeout on Monday. Write down what each leftover becomes before you cook it.\n\n### Shopping without a list\nWalking into a grocery store without a list adds $15-30 to your bill. The $40 plan only works with a list. Use our grocery list printable to plan your shop.\n\n## What to keep in your pantry\n\nThese items last months and make cheap meals possible. Buy once, use for weeks:\n\n- Rice, pasta, oats\n- Dried beans and lentils (or canned if you prefer convenience)\n- Canned tomatoes, tomato sauce, tuna\n- Oil, salt, pepper, and 2-3 spices you like\n- Flour tortillas (freeze well)\n- Onions and garlic (last 2-4 weeks in a cool, dry spot)\n\nWith a stocked pantry, your weekly shopping list shrinks to just proteins and fresh items.\n\n## Get the meal planner kit\n\nPlanning your meals saves $150-300/month compared to eating out. Our Meal Planner Budget Kit includes:\n\n- Weekly meal planner grid\n- Grocery list by category\n- Pantry inventory sheet\n- Recipe cost calculator\n\nDownload it free and plan your first $40 week.",
+  slug: 'budget-meal-plan-for-one',
+  title: 'College Budget Meal Plan for One (Cheap & Repeatable)',
+  seoTitle: 'College Budget Meal Plan for One',
+  description:
+    'Plan a simple, repeatable week of breakfasts, lunches, and dinners for one student without wasting produce or blowing your grocery budget.',
+  date: '2026-07-07',
+  updated: '2026-12-10',
+  keyword: 'cheap meal plan for college students',
+  intent: 'informational / planning',
+  category: 'Food',
+  readTime: '',
+  tools: ['printable-meal-planner', 'discount-calculator'],
+  affiliate: 'mealPrepContainers',
+  content: `Cooking for one person in college often costs more than expected when half a bag of spinach wilts in the mini-fridge and Tuesday turns into a $19 delivery order. A repeatable five-ingredient rotation cuts waste and keeps weekly grocery runs predictable.
+
+[[tool:printable-meal-planner]]
+
+## Why cooking for one feels expensive (and how to fix it)
+
+Most recipes online assume four servings and three specialty spices you will use once. When you live alone or share a cramped apartment fridge with three roommates, the trick is **overlapping ingredients**: buying items that stretch across three different meals so nothing spoils before Sunday.
+
+## Pick a 7-day student rotation with shared ingredients
+
+Instead of inventing seven separate dinners, pick two breakfasts, two lunches, and three batch-cooked dinners that all share the same core groceries: rice, rolled oats, eggs, black beans, pasta, frozen mixed vegetables, tortillas, peanut butter, bananas, and one protein (chicken thighs, tofu, or ground turkey).
+
+| Day | Breakfast | Lunch | Dinner |
+| --- | --- | --- | --- |
+| **Mon** | Peanut butter banana oats | Rice, black bean & veggie bowl | Sheet-pan garlic pasta with frozen broccoli |
+| **Tue** | Two eggs + toast | Leftover garlic pasta | Chicken or tofu stir-fry over rice |
+| **Wed** | Peanut butter banana oats | Leftover stir-fry | Black bean & cheese quesadillas |
+| **Thu** | Two eggs + toast | Bean & rice burrito bowl | Sheet-pan pasta + leftover roasted veggies |
+| **Fri** | Oats with frozen berries | Leftover pasta or quesadilla | Egg fried rice using leftover rice & peas |
+| **Sat** | Eggs + skillet potatoes | Grilled cheese or tuna melt | Build-your-own taco night |
+| **Sun** | Clean-out-the-fridge omelet | Leftovers / study snacks | Big batch soup or chili for next week |
+
+## Build a tight grocery list before stepping into the store
+
+Walk into the grocery store hungry without a list and snacks eat 30% of your receipt. Group your list by store aisle inside the [Meal Planner & Grocery Budget Editor](/printables/meal-planner-budget-kit) so you grab staples fast and check what is already in your cabinet before buying duplicate pasta or rice.
+
+Keep a tiny "Emergency Lazy Meal" shelf in your freezer—like frozen dumplings, a $3 frozen pizza, or canned soup—so tired late-night study sessions do not turn into $22 delivery fees.
+
+## Worked example: structuring a hypothetical $45 single-student grocery week
+
+Suppose your weekly grocery cap is **$45**. Here is how overlapping staples divide across that hypothetical basket (prices vary widely by region and store; use the USDA Food Plans website to benchmark typical household food tiers):
+
+- **Grains & dry staples (~$10):** Rolled oats, dry white or brown rice, dry pasta, flour tortillas.
+- **Proteins (~$14):** One dozen eggs, two cans of black beans, peanut butter, and one value pack of chicken thighs or extra-firm tofu.
+- **Produce & frozen (~$12):** Bananas, apples, onions, carrots, potatoes, plus two bags of frozen broccoli and mixed peas/corn.
+- **Dairy & sauce (~$9):** Store-brand shredded cheese, pasta sauce, and cooking oil or butter (replenished only every few weeks).
+
+Notice every item works in at least two meals. Frozen broccoli avoids mid-week spoilage, bananas cover both oatmeal and snacks, and eggs handle breakfast, fried rice, and quick Sunday omelets.
+
+## Two-hour Sunday batch prep for busy class weeks
+
+You do not need ten matching Tupperware towers to meal prep. On Sunday afternoon while doing laundry, knock out three 15-minute tasks:
+
+1. **Cook one large pot of rice or pasta** and chill it in shallow containers for quick lunches.
+2. **Chop onions, peppers, or carrots once** so weeknight cooking takes 8 minutes instead of 25.
+3. **Portion grab-and-go snacks** (apple + peanut butter, trail mix, hard-boiled eggs) before early Monday classes.
+
+If you buy bulk packs on sale, compare per-ounce unit tags with our [discount calculator](/tools/discount-calculator) so a "2-for-$7" sticker does not trick you into overspending.
+
+## Cooking in a dorm room without a full kitchen
+
+If you only have a microwave and a mini-fridge, stick to microwaveable instant oats, canned beans with pre-cooked rice pouches, yogurt parfaits, hummus and pita wraps, and steamed-in-bag frozen vegetables. Combining two dorm-room breakfasts and three packed lunches per week with your meal plan cuts out expensive between-class convenience stops.
+
+## FAQ
+
+### How do I stop throwing away fresh vegetables living alone?
+
+Buy sturdy produce that lasts two weeks (carrots, onions, cabbage, apples, potatoes) and rely on frozen spinach, broccoli, peas, and berries for everything else. Frozen produce is flash-frozen at peak ripeness and costs zero extra prep time.
+
+### What if I share a tiny apartment fridge with three roommates?
+
+Stick to one reusable shallow bin for your shelf, batch-cook only three to four days ahead instead of seven, and label shared condiments clearly.
+
+### Is meal planning worth it if I already have a campus dining plan?
+
+Yes—even students on partial meal plans save easily by stocking simple breakfasts, study snacks, and Sunday dinners in their dorm instead of buying overpriced campus convenience-store items.
+
+## Sources
+
+- [USDA Food and Nutrition Service — Official USDA Food Plans](https://www.fns.usda.gov/cnpp/usda-food-plans-cost-food-reports)
+`,
 }
 
 export default post
