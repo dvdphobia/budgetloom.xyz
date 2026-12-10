@@ -12,7 +12,7 @@ export default function Footer() {
               <span className="footer-brand-name">BudgetLoom</span>
             </div>
             <p className="footer-desc">
-              Free budget printables and money guides for people who want to save more without stress.
+              Free money and school tools for college students, plus budget printables and practical guides. No sign-up. Calculations stay in your browser.
             </p>
             <div className="footer-social" style={{ marginTop: '1rem' }}>
               <a href="https://pinterest.com/budgetloom" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
@@ -25,16 +25,15 @@ export default function Footer() {
           </div>
           <div className="footer-col">
             <h4>Explore</h4>
+            <Link href="/tools">All tools</Link>
+            <Link href="/tools/category/budget">Budget tools</Link>
+            <Link href="/tools/category/debt">Debt tools</Link>
+            <Link href="/tools/category/school">School tools</Link>
+            <Link href="/tools/gpa-calculator">GPA calculator</Link>
+            <Link href="/tools/student-loan-payoff">Student loan payoff</Link>
+            <Link href="/budget-calculator">Monthly budget</Link>
             <Link href="/blog">Guides</Link>
-            <Link href="/blog#savings">Savings</Link>
-            <Link href="/blog#budgeting">Budgeting</Link>
-            <Link href="/blog#food">Food</Link>
-            <Link href="/blog#debt">Debt</Link>
             <Link href="/printables">Printables</Link>
-            <Link href="/free-budget-template">Budget Template</Link>
-            <Link href="/budget-calculator">Budget Calculator</Link>
-            <Link href="/tools/savings-goal-calculator">Savings Goal Calculator</Link>
-            <Link href="/tools/savings-challenge-generator">Savings Challenge Generator</Link>
             <Link href="/about">About</Link>
           </div>
           <div className="footer-col">

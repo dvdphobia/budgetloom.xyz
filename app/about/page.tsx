@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs'
 
 export const metadata = {
   title: 'About',
-  description: 'BudgetLoom helps people save money with simple printables and practical guides.',
+  description: 'BudgetLoom is a free set of browser tools, printables, and guides for student budgets and everyday money.',
   alternates: { canonical: 'https://budgetloom.xyz/about' },
 }
 
@@ -17,10 +17,11 @@ export default function About() {
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
           <h1 className="article-title">About BudgetLoom</h1>
           <div className="article-body">
-            <p>BudgetLoom makes money simple. We create printable planners and straightforward guides for people who want to save more, spend smarter, and stop stressing about cash.</p>
+            <p>BudgetLoom makes money simpler for students and anyone starting out. The free tools run in your browser. The printables and guides are there when you want something to keep.</p>
             <p>Whether you are trying to pay off debt, cut grocery costs, or finally build a budget that sticks, our tools are designed to help you take the first step today.</p>
             <h2>What we offer</h2>
             <ul>
+              <li><strong>Browser tools</strong> — budgets, loan payoff, GPA, bill splits, and a study timer. No account, and what you type stays on your device.</li>
               <li><strong>Budget printables</strong> — monthly budgets, expense trackers, savings challenges</li>
               <li><strong>Money guides</strong> — no jargon, no fluff, just tips that work</li>
               <li><strong>Meal planning tools</strong> to cut your grocery bill</li>
