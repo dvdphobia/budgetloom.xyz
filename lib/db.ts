@@ -12,7 +12,16 @@ export function normalizePostgresConnectionString(connectionString: string): str
   const base = connectionString.slice(0, queryIndex)
   const parts = connectionString.slice(queryIndex + 1).split('&').map(part => {
     const eq = part.indexOf('=')
-    const key = (eq === -1 ? part : part.slice(0, eq)).toLowerCase()
+    const rawKey = eq === -1 ? part : part.slice(0, eq)
+    // node-postgres reads these names through URLSearchParams, which decodes
+    // percent-encoding. Match that so `%73slmode` is still treated as sslmode.
+    let key = rawKey
+    try {
+      key = decodeURIComponent(rawKey.replace(/\+/g, ' '))
+    } catch {
+      key = rawKey
+    }
+    key = key.toLowerCase()
     const rawValue = eq === -1 ? '' : part.slice(eq + 1)
     let value = rawValue
     try {
