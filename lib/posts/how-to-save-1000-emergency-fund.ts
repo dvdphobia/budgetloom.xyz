@@ -5,7 +5,7 @@ const post: Post = {
   title: 'How to Build a $500–$1,000 Student Emergency Fund',
   seoTitle: 'How to Build a $1,000 Student Emergency Fund',
   description:
-    'Start with a $500 campus safety net, grow it toward $1,000 without starving your budget, and know what actually counts as an emergency.',
+    'Build a $500 campus safety net first, grow it toward a $1,000 student emergency fund without starving your budget, and learn what counts as an emergency.',
   date: '2026-07-14',
   updated: '2026-12-10',
   keyword: 'student emergency fund',

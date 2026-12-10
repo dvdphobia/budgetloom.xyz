@@ -1,21 +1,22 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
-import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
+import { ToolCard } from './ToolCard'
 import {
   clearRecentTools,
   getRecentToolEntries,
   RECENT_EVENT,
   type RecentToolEntry,
 } from './recentStorage'
+import type { ToolCategorySlug, ToolKind } from '@/lib/tools'
 
 export type RecentToolMeta = {
   slug: string
   href: string
   title: string
-  category: string
+  summary: string
+  category: ToolCategorySlug
+  kind: ToolKind
   categoryName: string
 }
 
@@ -81,30 +82,12 @@ export function RecentlyUsedSection({ tools }: { tools: RecentToolMeta[] }) {
       ) : (
         <div className="jk-recent-grid">
           {recentTools.map(item => (
-            <Link key={item.slug} href={item.href} className="jk-recent-card" prefetch={false}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0 }}>
-                <span className="cat-icon-sq" data-cat={item.category}>
-                  <CategoryIcon category={item.category} size={13} />
-                </span>
-                <span style={{ minWidth: 0 }}>
-                  <strong
-                    style={{
-                      display: 'block',
-                      fontSize: '0.84rem',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}
-                  >
-                    {item.title}
-                  </strong>
-                  <span style={{ display: 'block', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                    {item.categoryName} · {formatAge(item.ts)}
-                  </span>
-                </span>
-              </span>
-              <ArrowUpRight size={14} aria-hidden="true" style={{ color: 'var(--text-subtle)', flexShrink: 0 }} />
-            </Link>
+            <ToolCard
+              key={item.slug}
+              tool={item}
+              variant="row"
+              metaText={formatAge(item.ts)}
+            />
           ))}
         </div>
       )}

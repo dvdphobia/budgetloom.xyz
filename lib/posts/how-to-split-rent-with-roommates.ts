@@ -5,7 +5,7 @@ const post: Post = {
   title: 'How to Split Rent and Utilities Fairly With Roommates',
   seoTitle: 'How to Split Rent & Utilities With Roommates',
   description:
-    'Decide when to split rent 50/50 vs. by bedroom size or private bathroom, track shared apartment bills without awkward Venmo chases, and settle monthly balances in one transfer.',
+    'Decide when to split college rent 50/50 vs. by bedroom size, track shared apartment bills cleanly, and settle roommate balances in one transfer.',
   date: '2026-12-10',
   updated: '2026-12-10',
   keyword: 'how to split rent with roommates',

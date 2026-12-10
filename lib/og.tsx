@@ -29,7 +29,7 @@ export function renderOg({
   category?: string
 }) {
   const palette = (category && CATEGORY_COLORS[category.toLowerCase()]) || {
-    fg: '#0A7A55',
+    fg: '#04724D',
     bg: '#E3F4EC',
   }
 
@@ -44,10 +44,24 @@ export function renderOg({
           justifyContent: 'space-between',
           padding: 68,
           color: '#14171C',
-          background: '#FAFAF7',
+          background: `linear-gradient(145deg, ${palette.bg} 0%, #FAFAF7 58%, ${palette.bg} 100%)`,
           borderTop: `16px solid ${palette.fg}`,
+          position: 'relative',
         }}
       >
+        <div
+          style={{
+            position: 'absolute',
+            top: -80,
+            right: -80,
+            width: 320,
+            height: 320,
+            borderRadius: 999,
+            background: palette.bg,
+            border: `2px solid ${palette.fg}`,
+            opacity: 0.25,
+          }}
+        />
         <div
           style={{
             display: 'flex',
@@ -62,7 +76,7 @@ export function renderOg({
                 width: 44,
                 height: 44,
                 borderRadius: 12,
-                background: '#0A7A55',
+                background: '#04724D',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -135,7 +149,7 @@ export function renderOg({
           }}
         >
           <span>{eyebrow}</span>
-          <span style={{ color: '#0A7A55', fontWeight: 700 }}>budgetloom.xyz</span>
+          <span style={{ color: '#04724D', fontWeight: 700 }}>budgetloom.xyz</span>
         </div>
       </div>
     ),

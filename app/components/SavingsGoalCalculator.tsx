@@ -29,36 +29,40 @@ export default function SavingsGoalCalculator() {
     trackEvent('savings_schedule_exported')
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
-  return <section className="calculator" aria-label="Savings goal calculator" style={{display:'block'}}>
-    <div className="calculator-fields">
-      {[
-        {id:'target',label:'Target savings ($)',value:target,set:setTarget},
-        {id:'saved',label:'Already saved ($)',value:saved,set:setSaved},
-        {id:'months',label:'Time remaining (months)',value:months,set:setMonths}
-      ].map(field => <label key={field.id} htmlFor={field.id}>
-        <span>{field.label}</span><div className="money-input">
-          <input id={field.id} type="number" min={field.id==='months'?'1':'0'} max={field.id==='months'?'600':undefined}
-            step={field.id==='months'?'1':'0.01'} inputMode="decimal" value={field.value}
-            onChange={e=>field.set(e.target.value)} />
-        </div></label>)}
-    </div>
-    <div className="calculator-results" aria-live="polite">
-      <p className="eyebrow">Your savings plan</p>
-      <div className="result-total"><span>Monthly contribution</span>
-        <strong>{result.valid ? money.format(result.monthly) : 'Enter 1–600 months'}</strong>
+  return <section className="calculator-shell" aria-label="Savings goal calculator">
+    <div className="calculator">
+      <div className="calculator-fields">
+        {[
+          {id:'target',label:'Target savings ($)',value:target,set:setTarget},
+          {id:'saved',label:'Already saved ($)',value:saved,set:setSaved},
+          {id:'months',label:'Time remaining (months)',value:months,set:setMonths}
+        ].map(field => <label key={field.id} htmlFor={field.id}>
+          <span>{field.label}</span><div className="money-input">
+            <input id={field.id} type="number" min={field.id==='months'?'1':'0'} max={field.id==='months'?'600':undefined}
+              step={field.id==='months'?'1':'0.01'} inputMode="decimal" value={field.value}
+              onChange={e=>field.set(e.target.value)} />
+          </div></label>)}
       </div>
-      <dl>
-        <div><dt>Goal</dt><dd>{money.format(result.goal)}</dd></div>
-        <div><dt>Already saved</dt><dd>{money.format(result.existing)}</dd></div>
-        <div><dt>Still needed</dt><dd>{money.format(result.remaining)}</dd></div>
-      </dl>
-      <div role="progressbar" aria-label="Goal progress" aria-valuemin={0} aria-valuemax={100}
-        aria-valuenow={result.percent} style={{height:12,borderRadius:10,background:'#d1fae5',overflow:'hidden',marginTop:12}}>
-        <div style={{height:'100%',background:'#059669',width:result.percent+'%'}} />
+      <div className="calculator-results" aria-live="polite">
+        <p className="eyebrow">Your savings plan</p>
+        <div className="result-total"><span>Monthly contribution</span>
+          <strong>{result.valid ? money.format(result.monthly) : 'Enter 1–600 months'}</strong>
+        </div>
+        <dl>
+          <div><dt>Goal</dt><dd>{money.format(result.goal)}</dd></div>
+          <div><dt>Already saved</dt><dd>{money.format(result.existing)}</dd></div>
+          <div><dt>Still needed</dt><dd>{money.format(result.remaining)}</dd></div>
+        </dl>
+        <div role="progressbar" aria-label="Goal progress" aria-valuemin={0} aria-valuemax={100}
+          aria-valuenow={result.percent} style={{height:12,borderRadius:10,background:'rgba(255,255,255,0.16)',overflow:'hidden',marginTop:12}}>
+          <div style={{height:'100%',background:'var(--calc-panel-accent)',width:result.percent+'%'}} />
+        </div>
+        <p className="calculator-note">Illustrative contributions only. This calculation excludes interest, inflation, account fees, and investment returns.</p>
       </div>
-      <p className="calculator-note">Illustrative contributions only. This calculation excludes interest, inflation, account fees, and investment returns.</p>
     </div>
-    <button type="button" className="btn btn-primary" style={{marginTop:16}} onClick={exportCSV}
-      disabled={!result.valid || result.goal<=0}>Download savings schedule (CSV)</button>
+    <div className="row-actions">
+      <button type="button" className="btn btn-primary" onClick={exportCSV}
+        disabled={!result.valid || result.goal<=0}>Download savings schedule (CSV)</button>
+    </div>
   </section>
 }

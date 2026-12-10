@@ -5,7 +5,7 @@ const post: Post = {
   title: 'Monthly Budget Checklist & 10-Minute Weekly Money Routine',
   seoTitle: 'Monthly Budget Checklist & Weekly Routine',
   description:
-    'Follow a fast before-the-month checklist, a 10-minute Sunday money routine, and an end-of-month closeout built for college schedules.',
+    'Follow a fast start-of-month checklist, a 10-minute Sunday money routine, and an end-of-month budget closeout tailored for busy college schedules.',
   date: '2026-07-22',
   updated: '2026-12-10',
   keyword: 'monthly budget checklist',

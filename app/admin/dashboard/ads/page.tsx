@@ -4,12 +4,18 @@ import { useState, useEffect } from 'react'
 import { Save, Megaphone } from 'lucide-react'
 import { Button } from '@/app/components/ui/button'
 import { Switch } from '@/app/components/ui/switch'
-import { Label } from '@/app/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/app/components/ui/card'
 import { Badge } from '@/app/components/ui/badge'
 
+interface AdPlacementRow {
+  id: number
+  label: string
+  placement: string
+  enabled: boolean
+}
+
 export default function AdsManager() {
-  const [ads, setAds] = useState<any[]>([])
+  const [ads, setAds] = useState<AdPlacementRow[]>([])
   const [loading, setLoading] = useState(true)
   const [saved, setSaved] = useState<number | null>(null)
 
@@ -17,7 +23,7 @@ export default function AdsManager() {
     fetch('/api/admin/ads').then(r => r.json()).then(d => { setAds(d.ads || []); setLoading(false) })
   }, [])
 
-  function updateAd(id: number, field: string, value: any) {
+  function updateAd(id: number, field: keyof AdPlacementRow, value: boolean | string) {
     setAds(ads.map(a => a.id === id ? { ...a, [field]: value } : a))
   }
 

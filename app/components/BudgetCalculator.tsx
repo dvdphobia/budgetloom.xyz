@@ -115,7 +115,7 @@ export default function BudgetCalculator() {
   }
 
   return (
-    <section aria-label="Monthly budget builder" className="calculator" style={{ display: 'block' }}>
+    <section aria-label="Monthly budget builder" className="calculator-shell calculator-card-block">
       <div className="calculator-fields" style={{ marginBottom: '1rem' }}>
         <label htmlFor="budget-income">
           <span>Monthly take-home income</span>

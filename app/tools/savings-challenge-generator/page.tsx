@@ -9,9 +9,9 @@ import { getTool } from '@/lib/tools'
 const tool = getTool('savings-challenge-generator')
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Free 30-Day Savings Challenge Generator',
+  title: 'Free 30-Day Savings Challenge Tool',
   description:
-    'Create a custom 30-day savings challenge with exact daily deposits, a printable schedule, and a downloadable CSV. Runs in your browser.',
+    'Build a custom 30-day student savings challenge with varied daily deposits that total your exact goal, plus instant printing and CSV schedule download.',
   path: '/tools/savings-challenge-generator',
 })
 

@@ -7,8 +7,16 @@ import { Button } from '@/app/components/ui/button'
 import { Card, CardContent } from '@/app/components/ui/card'
 import { Badge } from '@/app/components/ui/badge'
 
+interface AdminPrintableRow {
+  id: number
+  title: string
+  description: string
+  price: string
+  pages: number
+}
+
 export default function PrintablesList() {
-  const [items, setItems] = useState<any[]>([])
+  const [items, setItems] = useState<AdminPrintableRow[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {

@@ -9,8 +9,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const result = await query('SELECT * FROM printables WHERE id = $1', [id])
     if (result.rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 })
     return NextResponse.json({ printable: result.rows[0] })
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error: unknown) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : 'Database error' }, { status: 500 })
   }
 }
 
@@ -30,8 +30,8 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     )
     if (result.rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 })
     return NextResponse.json({ success: true })
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error: unknown) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : 'Database error' }, { status: 500 })
   }
 }
 
@@ -42,7 +42,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     const result = await query('DELETE FROM printables WHERE id = $1 RETURNING id', [id])
     if (result.rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 })
     return NextResponse.json({ success: true })
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error: unknown) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : 'Database error' }, { status: 500 })
   }
 }

@@ -11,7 +11,7 @@ const tool = getTool('monthly-budget')
 export const metadata: Metadata = buildMetadata({
   title: 'Free Monthly Budget Calculator',
   description:
-    'Use this free monthly budget calculator to compare take-home income, needs, wants, savings, and debt payments in your browser with CSV export.',
+    'Plan college take-home pay, needs, wants, savings, and debt payments with this free monthly budget calculator and instant CSV export in your browser.',
   path: '/budget-calculator',
 })
 

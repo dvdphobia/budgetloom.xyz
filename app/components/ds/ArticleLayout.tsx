@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
+import '@/app/styles/article.css'
 import { AppShell } from '@/app/components/shell/AppShell'
+import { ToolCard, ToolCardGrid } from '@/app/components/shell/ToolCard'
 import AuthorBox from '@/app/components/AuthorBox'
 import NewsletterSignup from '@/app/components/NewsletterSignup'
 import { Breadcrumbs } from './Breadcrumbs'
@@ -124,32 +126,15 @@ export function ArticleLayout({
               {afterBody}
 
               {tryTools.length > 0 ? (
-                <section aria-label="Try the tool" style={{ marginTop: 'var(--space-8)' }}>
-                  <span className="eyebrow">Try the tool</span>
-                  <div className="jk-compact-grid" style={{ marginTop: '0.5rem' }}>
+                <section aria-labelledby="try-tool-heading" style={{ marginTop: 'var(--space-8)' }}>
+                  <h2 id="try-tool-heading" style={{ fontSize: 'var(--text-xl)', margin: '0 0 0.75rem' }}>
+                    Try the tool
+                  </h2>
+                  <ToolCardGrid count={tryTools.length}>
                     {tryTools.map(tool => (
-                      <Link
-                        key={tool.slug}
-                        href={tool.href}
-                        className="jk-compact-card"
-                        style={{ background: 'var(--primary-soft)', borderColor: 'color-mix(in srgb, var(--primary) 30%, var(--border))' }}
-                        prefetch={false}
-                      >
-                        <span className="cat-icon-sq" data-cat={tool.category} style={{ marginTop: 2 }}>
-                          <CategoryIcon category={tool.category} size={13} />
-                        </span>
-                        <div style={{ flex: 1 }}>
-                          <strong style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text)' }}>
-                            {tool.title}
-                          </strong>
-                          <p>{tool.summary}</p>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.78rem', fontWeight: 700, color: 'var(--primary)', marginTop: 6 }}>
-                            Try tool <ArrowRight size={13} aria-hidden="true" />
-                          </span>
-                        </div>
-                      </Link>
+                      <ToolCard key={tool.slug} tool={tool} headingLevel="h3" />
                     ))}
-                  </div>
+                  </ToolCardGrid>
                 </section>
               ) : null}
 

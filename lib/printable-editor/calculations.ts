@@ -15,7 +15,7 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
   sage: {
     id: 'sage',
     name: 'BudgetLoom Sage',
-    accent: '#059669',
+    accent: '#04724D',
     accentSoft: '#ecfdf5',
     accentDark: '#065f46',
     surface: '#f8faf9',
@@ -39,9 +39,9 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
   pastel: {
     id: 'pastel',
     name: 'Cute Pastel',
-    accent: '#e07a9a',
+    accent: '#B83B67',
     accentSoft: '#fdf2f6',
-    accentDark: '#9d3c5c',
+    accentDark: '#8B264B',
     surface: '#fff9fb',
     pageBg: '#fffefe',
     border: '#f3d3df',
@@ -51,7 +51,7 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
   ocean: {
     id: 'ocean',
     name: 'Ocean Study',
-    accent: '#2563eb',
+    accent: '#1D4ED8',
     accentSoft: '#eff6ff',
     accentDark: '#1e40af',
     surface: '#f8fbff',
@@ -63,7 +63,7 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
   terracotta: {
     id: 'terracotta',
     name: 'Warm Terracotta',
-    accent: '#c25934',
+    accent: '#B54724',
     accentSoft: '#fdf4f0',
     accentDark: '#8c3a1d',
     surface: '#fffbf8',
@@ -75,7 +75,7 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
   berry: {
     id: 'berry',
     name: 'Lavender Berry',
-    accent: '#7c3aed',
+    accent: '#6D28D9',
     accentSoft: '#f5f3ff',
     accentDark: '#5b21b6',
     surface: '#faf9ff',
@@ -87,7 +87,7 @@ export const THEMES: Record<ThemeId, ThemePalette> = {
   'bold-slate': {
     id: 'bold-slate',
     name: 'Bold Emerald Ink',
-    accent: '#047857',
+    accent: '#04724D',
     accentSoft: '#d1fae5',
     accentDark: '#064e3b',
     surface: '#f0fdf4',

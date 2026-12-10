@@ -1,6 +1,10 @@
 import Link from 'next/link'
 import { Check, Download, Lock } from 'lucide-react'
+import '@/app/styles/tools.css'
+import '@/app/styles/printable.css'
+import '@/app/styles/article.css'
 import { AppShell } from '@/app/components/shell/AppShell'
+import { ToolCard, ToolCardGrid } from '@/app/components/shell/ToolCard'
 import { ToolVisitTracker } from '@/app/components/shell/ToolVisitTracker'
 import SponsorBanner from '@/app/components/SponsorBanner'
 import PrintableEditor from '@/app/components/printable-editor/PrintableEditor'
@@ -12,7 +16,7 @@ import { ShareBar } from './ShareBar'
 import { site } from '@/lib/config'
 import { getPostsForCategory, getPostsForTool } from '@/lib/posts'
 import type { PrintableTemplateMeta } from '@/lib/printable-editor/types'
-import { getCategory, getTool, kindLabel } from '@/lib/tools'
+import { getCategory, getTool } from '@/lib/tools'
 
 const templateToolMap: Record<string, string> = {
   'budget-starter-bundle': 'printable-budget-starter',
@@ -48,15 +52,15 @@ export function PrintableShell({
 
   const appSchema = {
     '@context': 'https://schema.org',
-    '@type': ['WebApplication', 'SoftwareApplication'],
+    '@type': 'WebApplication',
     name: template.seoTitle,
     description: template.description,
+    url,
     applicationCategory: 'FinanceApplication',
-    operatingSystem: 'Web browser',
+    operatingSystem: 'Web',
     browserRequirements: 'Requires JavaScript. Runs locally in the browser.',
     isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    url,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
     image: ogImg,
     provider: { '@type': 'Organization', name: site.name, url: site.url },
   }
@@ -90,40 +94,41 @@ export function PrintableShell({
               <span>Auto-saves locally</span>
             </span>
           </div>
-
-          <div className="pe-topbar-share-wrap">
-            <ShareBar
-              title={`${template.name} — BudgetLoom`}
-              url={url}
-              ogImage={ogImg}
-              storyCardHref={`/share-card?kind=printable&slug=${template.id}`}
-            />
-          </div>
         </div>
 
         <h1>{template.name}</h1>
         <p>{template.description}</p>
       </div>
 
-      {/* Interactive printable editor above the fold */}
+      {/* Interactive printable editor immediately below title */}
       <PrintableEditor templateId={template.id} />
 
       <div className="pe-below-editor">
-        {/* Slim sponsor slot strictly below the tool */}
-        <div className="pe-sponsor-wrap">
-          <SponsorBanner slot="toolPage" />
+        <div className="pe-below-actions">
+          <div className="trust-row" style={{ marginTop: 0 }}>
+            <span>
+              <Check size={14} aria-hidden="true" /> Live in-browser editor
+            </span>
+            <span>
+              <Download size={14} aria-hidden="true" /> PDF, PNG, Social Square, Phone Wallpaper &amp; CSV
+            </span>
+            <span>
+              <Lock size={14} aria-hidden="true" /> Auto-saves locally · Zero uploads
+            </span>
+          </div>
+
+          <ShareBar
+            title={`${template.name} — BudgetLoom`}
+            url={url}
+            ogImage={ogImg}
+            storyCardHref={`/share-card?kind=printable&slug=${template.id}`}
+            variant="menu"
+          />
         </div>
 
-        <div className="trust-row" style={{ marginTop: 'var(--space-2)' }}>
-          <span>
-            <Check size={14} aria-hidden="true" /> Live in-browser editor
-          </span>
-          <span>
-            <Download size={14} aria-hidden="true" /> PDF, PNG, Social Square, Phone Wallpaper &amp; CSV
-          </span>
-          <span>
-            <Lock size={14} aria-hidden="true" /> Auto-saves locally · Zero uploads
-          </span>
+        {/* Slim sponsor slot strictly below the tool */}
+        <div className="pe-sponsor-wrap" style={{ marginTop: 'var(--space-5)' }}>
+          <SponsorBanner slot="toolPage" />
         </div>
 
         {template.howTo.length > 0 ? (
@@ -142,22 +147,11 @@ export function PrintableShell({
         {related.length > 0 ? (
           <section className="related-tools" aria-labelledby="pe-related-tools">
             <h2 id="pe-related-tools">Related tools</h2>
-            <div className="jk-compact-grid">
+            <ToolCardGrid count={related.length}>
               {related.map(item => (
-                <Link key={item.slug} href={item.href} className="jk-compact-card" prefetch={false}>
-                  <span className="cat-icon-sq" data-cat={item.category} style={{ marginTop: 2 }}>
-                    <CategoryIcon category={item.category} size={13} />
-                  </span>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.summary}</p>
-                    <span className="ds-badge" style={{ marginTop: 6 }}>
-                      {getCategory(item.category)?.name} · {kindLabel[item.kind]}
-                    </span>
-                  </div>
-                </Link>
+                <ToolCard key={item.slug} tool={item} headingLevel="h3" />
               ))}
-            </div>
+            </ToolCardGrid>
           </section>
         ) : null}
 

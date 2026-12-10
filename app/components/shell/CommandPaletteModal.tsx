@@ -100,7 +100,7 @@ export default function CommandPaletteModal({
     return () => window.clearTimeout(timer)
   }, [open])
 
-  const toolMap = useMemo(() => new Map(tools.map(t => [t.slug, t])), [tools])
+  const toolMap = useMemo(() => new Map(tools.map(t => [t.slug, t])), [])
 
   const rows: ResultRow[] = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -174,7 +174,7 @@ export default function CommandPaletteModal({
       }))
 
     return [...matchedTools, ...matchedCats, ...matchedGuides]
-  }, [query, recentSlugs, toolMap, categories, tools, guides])
+  }, [query, recentSlugs, toolMap])
 
   useEffect(() => {
     setSelectedIdx(0)

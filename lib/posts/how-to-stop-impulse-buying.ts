@@ -5,7 +5,7 @@ const post: Post = {
   title: 'How to Stop Impulse Buying on Campus (7 Rules That Stick)',
   seoTitle: 'How to Stop Impulse Buying in College',
   description:
-    'Seven practical rules to curb late-night delivery, one-click shopping, and stress spending in college without feeling deprived.',
+    'Use seven practical rules to curb late-night food delivery, one-click shopping, and stress spending in college without feeling overly restricted.',
   date: '2026-07-14',
   updated: '2026-12-10',
   keyword: 'how to stop impulse buying',

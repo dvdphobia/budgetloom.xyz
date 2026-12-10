@@ -7,7 +7,7 @@ function schedule(target: number) {
   const weights = Array.from({length:30},(_,i) => 3 + (i*7)%15)
   const total = weights.reduce((a,b)=>a+b,0)
   const values = weights.map(weight=>Math.floor(cents*weight/total))
-  let extra = cents - values.reduce((a,b)=>a+b,0)
+  const extra = cents - values.reduce((a,b)=>a+b,0)
   for (let i=0; i<extra; i++) values[i%30]++
   let running = 0
   return values.map((value,i)=>{ running+=value; return { day:i+1,amount:value/100,progress:running/100 } })

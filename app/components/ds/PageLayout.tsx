@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import '@/app/styles/article.css'
 import { AppShell } from '@/app/components/shell/AppShell'
 import { Breadcrumbs, type Crumb } from './Breadcrumbs'
 

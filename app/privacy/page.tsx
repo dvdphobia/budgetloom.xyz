@@ -5,7 +5,8 @@ import { buildMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Privacy Policy',
-  description: 'How BudgetLoom keeps calculations in your browser and handles analytics, local storage, ads, and optional email updates.',
+  description:
+    'See how BudgetLoom keeps your student budget numbers, grades, and drafts inside your browser, plus how we handle local storage, analytics, and sponsors.',
   path: '/privacy',
   image: '/opengraph-image',
 })

@@ -5,7 +5,7 @@ const post: Post = {
   title: 'College Budget Meal Plan for One (Cheap & Repeatable)',
   seoTitle: 'College Budget Meal Plan for One',
   description:
-    'Plan a simple, repeatable week of breakfasts, lunches, and dinners for one student without wasting produce or blowing your grocery budget.',
+    'Plan a simple, repeatable week of breakfasts, lunches, and dinners for one college student without wasting produce or overspending on weekly groceries.',
   date: '2026-07-07',
   updated: '2026-12-10',
   keyword: 'cheap meal plan for college students',

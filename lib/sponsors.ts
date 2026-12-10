@@ -23,24 +23,14 @@ export type SponsorCard = {
 }
 
 export const sponsorSlots: {
-  homepage: SponsorPlacement | null
   toolPage: SponsorPlacement | null
 } = {
-  homepage: null,
   toolPage: null,
 }
 
 export const sidebarSponsor: SponsorPlacement | null = null
 
 export const homepageStripSponsors: SponsorCard[] = []
-
-/**
- * Toggle whether the homepage sponsor strip renders crisp "Your brand here"
- * open slot cards alongside the "Want this slot? DM me on X" card when fewer
- * than 3 active sponsors are configured.
- */
-export const SHOW_OPEN_SPONSOR_SLOTS = true
-export const SPONSOR_STRIP_OPEN_SLOTS = 2
 
 export type SponsorSlotName = keyof typeof sponsorSlots
 

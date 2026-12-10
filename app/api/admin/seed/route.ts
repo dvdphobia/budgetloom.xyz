@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true, postsSeeded: postsCount, printablesSeeded: printablesCount })
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error: unknown) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : 'Seed failed' }, { status: 500 })
   }
 }

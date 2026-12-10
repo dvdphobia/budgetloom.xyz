@@ -5,7 +5,7 @@ const post: Post = {
   title: 'How to Budget With Irregular Income from Shifts, Tips & Gig Work',
   seoTitle: 'Budget With Irregular Income in College',
   description:
-    'A practical system for budgeting variable restaurant tips, campus shift changes, gig apps, and seasonal work without bouncing checks.',
+    'Use a practical system to budget variable restaurant tips, campus shift changes, gig apps, and seasonal student paychecks without missing monthly rent.',
   date: '2026-07-22',
   updated: '2026-12-10',
   keyword: 'how to budget with irregular income',

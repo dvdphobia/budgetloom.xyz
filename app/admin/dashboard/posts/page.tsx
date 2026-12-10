@@ -8,8 +8,16 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/app/components/ui/badge'
 import { Card } from '@/app/components/ui/card'
 
+interface AdminPostRow {
+  id: number
+  title: string
+  category: string
+  date: string
+  published: boolean
+}
+
 export default function PostsList() {
-  const [posts, setPosts] = useState<any[]>([])
+  const [posts, setPosts] = useState<AdminPostRow[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {

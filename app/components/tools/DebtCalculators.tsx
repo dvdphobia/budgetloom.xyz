@@ -87,14 +87,24 @@ const starterDebts: DebtRow[] = [
 export function DebtSnowballAvalanche() {
   const [rows, setRows] = useState<DebtRow[]>(starterDebts)
   const [extra, setExtra] = useState('80')
-  const debts: DebtInput[] = rows.map(row => ({
-    name: row.name || 'Debt',
-    balance: parseAmount(row.balance),
-    apr: parseAmount(row.apr),
-    minimum: parseAmount(row.minimum),
-  }))
-  const snowball = useMemo(() => simulateDebts(debts, parseAmount(extra), 'snowball'), [rows, extra])
-  const avalanche = useMemo(() => simulateDebts(debts, parseAmount(extra), 'avalanche'), [rows, extra])
+  const snowball = useMemo(() => {
+    const list: DebtInput[] = rows.map(row => ({
+      name: row.name || 'Debt',
+      balance: parseAmount(row.balance),
+      apr: parseAmount(row.apr),
+      minimum: parseAmount(row.minimum),
+    }))
+    return simulateDebts(list, parseAmount(extra), 'snowball')
+  }, [rows, extra])
+  const avalanche = useMemo(() => {
+    const list: DebtInput[] = rows.map(row => ({
+      name: row.name || 'Debt',
+      balance: parseAmount(row.balance),
+      apr: parseAmount(row.apr),
+      minimum: parseAmount(row.minimum),
+    }))
+    return simulateDebts(list, parseAmount(extra), 'avalanche')
+  }, [rows, extra])
   const interestGap = snowball.paidOff && avalanche.paidOff ? snowball.interest - avalanche.interest : 0
   const update = (id: string, patch: Partial<DebtRow>) => setRows(current => current.map(row => row.id === id ? { ...row, ...patch } : row))
 

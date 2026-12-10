@@ -5,7 +5,7 @@ const post: Post = {
   title: 'How to Save Money on Groceries in College (15 Practical Habits)',
   seoTitle: 'Save Money on Groceries in College',
   description:
-    'Fifteen repeatable grocery habits for students: unit-price math, freezer backups, store-brand swaps, and avoiding mid-aisle impulse traps.',
+    'Fifteen repeatable grocery shopping habits for college students: unit-price math, freezer backups, store-brand swaps, and skipping mid-aisle impulse buys.',
   date: '2026-07-14',
   updated: '2026-12-10',
   keyword: 'how to save money on groceries college',

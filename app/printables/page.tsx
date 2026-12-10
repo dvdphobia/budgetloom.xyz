@@ -1,23 +1,55 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import '@/app/styles/printable.css'
 import { AppShell } from '@/app/components/shell/AppShell'
-import { ToolMiniPreview } from '@/app/components/shell/ToolMiniPreview'
+import { ToolCard, ToolCardGrid, ToolSeeAllCard } from '@/app/components/shell/ToolCard'
 import { Breadcrumbs } from '@/app/components/ds/Breadcrumbs'
-import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
+import { site } from '@/lib/config'
 import { buildMetadata } from '@/lib/seo'
 import { ALL_PRINTABLE_TEMPLATES } from '@/lib/printable-editor/templates'
+import { getTool, tools } from '@/lib/tools'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Interactive Budget Printables & Template Editors',
+  title: 'Free Printable Budget Planners',
   description:
-    'Customize budget templates, savings challenges, meal planners, worksheets, spreadsheets, and debt trackers live in your browser. Export print-ready PDF, PNG, or CSV free.',
+    'Customize student budget templates, savings challenges, weekly meal planners, and debt sheets live in your browser, then export PDF, PNG, or CSV.',
   path: '/printables',
 })
 
 export default function PrintablesPage() {
+  const printableTools = ALL_PRINTABLE_TEMPLATES.map(template => {
+    const matched = getTool(template.toolSlug)
+    return (
+      matched || {
+        slug: template.id,
+        href: template.route,
+        title: template.name,
+        summary: template.summary,
+        category: 'printables' as const,
+        kind: 'printable' as const,
+      }
+    )
+  })
+
+  const listSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'BudgetLoom Free Printable Budget Planners',
+    numberOfItems: printableTools.length,
+    itemListElement: printableTools.map((tool, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: tool.title,
+      url: `${site.url}${tool.href}`,
+    })),
+  }
+
   return (
     <AppShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }}
+      />
+
       <div className="jk-cat-hero">
         <Breadcrumbs
           items={[
@@ -39,28 +71,16 @@ export default function PrintablesPage() {
         </p>
       </div>
 
-      <div className="jk-featured-grid">
-        {ALL_PRINTABLE_TEMPLATES.map(template => (
-          <Link href={template.route} className="jk-bento-card" key={template.id} prefetch={false}>
-            <div className="jk-preview-stage">
-              <ToolMiniPreview slug={template.id} category="printables" />
-            </div>
-            <div className="jk-bento-body">
-              <div className="jk-bento-title-row">
-                <span className="cat-icon-sq" data-cat="printables">
-                  <CategoryIcon category="printables" size={13} />
-                </span>
-                <h2>{template.name}</h2>
-              </div>
-              <p>{template.summary}</p>
-              <div className="jk-bento-foot">
-                <span>{template.badge} · PDF / PNG / CSV</span>
-                <ArrowRight size={13} aria-hidden="true" />
-              </div>
-            </div>
-          </Link>
+      <ToolCardGrid count={printableTools.length + 1}>
+        {printableTools.map(tool => (
+          <ToolCard key={tool.slug} tool={tool} headingLevel="h2" />
         ))}
-      </div>
+        <ToolSeeAllCard
+          href="/tools"
+          label={`Browse all ${tools.length} student tools`}
+          sublabel="Calculators, GPA math, study timers, and budget sheets"
+        />
+      </ToolCardGrid>
     </AppShell>
   )
 }

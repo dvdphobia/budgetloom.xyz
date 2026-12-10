@@ -2,16 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Lock, ShieldCheck, UserX, WifiOff } from 'lucide-react'
 import { AppShell } from './components/shell/AppShell'
-import { RecentlyUsedSection } from './components/shell/RecentlyUsedSection'
+import { RecentlyUsedLazy } from './components/shell/RecentlyUsedLazy'
 import { SponsorStrip } from './components/shell/SponsorStrip'
-import { ToolMiniPreview } from './components/shell/ToolMiniPreview'
+import { ToolCard, ToolCardGrid } from './components/shell/ToolCard'
 import { CategoryIcon } from './components/ds/CategoryIcon'
 import { FaqList } from './components/ds/FaqList'
 import { site } from '@/lib/config'
 import { getVisiblePosts } from '@/lib/content'
 import {
   commonTasks,
-  featuredByCategory,
   featuredGuides,
   mostUsedTools,
   quickStartChips,
@@ -27,7 +26,7 @@ import {
 
 const title = `BudgetLoom: ${tools.length} Free Student Tools, No Sign-Up`
 const description =
-  'Budgets, grades, study, and school tools. Free, private, no sign-up. Everything runs in your browser.'
+  'Free student tools for college budgets, loans, GPA math, study timers, and printable planners. No sign-up required; everything runs locally in your browser.'
 
 export const metadata: Metadata = buildMetadata({
   title,
@@ -63,7 +62,9 @@ export default async function Home() {
     slug: t.slug,
     href: t.href,
     title: t.title,
+    summary: t.summary,
     category: t.category,
+    kind: t.kind,
     categoryName: getCategory(t.category)?.name || t.category,
   }))
 
@@ -155,7 +156,7 @@ export default async function Home() {
         <SponsorStrip />
 
         {/* 4. Recently used */}
-        <RecentlyUsedSection tools={recentMeta} />
+        <RecentlyUsedLazy tools={recentMeta} />
 
         {/* 5. Most used (01..20) */}
         <section id="most-used" className="jk-most-used-layout" aria-labelledby="most-used-heading">
@@ -172,18 +173,13 @@ export default async function Home() {
           <div className="jk-most-used-box">
             {rankedTools.map((tool, idx) => {
               const rank = String(idx + 1).padStart(2, '0')
-              const cat = getCategory(tool.category)
               return (
-                <Link key={tool.slug} href={tool.href} className="jk-rank-row" prefetch={false}>
-                  <span className="jk-rank-left">
-                    <span className="jk-rank-num">{rank}</span>
-                    <span className="cat-icon-sq" data-cat={tool.category}>
-                      <CategoryIcon category={tool.category} size={12} />
-                    </span>
-                    <span className="jk-rank-title">{tool.title}</span>
-                  </span>
-                  <span className="jk-rank-cat">{cat?.name || tool.category}</span>
-                </Link>
+                <ToolCard
+                  key={tool.slug}
+                  tool={tool}
+                  variant="row"
+                  rank={rank}
+                />
               )
             })}
           </div>
@@ -211,12 +207,7 @@ export default async function Home() {
         {toolCategories.map((cat, idx) => {
           const num = String(idx + 1).padStart(2, '0')
           const catTools = toolsInCategory(cat.slug)
-          const featuredSlugs = featuredByCategory[cat.slug] || []
-          const featuredTools = featuredSlugs
-            .map(s => catTools.find(t => t.slug === s))
-            .filter((t): t is NonNullable<typeof t> => Boolean(t))
-          const featuredSet = new Set(featuredTools.map(t => t.slug))
-          const moreTools = catTools.filter(t => !featuredSet.has(t.slug))
+          const visibleTools = catTools.slice(0, 6)
           const catHref = cat.slug === 'printables' ? '/printables' : `/tools/category/${cat.slug}`
 
           return (
@@ -243,44 +234,11 @@ export default async function Home() {
                 </Link>
               </div>
 
-              <div className="jk-featured-grid">
-                {featuredTools.map(tool => (
-                  <Link key={tool.slug} href={tool.href} className="jk-bento-card" prefetch={false}>
-                    <div className="jk-preview-stage">
-                      <ToolMiniPreview slug={tool.slug} category={tool.category} />
-                    </div>
-                    <div className="jk-bento-body">
-                      <div className="jk-bento-title-row">
-                        <span className="cat-icon-sq" data-cat={tool.category}>
-                          <CategoryIcon category={tool.category} size={13} />
-                        </span>
-                        <h3>{tool.title}</h3>
-                      </div>
-                      <p>{tool.summary}</p>
-                      <div className="jk-bento-foot">
-                        <span>Open tool</span>
-                        <ArrowRight size={13} aria-hidden="true" />
-                      </div>
-                    </div>
-                  </Link>
+              <ToolCardGrid count={visibleTools.length}>
+                {visibleTools.map(tool => (
+                  <ToolCard key={tool.slug} tool={tool} headingLevel="h3" />
                 ))}
-              </div>
-
-              {moreTools.length > 0 ? (
-                <div className="jk-compact-grid">
-                  {moreTools.map(tool => (
-                    <Link key={tool.slug} href={tool.href} className="jk-compact-card" prefetch={false}>
-                      <span className="cat-icon-sq" data-cat={tool.category} style={{ marginTop: 2 }}>
-                        <CategoryIcon category={tool.category} size={13} />
-                      </span>
-                      <div>
-                        <h3>{tool.title}</h3>
-                        <p>{tool.summary}</p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
+              </ToolCardGrid>
 
               <div>
                 <Link href={catHref} className="jk-all-link" prefetch={false}>

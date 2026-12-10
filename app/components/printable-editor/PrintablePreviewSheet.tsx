@@ -108,7 +108,7 @@ export default function PrintablePreviewSheet({
                   fontWeight: 700,
                   letterSpacing: '0.09em',
                   textTransform: 'uppercase',
-                  color: isInkSaver ? colors.muted : colors.accent,
+                  color: isInkSaver ? colors.muted : colors.accentDark,
                   marginBottom: '4px',
                 }}
               >
@@ -451,17 +451,17 @@ function BudgetBody({
 
       {/* Main Budget / Spreadsheet Table */}
       <div style={{ border: `1px solid ${colors.border}`, borderRadius: '10px', overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: isSpreadsheet ? '11px' : '11.5px' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', fontSize: isSpreadsheet ? '11px' : '11.5px' }}>
           <thead>
             <tr style={{ backgroundColor: colors.tableHeaderBg, color: colors.tableHeaderText }}>
               {isSpreadsheet && <th style={{ padding: '8px 7px', textAlign: 'center', width: '28px', fontWeight: 700 }}>#</th>}
-              <th style={{ padding: '8px 10px', textAlign: 'left', fontWeight: 700 }}>Category</th>
+              <th style={{ padding: '8px 10px', textAlign: 'left', width: isSpreadsheet ? '84px' : '106px', fontWeight: 700 }}>Category</th>
               <th style={{ padding: '8px 10px', textAlign: 'left', fontWeight: 700 }}>Line Item</th>
-              <th style={{ padding: '8px 8px', textAlign: 'center', fontWeight: 700, width: '62px' }}>Due</th>
-              <th style={{ padding: '8px 10px', textAlign: 'right', fontWeight: 700, width: '88px' }}>Planned</th>
-              <th style={{ padding: '8px 10px', textAlign: 'right', fontWeight: 700, width: '88px' }}>Actual</th>
-              <th style={{ padding: '8px 10px', textAlign: 'right', fontWeight: 700, width: '84px' }}>Diff</th>
-              {isSpreadsheet && <th style={{ padding: '8px 8px', textAlign: 'left', fontWeight: 700, width: '115px' }}>Notes</th>}
+              <th style={{ padding: '8px 8px', textAlign: 'center', fontWeight: 700, width: '58px' }}>Due</th>
+              <th style={{ padding: '8px 10px', textAlign: 'right', fontWeight: 700, width: '82px' }}>Planned</th>
+              <th style={{ padding: '8px 10px', textAlign: 'right', fontWeight: 700, width: '82px' }}>Actual</th>
+              <th style={{ padding: '8px 10px', textAlign: 'right', fontWeight: 700, width: '78px' }}>Diff</th>
+              {isSpreadsheet && <th style={{ padding: '8px 8px', textAlign: 'left', fontWeight: 700, width: '112px' }}>Notes</th>}
               <th style={{ padding: '8px 8px', textAlign: 'center', fontWeight: 700, width: '44px' }}>Done</th>
             </tr>
           </thead>
@@ -517,33 +517,27 @@ function BudgetBody({
                     </td>
                   )}
                   <td style={{ padding: '6px 8px', textAlign: 'center' }}>
-                    <button
-                      type="button"
-                      className="pe-sheet-check-btn"
+                    <span
                       onClick={() => onToggleItem(item.id)}
-                      aria-label={`Mark ${item.label} as ${item.checked ? 'not done' : 'done'}`}
-                      aria-pressed={Boolean(item.checked)}
+                      title={`Toggle ${item.label}`}
+                      style={{
+                        width: '16px',
+                        height: '16px',
+                        borderRadius: '4px',
+                        border: `1.5px solid ${item.checked ? colors.accent : colors.checkboxBorder}`,
+                        backgroundColor: item.checked ? colors.accent : 'transparent',
+                        color: colors.accentText,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '10px',
+                        fontWeight: 800,
+                        lineHeight: 1,
+                        cursor: 'pointer',
+                      }}
                     >
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          width: '16px',
-                          height: '16px',
-                          borderRadius: '4px',
-                          border: `1.5px solid ${item.checked ? colors.accent : colors.checkboxBorder}`,
-                          backgroundColor: item.checked ? colors.accent : 'transparent',
-                          color: colors.accentText,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontSize: '10px',
-                          fontWeight: 800,
-                          lineHeight: 1,
-                        }}
-                      >
-                        {item.checked ? '✓' : ''}
-                      </span>
-                    </button>
+                      {item.checked ? '✓' : ''}
+                    </span>
                   </td>
                 </tr>
               )
@@ -725,6 +719,7 @@ function SavingsChallengeBody({
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
+                minHeight: compact ? '42px' : '56px',
                 gap: compact ? '2px' : '4px',
                 padding: compact ? '7px 4px' : '11px 6px',
                 borderRadius: compact ? '7px' : '10px',
@@ -857,7 +852,7 @@ function DebtPayoffBody({
       )}
 
       <div style={{ border: `1px solid ${colors.border}`, borderRadius: '10px', overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11.5px' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', fontSize: '11.5px' }}>
           <thead>
             <tr style={{ backgroundColor: colors.tableHeaderBg, color: colors.tableHeaderText }}>
               <th style={{ padding: '8px 8px', textAlign: 'center', width: '44px' }}>Order</th>
@@ -934,11 +929,10 @@ function DebtPayoffBody({
               const checked = state.completedMilestones.includes(idx)
               const targetPaid = (summary.totalStarting * m.pct) / 100
               return (
-                <button
+                <div
                   key={m.label}
-                  type="button"
                   onClick={() => onToggleMilestone(idx)}
-                  aria-pressed={checked}
+                  title={`Toggle ${m.label}`}
                   style={{
                     padding: '8px 6px',
                     borderRadius: '8px',
@@ -956,7 +950,7 @@ function DebtPayoffBody({
                   <div style={{ fontSize: '9.5px', color: colors.muted, marginTop: '2px', fontVariantNumeric: 'tabular-nums' }}>
                     {formatMoney(targetPaid, c)}
                   </div>
-                </button>
+                </div>
               )
             })}
           </div>
@@ -997,7 +991,7 @@ function MealPlannerBody({
 
       {state.sections.showMealGrid && (
         <div style={{ border: `1px solid ${colors.border}`, borderRadius: '10px', overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', fontSize: '11px' }}>
             <thead>
               <tr style={{ backgroundColor: colors.tableHeaderBg, color: colors.tableHeaderText }}>
                 <th style={{ padding: '7px 10px', textAlign: 'left', width: '92px' }}>Day</th>
@@ -1022,7 +1016,7 @@ function MealPlannerBody({
 
       {state.sections.showGroceryList && (
         <div style={{ border: `1px solid ${colors.border}`, borderRadius: '10px', overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11px' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', fontSize: '11px' }}>
             <thead>
               <tr style={{ backgroundColor: colors.accentSoft, color: isInkSaver ? colors.text : colors.accentDark }}>
                 <th style={{ padding: '7px 10px', textAlign: 'left', width: '95px' }}>Aisle / Group</th>
@@ -1044,32 +1038,26 @@ function MealPlannerBody({
                     {item.actual > 0 ? formatMoney(item.actual, c, true) : '—'}
                   </td>
                   <td style={{ padding: '5px 8px', textAlign: 'center' }}>
-                    <button
-                      type="button"
-                      className="pe-sheet-check-btn"
+                    <span
                       onClick={() => onToggleItem(item.id)}
-                      aria-label={`Toggle ${item.label}`}
-                      aria-pressed={Boolean(item.checked)}
+                      title={`Toggle ${item.label}`}
+                      style={{
+                        width: '15px',
+                        height: '15px',
+                        borderRadius: '4px',
+                        border: `1.5px solid ${item.checked ? colors.accent : colors.checkboxBorder}`,
+                        backgroundColor: item.checked ? colors.accent : 'transparent',
+                        color: colors.accentText,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '9.5px',
+                        fontWeight: 800,
+                        cursor: 'pointer',
+                      }}
                     >
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          width: '15px',
-                          height: '15px',
-                          borderRadius: '4px',
-                          border: `1.5px solid ${item.checked ? colors.accent : colors.checkboxBorder}`,
-                          backgroundColor: item.checked ? colors.accent : 'transparent',
-                          color: colors.accentText,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontSize: '9.5px',
-                          fontWeight: 800,
-                        }}
-                      >
-                        {item.checked ? '✓' : ''}
-                      </span>
-                    </button>
+                      {item.checked ? '✓' : ''}
+                    </span>
                   </td>
                 </tr>
               ))}

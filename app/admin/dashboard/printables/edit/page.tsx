@@ -9,8 +9,19 @@ import { Input } from '@/app/components/ui/input'
 import { Label } from '@/app/components/ui/label'
 import { Card, CardContent } from '@/app/components/ui/card'
 
+interface AdminPrintable {
+  id?: number
+  slug: string
+  title: string
+  description: string
+  price: string
+  pages: number
+  includes: string[]
+  file_url: string
+}
+
 export default function EditPrintable() {
-  const [item, setItem] = useState<any>(null)
+  const [item, setItem] = useState<AdminPrintable | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const router = useRouter()

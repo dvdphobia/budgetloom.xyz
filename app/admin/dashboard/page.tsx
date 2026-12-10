@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { FileText, FilePlus, Megaphone, Database, Sparkles, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Button } from '@/app/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -21,7 +21,7 @@ export default function OverviewPage() {
       setStats({
         posts: p.posts?.length || 0,
         printables: pr.printables?.length || 0,
-        adsEnabled: a.ads?.filter((ad: any) => ad.enabled).length || 0,
+        adsEnabled: a.ads?.filter((ad: { enabled?: boolean }) => ad.enabled).length || 0,
       })
     }).catch(() => {})
   }, [])

@@ -6,7 +6,8 @@ import { buildMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Contact',
-  description: 'Contact the BudgetLoom team for tool feedback, corrections, sponsorships, or general questions.',
+  description:
+    'Contact the BudgetLoom team to report a calculator bug, request a new student tool, suggest an editorial correction, or ask about site sponsorships.',
   path: '/contact',
   image: '/opengraph-image',
 })

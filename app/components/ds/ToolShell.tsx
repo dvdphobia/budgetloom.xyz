@@ -1,7 +1,10 @@
-import Link from 'next/link'
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import { Check, Lock, ShieldCheck } from 'lucide-react'
+import '@/app/styles/tools.css'
+import '@/app/styles/article.css'
 import { AppShell } from '@/app/components/shell/AppShell'
+import { ToolCard, ToolCardGrid } from '@/app/components/shell/ToolCard'
 import { ToolVisitTracker } from '@/app/components/shell/ToolVisitTracker'
 import SponsorBanner from '@/app/components/SponsorBanner'
 import { Breadcrumbs } from './Breadcrumbs'
@@ -14,7 +17,6 @@ import { getPostsForCategory, getPostsForTool } from '@/lib/posts'
 import {
   getCategory,
   getRelated,
-  kindLabel,
   type ToolDefinition,
 } from '@/lib/tools'
 
@@ -34,6 +36,7 @@ export function ToolShell({
   children: ReactNode
 }) {
   const category = getCategory(tool.category)
+  const categoryHref = tool.category === 'printables' ? '/printables' : `/tools/category/${tool.category}`
   const related = getRelated(tool)
   const url = `${site.url}${tool.href}`
   const displayTitle = titleOverride || tool.title
@@ -47,15 +50,15 @@ export function ToolShell({
 
   const appSchema = {
     '@context': 'https://schema.org',
-    '@type': ['WebApplication', 'SoftwareApplication'],
+    '@type': 'WebApplication',
     name: tool.seoTitle,
     description: displayDescription,
+    url,
     applicationCategory: tool.applicationCategory,
-    operatingSystem: 'Web browser',
+    operatingSystem: 'Web',
     browserRequirements: 'Requires JavaScript. Runs in the browser.',
     isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    url,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
     provider: { '@type': 'Organization', name: site.name, url: site.url },
   }
 
@@ -72,9 +75,7 @@ export function ToolShell({
           items={[
             { label: 'Home', href: '/' },
             { label: 'Tools', href: '/tools' },
-            ...(category
-              ? [{ label: category.name, href: `/tools/category/${category.slug}` }]
-              : []),
+            ...(category ? [{ label: category.name, href: categoryHref }] : []),
             { label: displayTitle },
           ]}
         />
@@ -82,7 +83,7 @@ export function ToolShell({
         <div className="jk-tool-meta-bar">
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
             {category ? (
-              <Chip href={`/tools/category/${category.slug}`} category={category.slug}>
+              <Chip href={categoryHref} category={category.slug}>
                 <CategoryIcon category={category.slug} size={13} />
                 <span>{category.name}</span>
               </Chip>
@@ -98,6 +99,7 @@ export function ToolShell({
             url={url}
             ogImage={ogImg}
             storyCardHref={`/share-card?kind=tool&slug=${tool.slug}`}
+            variant="menu"
           />
         </div>
 
@@ -143,22 +145,11 @@ export function ToolShell({
       {related.length > 0 ? (
         <section className="related-tools" aria-labelledby="related-tools-heading">
           <h2 id="related-tools-heading">Related tools</h2>
-          <div className="jk-compact-grid">
+          <ToolCardGrid count={related.length}>
             {related.map(item => (
-              <Link key={item.slug} href={item.href} className="jk-compact-card" prefetch={false}>
-                <span className="cat-icon-sq" data-cat={item.category} style={{ marginTop: 2 }}>
-                  <CategoryIcon category={item.category} size={13} />
-                </span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
-                  <span className="ds-badge" style={{ marginTop: 6 }}>
-                    {getCategory(item.category)?.name} · {kindLabel[item.kind]}
-                  </span>
-                </div>
-              </Link>
+              <ToolCard key={item.slug} tool={item} headingLevel="h3" />
             ))}
-          </div>
+          </ToolCardGrid>
         </section>
       ) : null}
 

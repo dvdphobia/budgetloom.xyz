@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint app lib scripts --ext .ts,.tsx,.js,.jsx,.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "generate:printables": "node scripts/generate-printables.mjs",
     "prebuild": "node scripts/generate-printables.mjs",
@@ -44,6 +44,7 @@
     "@types/pg": "^8.20.0",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
     "eslint": "^8",
     "eslint-config-next": "14.2.5",
     "typescript": "^5"

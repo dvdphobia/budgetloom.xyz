@@ -27,7 +27,7 @@ export default function Footer() {
             <Link href="/tools/category/school" prefetch={false}>School</Link>
             <Link href="/tools/category/everyday" prefetch={false}>Everyday</Link>
             <Link href="/tools/category/study" prefetch={false}>Study</Link>
-            <Link href="/tools/category/printables" prefetch={false}>Printables</Link>
+            <Link href="/printables" prefetch={false}>Printables</Link>
           </div>
 
           <div className="site-footer-col">

@@ -7,8 +7,8 @@ export async function GET(request: NextRequest) {
   try {
     const result = await query('SELECT * FROM printables ORDER BY id')
     return NextResponse.json({ printables: result.rows })
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+  } catch (error: unknown) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : 'Database error' }, { status: 500 })
   }
 }
 
@@ -29,8 +29,8 @@ export async function POST(request: NextRequest) {
       [slug, title, description || '', price || 'Free', pages || 1, includesArr, file_url || '']
     )
 
-    return NextResponse.json({ success: true, id: (result.rows[0] as any).id })
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return NextResponse.json({ success: true, id: (result.rows[0] as { id: number }).id })
+  } catch (error: unknown) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : 'Database error' }, { status: 500 })
   }
 }

@@ -11,8 +11,20 @@ import { Textarea } from '@/app/components/ui/textarea'
 import { Card, CardContent } from '@/app/components/ui/card'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/app/components/ui/select'
 
+interface AdminPost {
+  id?: number
+  slug: string
+  title: string
+  description: string
+  date: string
+  category: string
+  read_time: string
+  content: string
+  published: boolean
+}
+
 export default function EditPost() {
-  const [post, setPost] = useState<any>(null)
+  const [post, setPost] = useState<AdminPost | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [category, setCategory] = useState('')

@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   try {
     const result = await query('SELECT * FROM ad_placements ORDER BY id')
     return NextResponse.json({ ads: result.rows })
-  } catch (error: any) {
+  } catch {
     return NextResponse.json({ error: 'Ad configuration unavailable' }, { status: 500 })
   }
 }
@@ -23,7 +23,7 @@ export async function PUT(request: NextRequest) {
     )
     if (result.rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 })
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch {
     return NextResponse.json({ error: 'Ad configuration unavailable' }, { status: 500 })
   }
 }

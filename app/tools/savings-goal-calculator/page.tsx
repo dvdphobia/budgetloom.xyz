@@ -11,7 +11,7 @@ const tool = getTool('savings-goal-calculator')
 export const metadata: Metadata = buildMetadata({
   title: 'Free Savings Goal Calculator',
   description:
-    'Calculate monthly savings contributions toward a target goal with a free downloadable CSV savings schedule. Runs locally in your browser.',
+    'Calculate how much to save each month for textbooks, rent deposits, or emergencies with this free student savings goal calculator and CSV schedule export.',
   path: '/tools/savings-goal-calculator',
 })
 

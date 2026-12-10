@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
       'SELECT id, slug, title, description, date, category, read_time, published, created_at, updated_at FROM posts WHERE archived = false ORDER BY date DESC'
     )
     return NextResponse.json({ posts: result.rows })
-  } catch (error: any) {
+  } catch {
     return NextResponse.json({ error: 'Unable to load posts' }, { status: 500 })
   }
 }
@@ -35,8 +35,8 @@ export async function POST(request: NextRequest) {
     revalidatePath('/blog/' + slug)
     revalidatePath('/blog/[slug]', 'page')
     revalidatePath('/sitemap.xml')
-    return NextResponse.json({ success: true, id: (result.rows[0] as any).id })
-  } catch (error: any) {
+    return NextResponse.json({ success: true, id: (result.rows[0] as { id: number }).id })
+  } catch {
     return NextResponse.json({ error: 'Unable to create post' }, { status: 500 })
   }
 }

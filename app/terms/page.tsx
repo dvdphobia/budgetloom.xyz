@@ -5,7 +5,8 @@ import { buildMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Terms of Use',
-  description: 'Terms of use for BudgetLoom calculators, printable editors, and educational guides.',
+  description:
+    'Read the terms of use for BudgetLoom free student calculators, printable budget editors, and educational college money guides. Planning estimates only.',
   path: '/terms',
   image: '/opengraph-image',
 })

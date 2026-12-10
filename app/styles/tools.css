@@ -260,7 +260,14 @@
 .calculator-shell {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
+}
+
+.calculator-card-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
 }
 
 .calculator-fields {
@@ -603,6 +610,10 @@
 @media (max-width: 720px) {
   .calculator {
     grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+  .calculator-card-block {
     padding: var(--space-4);
   }
   .tool-grid {

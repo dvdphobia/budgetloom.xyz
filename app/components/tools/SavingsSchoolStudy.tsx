@@ -263,22 +263,6 @@ export function PomodoroTimer() {
     long: Math.min(60, Math.max(1, Math.round(parseAmount(longMin)) || 15)),
   }
 
-  const beep = () => {
-    if (!sound) return
-    try {
-      const context = new AudioContext()
-      const oscillator = context.createOscillator()
-      const gain = context.createGain()
-      oscillator.frequency.value = 740
-      oscillator.connect(gain)
-      gain.connect(context.destination)
-      gain.gain.setValueAtTime(0.04, context.currentTime)
-      gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.35)
-      oscillator.start()
-      oscillator.stop(context.currentTime + 0.35)
-    } catch { /* autoplay or audio unavailable */ }
-  }
-
   const secondsFor = (next: TimerMode) => lengths.current[next] * 60
 
   const start = () => {
@@ -309,7 +293,20 @@ export function PomodoroTimer() {
         setRemaining(left)
         return
       }
-      beep()
+      if (sound) {
+        try {
+          const context = new AudioContext()
+          const oscillator = context.createOscillator()
+          const gain = context.createGain()
+          oscillator.frequency.value = 740
+          oscillator.connect(gain)
+          gain.connect(context.destination)
+          gain.gain.setValueAtTime(0.04, context.currentTime)
+          gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.35)
+          oscillator.start()
+          oscillator.stop(context.currentTime + 0.35)
+        } catch { /* autoplay or audio unavailable */ }
+      }
       const finished = modeRef.current
       let next: TimerMode = 'focus'
       if (finished === 'focus') {

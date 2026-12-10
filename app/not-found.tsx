@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { AppShell } from '@/app/components/shell/AppShell'
-import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
+import { ToolCard, ToolCardGrid } from '@/app/components/shell/ToolCard'
 import { popularThisWeek } from '@/lib/popular'
-import { getCategory, getTool, kindLabel, tools } from '@/lib/tools'
+import { getTool, tools } from '@/lib/tools'
 
 export default function NotFound() {
   const popular = popularThisWeek.tools
@@ -32,22 +32,11 @@ export default function NotFound() {
         <div className="jk-sec-head">
           <h2 id="not-found-popular">Popular tools</h2>
         </div>
-        <div className="jk-compact-grid">
+        <ToolCardGrid count={popular.length}>
           {popular.map(tool => (
-            <Link key={tool.slug} href={tool.href} className="jk-compact-card">
-              <span className="cat-icon-sq" data-cat={tool.category} style={{ marginTop: 2 }}>
-                <CategoryIcon category={tool.category} size={13} />
-              </span>
-              <div>
-                <h3>{tool.title}</h3>
-                <p>{tool.summary}</p>
-                <span className="ds-badge" style={{ marginTop: 6 }}>
-                  {getCategory(tool.category)?.name} · {kindLabel[tool.kind]}
-                </span>
-              </div>
-            </Link>
+            <ToolCard key={tool.slug} tool={tool} headingLevel="h3" />
           ))}
-        </div>
+        </ToolCardGrid>
       </section>
     </AppShell>
   )

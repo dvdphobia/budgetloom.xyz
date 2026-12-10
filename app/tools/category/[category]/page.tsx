@@ -3,12 +3,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { AppShell } from '@/app/components/shell/AppShell'
-import { ToolMiniPreview } from '@/app/components/shell/ToolMiniPreview'
 import ToolDirectory from '@/app/components/ToolDirectory'
 import { Breadcrumbs } from '@/app/components/ds/Breadcrumbs'
 import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
 import { site } from '@/lib/config'
-import { featuredByCategory } from '@/lib/popular'
 import { getPostsForCategory } from '@/lib/posts'
 import { buildMetadata } from '@/lib/seo'
 import {
@@ -22,43 +20,72 @@ import {
 type Params = { category: string }
 
 export function generateStaticParams() {
-  return toolCategories.map(category => ({ category: category.slug }))
+  return toolCategories
+    .filter(category => category.slug !== 'printables')
+    .map(category => ({ category: category.slug }))
 }
 
 export const dynamicParams = false
 
-const categoryCopy: Record<ToolCategorySlug, { intro: string }> = {
+const categoryCopy: Record<
+  ToolCategorySlug,
+  { intro: string; seoTitle: string; seoDescription: string }
+> = {
   budget: {
     intro:
       'Build a paycheck-by-paycheck spending plan, sanity-check apartment rent against take-home income, and catch recurring subscriptions before they drain your checking account.',
+    seoTitle: 'Free Student Budget Tools',
+    seoDescription:
+      'Four free student budgeting tools for 50/30/20 splits, apartment rent limits, monthly cash flow, and recurring subscriptions. Browser-only, no sign-up.',
   },
   savings: {
     intro:
       'Pick a realistic emergency fund target, break down monthly or 30-day savings milestones, and see how consistent small deposits compound over time.',
+    seoTitle: 'Free Student Savings Calculators',
+    seoDescription:
+      'Four free student savings calculators for emergency funds, monthly savings goals, compound interest, and 30-day sprints. Private and browser-based.',
   },
   debt: {
     intro:
       'Model federal or private student loan payoff timelines, compare credit card interest costs, and test debt snowball versus avalanche strategies side by side.',
+    seoTitle: 'Free Student Loan & Debt Tools',
+    seoDescription:
+      'Three free student loan and debt calculators to model payoff dates, extra payments, credit card minimums, and snowball vs. avalanche savings.',
   },
   school: {
     intro:
       'Calculate weighted semester and cumulative GPA, find out the exact score needed on a final exam, and format clean APA or MLA reference drafts.',
+    seoTitle: 'Free College GPA & Grade Tools',
+    seoDescription:
+      'Three free college academic tools to calculate semester and cumulative GPA, final exam target scores, and APA 7 or MLA 9 citations in your browser.',
   },
   study: {
     intro:
       'Run focused Pomodoro study intervals with scheduled breaks or check essay word, character, and estimated reading counts right inside your browser.',
+    seoTitle: 'Free Student Study Tools',
+    seoDescription:
+      'Two free browser study tools for college students: a customizable Pomodoro focus timer and an instant essay word, character, and reading time counter.',
   },
   everyday: {
     intro:
       'Split rent and groceries fairly with roommates, check what an hourly campus job pays per month, convert travel currencies, and run quick discount or tip math.',
+    seoTitle: 'Free Roommate & Everyday Tools',
+    seoDescription:
+      'Six free student math tools to split roommate bills, calculate tips, convert hourly campus wages, estimate study-abroad currencies, and check discounts.',
   },
   printables: {
     intro:
       'Customize monthly budgets, savings challenges, weekly meal planners, and debt trackers live in your browser, then export clean Letter or A4 PDFs, PNGs, or CSV spreadsheets.',
+    seoTitle: 'Free Printable Budget Planners',
+    seoDescription:
+      'Customize printable student budgets, savings challenges, weekly meal planners, and debt trackers live in your browser with free PDF, PNG, and CSV export.',
   },
   templates: {
     intro:
       'Edit fillable 50/30/20 monthly templates, planned-vs-actual worksheets, and live spreadsheets right in your browser with instant PDF, PNG, or CSV export.',
+    seoTitle: 'Free Student Budget Templates',
+    seoDescription:
+      'Three free student budget templates, fillable planned-vs-actual worksheets, and live spreadsheets you can customize and export to PDF, PNG, or CSV.',
   },
 }
 
@@ -70,12 +97,10 @@ export async function generateMetadata({
   const { category: slug } = await params
   const category = getCategory(slug)
   if (!category) return { title: 'Not Found' }
-  const count = toolsInCategory(category.slug).length
-  const title = `Free ${category.name} Tools`
-  const description = `${count} free ${category.name.toLowerCase()} tools for students. ${category.description} No sign-up; everything runs in your browser.`
+  const copy = categoryCopy[category.slug]
   return buildMetadata({
-    title,
-    description,
+    title: copy.seoTitle,
+    description: copy.seoDescription,
     path: `/tools/category/${category.slug}`,
   })
 }
@@ -92,10 +117,6 @@ export default async function CategoryPage({
   const catIndex = toolCategories.findIndex(c => c.slug === category.slug)
   const catNumber = String(Math.max(0, catIndex) + 1).padStart(2, '0')
   const catTools = toolsInCategory(category.slug)
-  const featuredSlugs = featuredByCategory[category.slug] || []
-  const featuredTools = featuredSlugs
-    .map(s => catTools.find(t => t.slug === s))
-    .filter((t): t is NonNullable<typeof t> => Boolean(t))
 
   const cards = tools.map(tool => ({
     slug: tool.slug,
@@ -158,36 +179,6 @@ export default async function CategoryPage({
           </span>
         </div>
       </div>
-
-      {featuredTools.length > 0 ? (
-        <section style={{ marginBottom: '2rem' }} aria-labelledby="cat-featured-heading">
-          <div className="jk-sec-head">
-            <h2 id="cat-featured-heading">Featured in {category.name}</h2>
-          </div>
-          <div className="jk-featured-grid">
-            {featuredTools.map(tool => (
-              <Link key={tool.slug} href={tool.href} className="jk-bento-card" prefetch={false}>
-                <div className="jk-preview-stage">
-                  <ToolMiniPreview slug={tool.slug} category={tool.category} />
-                </div>
-                <div className="jk-bento-body">
-                  <div className="jk-bento-title-row">
-                    <span className="cat-icon-sq" data-cat={tool.category}>
-                      <CategoryIcon category={tool.category} size={13} />
-                    </span>
-                    <h3>{tool.title}</h3>
-                  </div>
-                  <p>{tool.summary}</p>
-                  <div className="jk-bento-foot">
-                    <span>Open tool</span>
-                    <ArrowRight size={13} aria-hidden="true" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
 
       <section aria-labelledby="cat-all-tools-heading">
         <div className="jk-sec-head">

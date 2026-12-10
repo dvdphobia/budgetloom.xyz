@@ -12,7 +12,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       return NextResponse.json({ error: 'Not found' }, { status: 404 })
     }
     return NextResponse.json({ post: result.rows[0] })
-  } catch (error: any) {
+  } catch {
     return NextResponse.json({ error: 'Post operation failed' }, { status: 500 })
   }
 }
@@ -50,7 +50,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     revalidatePath('/blog/[slug]', 'page')
     revalidatePath('/sitemap.xml')
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch {
     return NextResponse.json({ error: 'Post operation failed' }, { status: 500 })
   }
 }
@@ -69,7 +69,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     revalidatePath('/blog/[slug]', 'page')
     revalidatePath('/sitemap.xml')
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch {
     return NextResponse.json({ error: 'Post operation failed' }, { status: 500 })
   }
 }

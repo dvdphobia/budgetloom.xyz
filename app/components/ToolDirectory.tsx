@@ -1,9 +1,11 @@
 'use client'
 
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
-import { kindLabel, type ToolCategorySlug, type ToolKind } from '@/lib/tools'
+import '@/app/styles/tools.css'
+import { ToolCard, ToolCardGrid } from '@/app/components/shell/ToolCard'
+import type { ToolCategorySlug, ToolKind } from '@/lib/tools'
 
 export type DirectoryTool = {
   slug: string
@@ -15,7 +17,12 @@ export type DirectoryTool = {
   keywords: string[]
 }
 
-export type DirectoryCategory = { slug: ToolCategorySlug | 'all'; name: string; count?: number }
+export type DirectoryCategory = {
+  slug: ToolCategorySlug | 'all'
+  name: string
+  description?: string
+  count?: number
+}
 
 export default function ToolDirectory({
   tools,
@@ -23,6 +30,7 @@ export default function ToolDirectory({
   initialQuery = '',
   initialCategory = 'all',
   lockedCategory,
+  groupByCategory = false,
   headingLevel = 'h2',
 }: {
   tools: DirectoryTool[]
@@ -30,6 +38,7 @@ export default function ToolDirectory({
   initialQuery?: string
   initialCategory?: string
   lockedCategory?: ToolCategorySlug
+  groupByCategory?: boolean
   headingLevel?: 'h2' | 'h3'
 }) {
   const [query, setQuery] = useState(initialQuery)
@@ -70,8 +79,13 @@ export default function ToolDirectory({
     })
   }, [tools, query, category, lockedCategory])
 
-  const names = new Map(categories.map(item => [item.slug, item.name]))
-  const CardHeading = headingLevel
+  const showGroupedSections =
+    groupByCategory && !lockedCategory && category === 'all' && query.trim() === ''
+
+  const orderedCategories = useMemo(
+    () => categories.filter(c => c.slug !== 'all'),
+    [categories]
+  )
 
   return (
     <div className="directory" id="tools">
@@ -105,31 +119,30 @@ export default function ToolDirectory({
             All <span className="sb-count" style={{ marginLeft: 4 }}>{tools.length}</span>
           </button>
         )}
-        {categories
-          .filter(item => item.slug !== 'all')
-          .map(item => {
-            const catCount = item.count ?? countsByCategory.get(item.slug) ?? 0
-            return lockedCategory ? (
-              <Link
-                key={item.slug}
-                href={`/tools/category/${item.slug}`}
-                className={`hub-chip ${item.slug === lockedCategory ? 'is-on' : ''}`}
-                aria-current={item.slug === lockedCategory ? 'page' : undefined}
-              >
-                {item.name} <span style={{ opacity: 0.8, fontFamily: 'var(--font-mono), monospace', fontSize: '0.74rem' }}>{catCount}</span>
-              </Link>
-            ) : (
-              <button
-                key={item.slug}
-                type="button"
-                className="hub-chip"
-                aria-pressed={category === item.slug}
-                onClick={() => setCategory(item.slug)}
-              >
-                {item.name} <span style={{ opacity: 0.8, fontFamily: 'var(--font-mono), monospace', fontSize: '0.74rem', marginLeft: 4 }}>{catCount}</span>
-              </button>
-            )
-          })}
+        {orderedCategories.map(item => {
+          const catCount = item.count ?? countsByCategory.get(item.slug) ?? 0
+          const catHref = item.slug === 'printables' ? '/printables' : `/tools/category/${item.slug}`
+          return lockedCategory ? (
+            <Link
+              key={item.slug}
+              href={catHref}
+              className={`hub-chip ${item.slug === lockedCategory ? 'is-on' : ''}`}
+              aria-current={item.slug === lockedCategory ? 'page' : undefined}
+            >
+              {item.name} <span style={{ opacity: 0.85, fontFamily: 'var(--font-mono), monospace', fontSize: '0.74rem' }}>{catCount}</span>
+            </Link>
+          ) : (
+            <button
+              key={item.slug}
+              type="button"
+              className="hub-chip"
+              aria-pressed={category === item.slug}
+              onClick={() => setCategory(item.slug)}
+            >
+              {item.name} <span style={{ opacity: 0.85, fontFamily: 'var(--font-mono), monospace', fontSize: '0.74rem', marginLeft: 4 }}>{catCount}</span>
+            </button>
+          )
+        })}
       </div>
 
       <p className="hub-count" aria-live="polite" style={{ fontFamily: 'var(--font-mono), monospace', fontSize: '0.8rem' }}>
@@ -140,28 +153,44 @@ export default function ToolDirectory({
 
       {filtered.length === 0 ? (
         <p className="hub-empty">Nothing matches that filter. Try GPA, rent, loan, split, or PDF.</p>
-      ) : (
-        <div className="jk-compact-grid">
-          {filtered.map(tool => (
-            <Link key={tool.slug} href={tool.href} className="jk-compact-card" prefetch={false}>
-              <span className="cat-icon-sq" data-cat={tool.category} style={{ marginTop: 2 }}>
-                <CategoryIcon category={tool.category} size={13} />
-              </span>
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.4rem', marginBottom: 2 }}>
-                  <CardHeading style={{ fontSize: '0.88rem', fontWeight: 700, margin: 0 }}>
-                    {tool.title}
-                  </CardHeading>
+      ) : showGroupedSections ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '2.25rem' }}>
+          {orderedCategories.map((cat, idx) => {
+            const catTools = filtered.filter(t => t.category === cat.slug)
+            if (catTools.length === 0) return null
+            const catHref = cat.slug === 'printables' ? '/printables' : `/tools/category/${cat.slug}`
+            return (
+              <section key={cat.slug} className="jk-cat-section" aria-labelledby={`dir-cat-${cat.slug}`}>
+                <div className="jk-cat-header">
+                  <div>
+                    <div className="jk-cat-eyebrow">
+                      <span className="jk-cat-num">{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="jk-cat-tag">{cat.name}</span>
+                    </div>
+                    <h2 id={`dir-cat-${cat.slug}`}>{cat.name}</h2>
+                    {cat.description ? <p className="jk-cat-desc">{cat.description}</p> : null}
+                  </div>
+                  <Link href={catHref} className="jk-cat-count-box" prefetch={false}>
+                    <span className="jk-cat-count-num">{catTools.length}</span>
+                    <span>tools</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
                 </div>
-                <p>{tool.summary}</p>
-                <div style={{ display: 'flex', gap: '0.35rem', marginTop: 6, flexWrap: 'wrap' }}>
-                  <span className="ds-badge">{names.get(tool.category) || tool.category}</span>
-                  <span className="ds-badge">{kindLabel[tool.kind]}</span>
-                </div>
-              </div>
-            </Link>
-          ))}
+                <ToolCardGrid count={catTools.length}>
+                  {catTools.map(tool => (
+                    <ToolCard key={tool.slug} tool={tool} headingLevel="h3" />
+                  ))}
+                </ToolCardGrid>
+              </section>
+            )
+          })}
         </div>
+      ) : (
+        <ToolCardGrid count={filtered.length}>
+          {filtered.map(tool => (
+            <ToolCard key={tool.slug} tool={tool} headingLevel={headingLevel} />
+          ))}
+        </ToolCardGrid>
       )}
     </div>
   )

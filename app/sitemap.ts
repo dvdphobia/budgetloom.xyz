@@ -61,7 +61,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     catalogPages.push({ url, priority, changeFrequency: 'monthly' })
   }
   add(`${base}/tools`, 0.9)
-  for (const category of toolCategories) add(`${base}/tools/category/${category.slug}`, 0.65)
+  for (const category of toolCategories) {
+    if (category.slug !== 'printables') {
+      add(`${base}/tools/category/${category.slug}`, 0.65)
+    }
+  }
   for (const tool of tools) add(`${base}${tool.href}`, tool.builtHere ? 0.8 : 0.75)
 
   return [...staticPages, ...catalogPages, ...blogPages, ...printablePages].filter(

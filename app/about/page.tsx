@@ -6,9 +6,9 @@ import { buildMetadata } from '@/lib/seo'
 import { tools } from '@/lib/tools'
 
 export const metadata: Metadata = buildMetadata({
-  title: 'About BudgetLoom',
+  title: 'About',
   description:
-    'BudgetLoom is a free, privacy-first hub of in-browser money calculators, printable editors, and practical guides for college students.',
+    'Learn how BudgetLoom builds free, privacy-first money calculators, GPA tools, printable editors, and student guides that run locally in your browser.',
   path: '/about',
 })
 

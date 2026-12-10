@@ -1,19 +1,14 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { AppShell } from '@/app/components/shell/AppShell'
-import { ToolMiniPreview } from '@/app/components/shell/ToolMiniPreview'
 import ToolDirectory from '@/app/components/ToolDirectory'
 import { Breadcrumbs } from '@/app/components/ds/Breadcrumbs'
-import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
 import { site } from '@/lib/config'
-import { featuredByCategory } from '@/lib/popular'
 import { buildMetadata } from '@/lib/seo'
 import { toolCategories, tools, toolsInCategory } from '@/lib/tools'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Free Student Money & School Tools',
-  description: `Browse all ${tools.length} free BudgetLoom tools for college budgets, student loans, GPA math, and printable planners. No sign-up required.`,
+  description: `Browse all ${tools.length} free BudgetLoom calculators, GPA planners, study timers, and printable budget templates for college students with no sign-up required.`,
   path: '/tools',
 })
 
@@ -68,64 +63,12 @@ export default function ToolsIndexPage() {
         categories={toolCategories.map(category => ({
           slug: category.slug,
           name: category.name,
+          description: category.description,
           count: toolsInCategory(category.slug).length,
         }))}
+        groupByCategory
         headingLevel="h2"
       />
-
-      <div style={{ marginTop: '2.5rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-        {toolCategories.map((cat, idx) => {
-          const catTools = toolsInCategory(cat.slug)
-          const featuredSlugs = featuredByCategory[cat.slug] || []
-          const featuredTools = featuredSlugs
-            .map(s => catTools.find(t => t.slug === s))
-            .filter((t): t is NonNullable<typeof t> => Boolean(t))
-          const catHref = cat.slug === 'printables' ? '/printables' : `/tools/category/${cat.slug}`
-
-          return (
-            <section key={cat.slug} className="jk-cat-section" aria-labelledby={`dir-cat-${cat.slug}`}>
-              <div className="jk-cat-header">
-                <div>
-                  <div className="jk-cat-eyebrow">
-                    <span className="jk-cat-num">{String(idx + 1).padStart(2, '0')}</span>
-                    <span className="jk-cat-tag">{cat.name}</span>
-                  </div>
-                  <h2 id={`dir-cat-${cat.slug}`}>{cat.name}</h2>
-                  <p className="jk-cat-desc">{cat.description}</p>
-                </div>
-                <Link href={catHref} className="jk-cat-count-box" prefetch={false}>
-                  <span className="jk-cat-count-num">{catTools.length}</span>
-                  <span>tools</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="jk-featured-grid">
-                {featuredTools.map(tool => (
-                  <Link key={tool.slug} href={tool.href} className="jk-bento-card" prefetch={false}>
-                    <div className="jk-preview-stage">
-                      <ToolMiniPreview slug={tool.slug} category={tool.category} />
-                    </div>
-                    <div className="jk-bento-body">
-                      <div className="jk-bento-title-row">
-                        <span className="cat-icon-sq" data-cat={tool.category}>
-                          <CategoryIcon category={tool.category} size={13} />
-                        </span>
-                        <h3>{tool.title}</h3>
-                      </div>
-                      <p>{tool.summary}</p>
-                      <div className="jk-bento-foot">
-                        <span>Open tool</span>
-                        <ArrowRight size={13} aria-hidden="true" />
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )
-        })}
-      </div>
     </AppShell>
   )
 }

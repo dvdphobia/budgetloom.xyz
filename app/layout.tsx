@@ -1,17 +1,16 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import './globals.css'
-import { Bricolage_Grotesque, Inter } from 'next/font/google'
-import { cn } from '@/lib/utils'
+import { Bricolage_Grotesque } from 'next/font/google'
+import { DeferredAnalytics } from './components/shell/DeferredAnalytics'
 import { site } from '@/lib/config'
 import { tools } from '@/lib/tools'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'optional' })
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['600', '700', '800'],
+  weight: ['700', '800'],
   variable: '--font-display',
-  display: 'optional',
+  display: 'swap',
+  preload: true,
 })
 
 const SITE_URL = site.url
@@ -72,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const validAdsense = ADSENSE_CLIENT && /^ca-pub-\d+$/.test(ADSENSE_CLIENT) ? ADSENSE_CLIENT : null
 
   return (
-    <html lang="en" className={cn(inter.variable, bricolage.variable)} suppressHydrationWarning>
+    <html lang="en" className={bricolage.variable} suppressHydrationWarning>
       <head>
         {validAdsense ? <meta name="google-adsense-account" content={validAdsense} /> : null}
         <script
@@ -85,13 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-CRZCXM56DQ" strategy="lazyOnload" />
-        <Script id="google-analytics" strategy="lazyOnload">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-CRZCXM56DQ');
-        `}</Script>
+        <DeferredAnalytics />
         {children}
       </body>
     </html>

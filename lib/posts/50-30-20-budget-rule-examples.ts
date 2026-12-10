@@ -5,7 +5,7 @@ const post: Post = {
   title: 'The 50/30/20 Budget Rule for College Students (With Examples)',
   seoTitle: '50/30/20 Budget Rule for College Students',
   description:
-    'See how the 50/30/20 budget rule works on $900, $1,500, and $2,400 student budgets—and when to switch to 60/20/20 or 70/20/10.',
+    'See how the 50/30/20 budget rule works on $900, $1,500, and $2,400 student budgets, plus when high rent calls for a 60/20/20 or 70/20/10 split instead.',
   date: '2026-07-22',
   updated: '2026-12-10',
   keyword: '50 30 20 rule for college students',

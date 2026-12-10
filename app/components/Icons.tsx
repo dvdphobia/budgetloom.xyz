@@ -113,7 +113,7 @@ export const Icon = {
 // Logo mark — stylized loom/weaving pattern
 export const LogoMark = ({ size = 28 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
-    <rect width="28" height="28" rx="7" fill="#059669" />
+    <rect width="28" height="28" rx="7" fill="#04724D" />
     <path d="M7 8h14M7 12h14M7 16h14M7 20h14" stroke="white" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
     <path d="M10 7v14M14 7v14M18 7v14" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
     <circle cx="14" cy="14" r="2" fill="#fef3c7" />
@@ -123,12 +123,12 @@ export const LogoMark = ({ size = 28 }: { size?: number }) => (
 // Card cover patterns — sophisticated, unique per category
 export function CardCover({ category, variant = 'green' }: { category?: string, variant?: string }) {
   const colors: Record<string, [string, string]> = {
-    savings: ['#059669', '#d1fae5'],
+    savings: ['#04724D', '#d1fae5'],
     food: ['#d97706', '#fef3c7'],
     budgeting: ['#2563eb', '#dbeafe'],
     debt: ['#dc2626', '#fee2e2'],
     lifestyle: ['#7c3aed', '#ede9fe'],
-    printable: ['#059669', '#ecfdf5'],
+    printable: ['#04724D', '#ecfdf5'],
   }
 
   const [c1, c2] = colors[category?.toLowerCase() || variant] || colors.printable
@@ -173,18 +173,18 @@ export function PrintablePreview({ pages }: { pages: number }) {
       <rect x="35" y="30" width="120" height="240" rx="6" fill="white" stroke="#e5e7eb" strokeWidth="1" filter="drop-shadow(0 4px 12px rgba(0,0,0,0.06))" />
       {/* Page content lines */}
       <g fill="none" stroke="#e5e7eb" strokeWidth="1" strokeLinecap="round">
-        <line x1="50" y1="55" x2="120" y2="55" stroke="#059669" strokeWidth="2" />
+        <line x1="50" y1="55" x2="120" y2="55" stroke="#04724D" strokeWidth="2" />
         <line x1="50" y1="75" x2="140" y2="75" />
         <line x1="50" y1="85" x2="130" y2="85" />
         <line x1="50" y1="105" x2="140" y2="105" />
         <line x1="50" y1="115" x2="100" y2="115" />
         {/* Mini chart */}
         <rect x="50" y="135" width="90" height="50" rx="4" stroke="#d1fae5" fill="#ecfdf5" />
-        <line x1="60" y1="170" x2="60" y2="150" stroke="#059669" strokeWidth="2" />
-        <line x1="75" y1="170" x2="75" y2="155" stroke="#059669" strokeWidth="2" />
-        <line x1="90" y1="170" x2="90" y2="145" stroke="#059669" strokeWidth="2" />
-        <line x1="105" y1="170" x2="105" y2="160" stroke="#059669" strokeWidth="2" />
-        <line x1="120" y1="170" x2="120" y2="140" stroke="#059669" strokeWidth="2" />
+        <line x1="60" y1="170" x2="60" y2="150" stroke="#04724D" strokeWidth="2" />
+        <line x1="75" y1="170" x2="75" y2="155" stroke="#04724D" strokeWidth="2" />
+        <line x1="90" y1="170" x2="90" y2="145" stroke="#04724D" strokeWidth="2" />
+        <line x1="105" y1="170" x2="105" y2="160" stroke="#04724D" strokeWidth="2" />
+        <line x1="120" y1="170" x2="120" y2="140" stroke="#04724D" strokeWidth="2" />
         {/* Bottom lines */}
         <line x1="50" y1="205" x2="140" y2="205" />
         <line x1="50" y1="215" x2="120" y2="215" />

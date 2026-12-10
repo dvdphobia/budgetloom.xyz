@@ -63,7 +63,7 @@ function getPool(): Pool {
   return pool
 }
 
-export async function query(text: string, params?: any[]) {
+export async function query(text: string, params?: unknown[]) {
   const client = getPool()
   const result = await client.query(text, params || [])
   return result
@@ -189,7 +189,7 @@ export async function getSettings(): Promise<Record<string, string>> {
   try {
     const result = await query('SELECT key, value FROM site_settings')
     const settings: Record<string, string> = {}
-    for (const row of result.rows as any[]) {
+    for (const row of result.rows as { key: string; value: string }[]) {
       settings[row.key] = row.value
     }
     return settings
@@ -202,7 +202,7 @@ export async function getSettings(): Promise<Record<string, string>> {
 export async function getAdPlacements() {
   try {
     const result = await query('SELECT * FROM ad_placements ORDER BY id')
-    return result.rows as any[]
+    return result.rows as Record<string, unknown>[]
   } catch {
     return []
   }
@@ -216,7 +216,7 @@ export async function getAdByPlacement(placement: string) {
       [placement]
     )
     if (result.rows.length > 0) {
-      return (result.rows[0] as any).ad_code
+      return (result.rows[0] as { ad_code?: string }).ad_code
     }
     return null
   } catch {
@@ -230,7 +230,7 @@ export async function getAllPosts() {
     const result = await query(
       'SELECT id, slug, title, description, date, category, read_time, published, created_at, updated_at FROM posts ORDER BY date DESC'
     )
-    return result.rows as any[]
+    return result.rows as Record<string, unknown>[]
   } catch {
     return []
   }
@@ -250,7 +250,7 @@ export async function getPostBySlugDB(slug: string) {
 export async function getAllPrintables() {
   try {
     const result = await query('SELECT * FROM printables ORDER BY id')
-    return result.rows as any[]
+    return result.rows as Record<string, unknown>[]
   } catch {
     return []
   }

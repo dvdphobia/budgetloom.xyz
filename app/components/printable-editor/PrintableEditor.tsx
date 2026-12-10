@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowDown,
   ArrowUp,
@@ -119,14 +119,17 @@ export default function PrintableEditor({ templateId }: { templateId: PrintableT
   }, [state, hydrated])
 
   // Scale preview smoothly to fit available container width on desktop & mobile
-  useEffect(() => {
+  const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
+  useIsoLayoutEffect(() => {
     const viewport = viewportRef.current
     const sheet = sheetRef.current
     if (!viewport || !sheet) return
 
     const updateScale = () => {
-      const availWidth = Math.max(240, viewport.clientWidth - 24)
-      const naturalW = state.orientation === 'landscape' ? 920 : 720
+      const vpWidth = viewport.getBoundingClientRect().width || viewport.clientWidth
+      const availWidth = Math.max(220, Math.floor(vpWidth) - 16)
+      const baseW = state.orientation === 'landscape' ? 920 : 720
+      const naturalW = Math.max(baseW, sheet.scrollWidth || baseW)
       const nextScale = Math.min(1, availWidth / naturalW)
       setPreviewScale(nextScale)
       setSheetNaturalHeight(sheet.offsetHeight || (state.orientation === 'landscape' ? 680 : 940))
@@ -136,7 +139,14 @@ export default function PrintableEditor({ templateId }: { templateId: PrintableT
     const ro = new ResizeObserver(updateScale)
     ro.observe(viewport)
     ro.observe(sheet)
-    return () => ro.disconnect()
+    window.addEventListener('resize', updateScale)
+    const mo = new MutationObserver(updateScale)
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-sidebar'] })
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', updateScale)
+      mo.disconnect()
+    }
   }, [state.orientation, state.paperSize, state.items.length, state.debts.length, state.challengeLength, state.extraBlankRows, state.sections])
 
   const update = useCallback(<K extends keyof PrintableEditorState>(key: K, value: PrintableEditorState[K]) => {
@@ -799,6 +809,14 @@ export default function PrintableEditor({ templateId }: { templateId: PrintableT
                                 />
                               </div>
                             )}
+                            <label className="pe-toggle-item" style={{ marginTop: '0.4rem', minHeight: 28 }}>
+                              <input
+                                type="checkbox"
+                                checked={Boolean(item.checked)}
+                                onChange={() => toggleItemChecked(item.id)}
+                              />
+                              <span>Mark done</span>
+                            </label>
                           </div>
                         ))}
                       </div>
@@ -889,6 +907,25 @@ export default function PrintableEditor({ templateId }: { templateId: PrintableT
                             </div>
                           </div>
                         ))}
+                      </div>
+                    </fieldset>
+                    <fieldset className="pe-group">
+                      <legend>Payoff Milestones</legend>
+                      <div className="pe-chip-row">
+                        {['10% Paid', '25% Paid', '50% Halfway', '75% Paid', '90% Almost!', '100% Debt-Free'].map((label, idx) => {
+                          const active = state.completedMilestones.includes(idx)
+                          return (
+                            <button
+                              key={label}
+                              type="button"
+                              className={`pe-mini-chip ${active ? 'is-on' : ''}`}
+                              aria-pressed={active}
+                              onClick={() => toggleDebtMilestone(idx)}
+                            >
+                              {active ? '✓ ' : ''}{label}
+                            </button>
+                          )
+                        })}
                       </div>
                     </fieldset>
                   </>
@@ -995,6 +1032,14 @@ export default function PrintableEditor({ templateId }: { templateId: PrintableT
                                 <input type="number" min={0} step={0.5} value={item.actual} onChange={e => updateItem(item.id, { actual: Math.max(0, Number(e.target.value) || 0) })} />
                               </label>
                             </div>
+                            <label className="pe-toggle-item" style={{ marginTop: '0.4rem', minHeight: 28 }}>
+                              <input
+                                type="checkbox"
+                                checked={Boolean(item.checked)}
+                                onChange={() => toggleItemChecked(item.id)}
+                              />
+                              <span>Got it</span>
+                            </label>
                           </div>
                         ))}
                       </div>

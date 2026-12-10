@@ -5,7 +5,7 @@ const post: Post = {
   title: 'The 30-Day Money-Saving Challenge for Students',
   seoTitle: '30-Day Money-Saving Challenge for Students',
   description:
-    'Pick a realistic 30-day savings target, generate daily deposits that fit campus paychecks, and keep the momentum going after day 30.',
+    'Pick a realistic 30-day student savings target, generate daily deposits tailored to campus paychecks, and keep building your cash cushion after day 30.',
   date: '2026-07-07',
   updated: '2026-12-10',
   keyword: '30 day money saving challenge',

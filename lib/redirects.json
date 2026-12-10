@@ -43,5 +43,10 @@
     "source": "/blog/modern-home-office-setup-on-a-budget",
     "destination": "/tools/category/study",
     "reason": "Retired off-topic desk hardware funnel to study tools hub"
+  },
+  {
+    "source": "/tools/category/printables",
+    "destination": "/printables",
+    "reason": "Consolidate duplicate printables directory onto canonical /printables page"
   }
 ]

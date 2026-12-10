@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import '@/app/styles/article.css'
 import { AppShell } from '../components/shell/AppShell'
+import { GuideCoverArt } from '../components/blog/GuideCoverArt'
 import { Breadcrumbs } from '../components/ds/Breadcrumbs'
 import { CategoryIcon } from '../components/ds/CategoryIcon'
 import { Chip } from '../components/ds/Chip'
@@ -12,7 +14,7 @@ import { buildMetadata } from '@/lib/seo'
 export const metadata: Metadata = buildMetadata({
   title: 'Student Money & School Guides',
   description:
-    'Practical guides for college students on budgeting, paying off student loans, meal prep, roommate rent, and GPA math.',
+    'Practical guides for college students on monthly budgeting, paying off student loans, roommate rent splits, cheap meals, and raising your semester GPA.',
   path: '/blog',
 })
 
@@ -91,18 +93,13 @@ export default async function BlogPage() {
 
       {featured ? (
         <Link href={`/blog/${featured.slug}`} className="blog-featured-card" prefetch={false}>
-          <div
-            className="blog-featured-cover guide-cover"
-            data-cat={featured.category.toLowerCase()}
-            style={{ height: 'auto', borderBottom: 0 }}
-          >
-            <span
-              className={`ds-chip ds-chip--${featured.category.toLowerCase().replace(/\s+/g, '-')}`}
-            >
-              {featured.category}
-            </span>
-            <span className="ds-badge ds-badge--highlight">Featured guide</span>
-          </div>
+          <GuideCoverArt
+            size="featured"
+            title={featured.title}
+            category={featured.category}
+            readTime={featured.readTime}
+            badgeLabel="Featured guide"
+          />
           <div className="blog-featured-body">
             <h2>{featured.title}</h2>
             <p>{featured.description}</p>
@@ -135,16 +132,19 @@ export default async function BlogPage() {
                 <h2>{cat}</h2>
                 <span className="jk-count-pill">{catPosts.length} guides</span>
               </div>
-              <div className="jk-compact-grid">
+              <div className="blog-card-grid">
                 {catPosts.map(post => (
-                  <Link href={`/blog/${post.slug}`} className="jk-compact-card" key={post.slug} prefetch={false}>
-                    <span className="cat-icon-sq" data-cat="guides" style={{ marginTop: 2 }}>
-                      <CategoryIcon category={post.category} size={13} />
-                    </span>
-                    <div>
+                  <Link href={`/blog/${post.slug}`} className="blog-post-card" key={post.slug} prefetch={false}>
+                    <GuideCoverArt
+                      size="card"
+                      title={post.title}
+                      category={post.category}
+                      readTime={post.readTime}
+                    />
+                    <div className="blog-post-card-body">
                       <h3>{post.title}</h3>
                       <p>{post.description}</p>
-                      <div className="card-meta" style={{ marginTop: 6 }}>
+                      <div className="card-meta" style={{ marginTop: 'auto', paddingTop: '0.45rem' }}>
                         <span>{post.readTime} read</span>
                         {formatShortDate(post.updatedAt || post.date) ? (
                           <span>Updated {formatShortDate(post.updatedAt || post.date)}</span>

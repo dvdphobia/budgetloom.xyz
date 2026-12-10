@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import { getCategory, getRelated, getTool } from '@/lib/tools'
+import { ToolCard, ToolCardGrid } from '@/app/components/shell/ToolCard'
+import { getRelated, getTool } from '@/lib/tools'
 
 export default function RelatedStrip({ slug }: { slug: string }) {
   const tool = getTool(slug)
@@ -9,15 +9,11 @@ export default function RelatedStrip({ slug }: { slug: string }) {
   return (
     <div className="related-tools">
       <h2>Related tools</h2>
-      <div className="tool-grid">
+      <ToolCardGrid count={related.length}>
         {related.map(item => (
-          <Link key={item.slug} href={item.href} className="tool-card">
-            <span className="tool-card-kicker">{getCategory(item.category)?.name}</span>
-            <h3>{item.title}</h3>
-            <p>{item.summary}</p>
-          </Link>
+          <ToolCard key={item.slug} tool={item} headingLevel="h3" />
         ))}
-      </div>
+      </ToolCardGrid>
     </div>
   )
 }

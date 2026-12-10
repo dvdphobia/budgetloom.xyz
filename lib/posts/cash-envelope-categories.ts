@@ -5,7 +5,7 @@ const post: Post = {
   title: 'Cash & Digital Envelope Categories for College Students',
   seoTitle: 'Cash & Digital Envelope Categories',
   description:
-    'Set up physical cash envelopes or digital bank buckets for groceries, coffee, and weekend spending so tight student limits actually stick.',
+    'Set up physical cash envelopes or digital bank buckets for groceries, coffee, and weekend campus spending so tight student budget limits actually hold.',
   date: '2026-07-22',
   updated: '2026-12-10',
   keyword: 'cash envelope categories',
