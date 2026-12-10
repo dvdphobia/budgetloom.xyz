@@ -43,15 +43,21 @@ function resolveCategoryPath(category: string): string {
 export function CategoryIcon({
   category,
   size = 15,
+  className,
+  dataCat,
 }: {
   category: string
   size?: number
+  className?: string
+  dataCat?: string
 }) {
   return (
     <svg
       viewBox="0 0 24 24"
       width={size}
       height={size}
+      className={className}
+      data-cat={dataCat}
       fill="none"
       stroke="currentColor"
       strokeWidth={2}

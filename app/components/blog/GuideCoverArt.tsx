@@ -18,12 +18,14 @@ export function GuideCoverArt({
   readTime,
   size = 'card',
   badgeLabel,
+  showTitle = size !== 'featured',
 }: {
   title: string
   category: string
   readTime?: string
   size?: 'featured' | 'card'
   badgeLabel?: string
+  showTitle?: boolean
 }) {
   const prefix = categoryVarPrefix(category)
   const fg = `var(--cat-${prefix}-fg)`
@@ -64,6 +66,12 @@ export function GuideCoverArt({
         <circle cx="360" cy="36" r="76" fill={fg} fillOpacity="0.09" />
         <circle cx="42" cy="196" r="54" fill={fg} fillOpacity="0.07" />
         <rect x="0" y="0" width="400" height="5" fill={fg} />
+        {!showTitle ? (
+          <g opacity="0.22" fill={fg}>
+            <rect x="28" y="138" width="128" height="8" rx="4" />
+            <rect x="28" y="154" width="84" height="6" rx="3" />
+          </g>
+        ) : null}
       </svg>
 
       <div className="guide-cover-inner">
@@ -81,7 +89,13 @@ export function GuideCoverArt({
           ) : null}
         </div>
 
-        <div className="guide-cover-title">{title}</div>
+        {showTitle ? (
+          <div className="guide-cover-title">{title}</div>
+        ) : (
+          <div className="guide-cover-emblem">
+            <CategoryIcon category={category} size={32} />
+          </div>
+        )}
 
         {size === 'featured' ? (
           <div className="guide-cover-foot">

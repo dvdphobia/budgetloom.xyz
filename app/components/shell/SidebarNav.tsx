@@ -1,19 +1,4 @@
 import Link from 'next/link'
-import {
-  ChevronRight,
-  Clock,
-  Flame,
-  Home,
-  LayoutGrid,
-  Menu,
-  Moon,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Search,
-  Star,
-  Sun,
-  X,
-} from 'lucide-react'
 import LogoMark from '@/app/components/ds/LogoMark'
 import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
 import { site } from '@/lib/config'
@@ -27,6 +12,25 @@ export type SidebarCategory = {
   count: number
   description: string
   tools: { slug: string; title: string; href: string }[]
+}
+
+function IconPath({ d, size = 15, className }: { d: string; size?: number; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  )
 }
 
 export function SidebarNav({
@@ -50,7 +54,7 @@ export function SidebarNav({
           aria-controls="app-sidebar-drawer"
           data-drawer-open="true"
         >
-          <Menu size={18} aria-hidden="true" />
+          <IconPath size={18} d="M4 6h16M4 12h16M4 18h16" />
         </button>
 
         <Link href="/" className="mobile-logo-link">
@@ -64,7 +68,7 @@ export function SidebarNav({
           data-open-search="true"
           title="Search tools (Ctrl+K)"
         >
-          <Search size={15} aria-hidden="true" />
+          <IconPath size={15} d="M21 21l-4.3-4.3M11 19a8 8 0 1 0 0-16a8 8 0 0 0 0 16Z" />
           <span>Search {totalTools} tools...</span>
         </button>
       </div>
@@ -94,12 +98,16 @@ export function SidebarNav({
               title="Collapse or expand sidebar"
               data-collapse-toggle="true"
             >
-              <span className="sb-collapse-close" aria-hidden="true">
-                <PanelLeftClose size={16} />
-              </span>
-              <span className="sb-collapse-open" aria-hidden="true">
-                <PanelLeftOpen size={16} />
-              </span>
+              <IconPath
+                size={16}
+                className="sb-collapse-close"
+                d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 3v18M16 15l-3-3l3-3"
+              />
+              <IconPath
+                size={16}
+                className="sb-collapse-open"
+                d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 3v18M14 9l3 3l-3 3"
+              />
             </button>
             <button
               type="button"
@@ -107,7 +115,7 @@ export function SidebarNav({
               aria-label="Close navigation menu"
               data-drawer-close="true"
             >
-              <X size={16} aria-hidden="true" />
+              <IconPath size={16} d="M18 6L6 18M6 6l12 12" />
             </button>
           </div>
 
@@ -118,42 +126,31 @@ export function SidebarNav({
             title="Search tools (Ctrl+K)"
           >
             <span className="sb-search-left">
-              <Search size={14} aria-hidden="true" />
+              <IconPath size={14} d="M21 21l-4.3-4.3M11 19a8 8 0 1 0 0-16a8 8 0 0 0 0 16Z" />
               <span>Search tools...</span>
             </span>
-            <span className="sb-kbd-group" aria-hidden="true">
-              <kbd id="sb-kbd-mod" className="sb-kbd">Ctrl</kbd>
-              <kbd className="sb-kbd">K</kbd>
-            </span>
+            <kbd id="sb-kbd-mod" className="sb-kbd" aria-hidden="true">Ctrl K</kbd>
           </button>
         </div>
 
         <nav className="sb-scroll" aria-label="Sidebar links">
           <div className="sb-nav-group">
             <Link href="/" title="Home" className="sb-link" data-sb-link="true" data-href="/">
-              <span className="sb-link-left">
-                <Home size={15} aria-hidden="true" />
-                <span>Home</span>
-              </span>
+              <IconPath size={15} d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+              <span>Home</span>
             </Link>
             <Link href="/tools" title="All tools" className="sb-link" data-sb-link="true" data-href="/tools">
-              <span className="sb-link-left">
-                <LayoutGrid size={15} aria-hidden="true" />
-                <span>All tools</span>
-              </span>
+              <IconPath size={15} d="M4 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 3h6a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 11h6a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM4 15h6a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1Z" />
+              <span>All tools</span>
               <span className="sb-count">{totalTools}</span>
             </Link>
             <Link href="/#recently-used" title="Recently used" className="sb-link">
-              <span className="sb-link-left">
-                <Clock size={15} aria-hidden="true" />
-                <span>Recently used</span>
-              </span>
+              <IconPath size={15} d="M12 6v6l4 2M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z" />
+              <span>Recently used</span>
             </Link>
             <Link href="/#most-used" title="Most used" className="sb-link">
-              <span className="sb-link-left">
-                <Flame size={15} aria-hidden="true" />
-                <span>Most used</span>
-              </span>
+              <IconPath size={15} d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3c-1.07-2.14-.22-4.05 2-6c.5 2.5 2 4.9 4 6.5c2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5Z" />
+              <span>Most used</span>
             </Link>
           </div>
 
@@ -174,12 +171,13 @@ export function SidebarNav({
                     className="sb-cat-link"
                     prefetch={false}
                   >
-                    <span className="sb-cat-left">
-                      <span className="cat-icon-sq" data-cat={cat.slug}>
-                        <CategoryIcon category={cat.slug} size={13} />
-                      </span>
-                      <span className="sb-cat-name">{cat.name}</span>
-                    </span>
+                    <CategoryIcon
+                      category={cat.slug}
+                      size={22}
+                      className="cat-icon-sq"
+                      dataCat={cat.slug}
+                    />
+                    <span className="sb-cat-name">{cat.name}</span>
                     <span className="sb-count">{cat.count}</span>
                   </Link>
 
@@ -190,11 +188,9 @@ export function SidebarNav({
                     aria-expanded="false"
                     data-cat-toggle={cat.slug}
                   >
-                    <ChevronRight size={14} aria-hidden="true" />
+                    ›
                   </button>
                 </div>
-
-                <div className="sb-sublist" data-cat-sublist={cat.slug} hidden />
               </div>
             ))}
           </div>
@@ -224,7 +220,7 @@ export function SidebarNav({
                 rel="noopener noreferrer"
                 className="sb-social-btn"
               >
-                <Star size={13} aria-hidden="true" />
+                <IconPath size={13} d="M12 2l3.1 6.3l6.9 1l-5 4.9l1.2 6.8L12 17.8L5.8 21L7 14.2L2 9.3l6.9-1Z" />
                 <span>GitHub</span>
               </a>
               <a
@@ -245,12 +241,16 @@ export function SidebarNav({
               aria-label="Toggle color theme"
               title="Toggle light or dark mode"
             >
-              <span className="sb-theme-sun" aria-hidden="true">
-                <Sun size={15} />
-              </span>
-              <span className="sb-theme-moon" aria-hidden="true">
-                <Moon size={15} />
-              </span>
+              <IconPath
+                size={15}
+                className="sb-theme-sun"
+                d="M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8ZM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"
+              />
+              <IconPath
+                size={15}
+                className="sb-theme-moon"
+                d="M12 3a6 6 0 0 0 9 9a9 9 0 1 1-9-9Z"
+              />
             </button>
           </div>
         </div>

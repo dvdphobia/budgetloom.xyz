@@ -7,9 +7,6 @@ const nextConfig = {
   // exposing the API key in the browser. Vercel hosts this natively.
   trailingSlash: false,
   allowedDevOrigins: ['192.168.43.238', 'localhost'],
-  experimental: {
-    inlineCss: true,
-  },
   async redirects() {
     return redirectsList.map(({ source, destination }) => ({
       source,

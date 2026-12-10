@@ -15,26 +15,31 @@ export type SidebarClientCategory = {
   tools: { slug: string; title: string; href: string }[]
 }
 
-function populateSublist(
-  sublist: HTMLElement,
+function getOrCreateSublist(
+  item: HTMLElement,
   cat: SidebarClientCategory,
   onNavigate: (href: string) => void
-) {
-  if (sublist.dataset.populated === '1') return
-  sublist.dataset.populated = '1'
-  const frag = document.createDocumentFragment()
+): HTMLElement {
+  let sublist = item.querySelector<HTMLElement>('[data-cat-sublist]')
+  if (sublist) return sublist
 
-  for (const item of cat.tools) {
+  sublist = document.createElement('div')
+  sublist.className = 'sb-sublist'
+  sublist.dataset.catSublist = cat.slug
+  sublist.hidden = true
+
+  const frag = document.createDocumentFragment()
+  for (const tool of cat.tools) {
     const a = document.createElement('a')
-    a.href = item.href
+    a.href = tool.href
     a.className = 'sb-sublink'
     a.dataset.sbSublink = 'true'
-    a.dataset.href = item.href
-    a.textContent = item.title
+    a.dataset.href = tool.href
+    a.textContent = tool.title
     a.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
       e.preventDefault()
-      onNavigate(item.href)
+      onNavigate(tool.href)
     })
     frag.appendChild(a)
   }
@@ -51,6 +56,8 @@ function populateSublist(
   frag.appendChild(allLink)
 
   sublist.appendChild(frag)
+  item.appendChild(sublist)
+  return sublist
 }
 
 export function SidebarClient({ categories }: { categories: SidebarClientCategory[] }) {
@@ -63,67 +70,90 @@ export function SidebarClient({ categories }: { categories: SidebarClientCategor
   const pushRef = useRef(router.push)
   pushRef.current = router.push
 
-  // Sync active links & auto-expand active category on route changes
+  // Sync active links & auto-expand active category once idle (so initial paint & TBT stay tiny)
   useEffect(() => {
-    const drawer = document.getElementById('app-sidebar-drawer')
-    const backdrop = document.getElementById('app-drawer-backdrop')
-    const hamburger = document.getElementById('mobile-hamburger-btn')
-    if (drawer) drawer.classList.remove('is-open')
-    if (backdrop) backdrop.classList.remove('is-open')
-    if (hamburger) hamburger.setAttribute('aria-expanded', 'false')
-    document.body.style.overflow = ''
+    let cancelled = false
+    const sync = () => {
+      if (cancelled) return
+      const drawer = document.getElementById('app-sidebar-drawer')
+      const backdrop = document.getElementById('app-drawer-backdrop')
+      const hamburger = document.getElementById('mobile-hamburger-btn')
+      if (drawer) drawer.classList.remove('is-open')
+      if (backdrop) backdrop.classList.remove('is-open')
+      if (hamburger) hamburger.setAttribute('aria-expanded', 'false')
+      document.body.style.overflow = ''
 
-    if (!drawer) return
+      if (!drawer) return
 
-    drawer.querySelectorAll<HTMLElement>('[data-sb-link]').forEach(el => {
-      const href = el.getAttribute('data-href')
-      el.classList.toggle('is-active', href === pathname)
-    })
+      drawer.querySelectorAll<HTMLElement>('[data-sb-link]').forEach(el => {
+        const href = el.getAttribute('data-href')
+        el.classList.toggle('is-active', href === pathname)
+      })
 
-    const catsBySlug = new Map(categoriesRef.current.map(c => [c.slug, c]))
+      const catsBySlug = new Map(categoriesRef.current.map(c => [c.slug, c]))
 
-    drawer.querySelectorAll<HTMLElement>('[data-cat-item]').forEach(item => {
-      const catSlug = item.getAttribute('data-cat-item') || ''
-      const catHref = item.getAttribute('data-cat-href') || ''
-      const cat = catsBySlug.get(catSlug)
-      const hasActiveSub = cat ? cat.tools.some(t => t.href === pathname) : false
-      const isGuide = catSlug === 'guides' && pathname.startsWith('/blog')
-      const isPrintable = catSlug === 'printables' && pathname.startsWith('/printables')
-      const isCatActive = pathname === catHref || hasActiveSub || isGuide || isPrintable
+      drawer.querySelectorAll<HTMLElement>('[data-cat-item]').forEach(item => {
+        const catSlug = item.getAttribute('data-cat-item') || ''
+        const catHref = item.getAttribute('data-cat-href') || ''
+        const cat = catsBySlug.get(catSlug)
+        const hasActiveSub = cat ? cat.tools.some(t => t.href === pathname) : false
+        const isGuide = catSlug === 'guides' && pathname.startsWith('/blog')
+        const isPrintable = catSlug === 'printables' && pathname.startsWith('/printables')
+        const isCatActive = pathname === catHref || hasActiveSub || isGuide || isPrintable
 
-      const row = item.querySelector<HTMLElement>('.sb-cat-row')
-      if (row) row.classList.toggle('is-active', isCatActive)
+        const row = item.querySelector<HTMLElement>('.sb-cat-row')
+        if (row) row.classList.toggle('is-active', isCatActive)
 
-      const sublist = item.querySelector<HTMLElement>('[data-cat-sublist]')
-      if (isCatActive && sublist && cat) {
-        populateSublist(sublist, cat, href => pushRef.current(href))
-        sublist.hidden = false
-        const btn = item.querySelector<HTMLButtonElement>('[data-cat-toggle]')
-        if (btn) {
-          btn.classList.add('is-open')
-          btn.setAttribute('aria-expanded', 'true')
+        let sublist = item.querySelector<HTMLElement>('[data-cat-sublist]')
+        if (isCatActive && cat) {
+          sublist = getOrCreateSublist(item, cat, href => pushRef.current(href))
+          sublist.hidden = false
+          const btn = item.querySelector<HTMLButtonElement>('[data-cat-toggle]')
+          if (btn) {
+            btn.classList.add('is-open')
+            btn.setAttribute('aria-expanded', 'true')
+          }
         }
-      }
 
-      if (sublist) {
-        sublist.querySelectorAll<HTMLElement>('[data-sb-sublink]').forEach(s => {
-          s.classList.toggle('is-active', s.getAttribute('data-href') === pathname)
-        })
+        if (sublist) {
+          sublist.querySelectorAll<HTMLElement>('[data-sb-sublink]').forEach(s => {
+            s.classList.toggle('is-active', s.getAttribute('data-href') === pathname)
+          })
+        }
+      })
+    }
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(sync, { timeout: 300 })
+      return () => {
+        cancelled = true
+        window.cancelIdleCallback(id)
       }
-    })
+    }
+    const timer = window.setTimeout(sync, 0)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
   }, [pathname])
 
   // Wire up sidebar DOM interactions (drawer, collapse, theme, category accordions, search)
   useEffect(() => {
-    const isMac = /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform || navigator.userAgent)
-    const modEl = document.getElementById('sb-kbd-mod')
-    if (modEl) modEl.textContent = isMac ? '⌘' : 'Ctrl'
-
-    const drawer = document.getElementById('app-sidebar-drawer')
-    const backdrop = document.getElementById('app-drawer-backdrop')
-    const hamburger = document.getElementById('mobile-hamburger-btn')
+    const idleKbd = () => {
+      const isMac = /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform || navigator.userAgent)
+      const modEl = document.getElementById('sb-kbd-mod')
+      if (modEl) modEl.textContent = isMac ? '⌘K' : 'Ctrl K'
+    }
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(idleKbd, { timeout: 1000 })
+    } else {
+      window.setTimeout(idleKbd, 100)
+    }
 
     const setDrawer = (open: boolean) => {
+      const drawer = document.getElementById('app-sidebar-drawer')
+      const backdrop = document.getElementById('app-drawer-backdrop')
+      const hamburger = document.getElementById('mobile-hamburger-btn')
       if (drawer) drawer.classList.toggle('is-open', open)
       if (backdrop) backdrop.classList.toggle('is-open', open)
       if (hamburger) hamburger.setAttribute('aria-expanded', open ? 'true' : 'false')
@@ -180,20 +210,22 @@ export function SidebarClient({ categories }: { categories: SidebarClientCategor
       const catToggle = target.closest<HTMLButtonElement>('[data-cat-toggle]')
       if (catToggle) {
         const slug = catToggle.getAttribute('data-cat-toggle')
-        const item = catToggle.closest('[data-cat-item]')
-        const sublist = item?.querySelector<HTMLElement>('[data-cat-sublist]')
-        if (sublist && slug) {
+        const item = catToggle.closest<HTMLElement>('[data-cat-item]')
+        if (item && slug) {
           const cat = categoriesRef.current.find(c => c.slug === slug)
-          if (cat) populateSublist(sublist, cat, href => pushRef.current(href))
-          const nextOpen = sublist.hidden
-          sublist.hidden = !nextOpen
-          catToggle.classList.toggle('is-open', nextOpen)
-          catToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false')
+          if (cat) {
+            const sublist = getOrCreateSublist(item, cat, href => pushRef.current(href))
+            const nextOpen = sublist.hidden
+            sublist.hidden = !nextOpen
+            catToggle.classList.toggle('is-open', nextOpen)
+            catToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false')
+          }
         }
       }
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
+      const drawer = document.getElementById('app-sidebar-drawer')
       if (e.key === 'Escape' && drawer?.classList.contains('is-open')) {
         setDrawer(false)
         return

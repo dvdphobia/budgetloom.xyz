@@ -99,6 +99,7 @@ export default async function BlogPage() {
             category={featured.category}
             readTime={featured.readTime}
             badgeLabel="Featured guide"
+            showTitle={false}
           />
           <div className="blog-featured-body">
             <h2>{featured.title}</h2>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { getCategory, tools } from '@/lib/tools'
 import { ToolCard } from './ToolCard'
 import {
   clearRecentTools,
@@ -8,17 +9,6 @@ import {
   RECENT_EVENT,
   type RecentToolEntry,
 } from './recentStorage'
-import type { ToolCategorySlug, ToolKind } from '@/lib/tools'
-
-export type RecentToolMeta = {
-  slug: string
-  href: string
-  title: string
-  summary: string
-  category: ToolCategorySlug
-  kind: ToolKind
-  categoryName: string
-}
 
 function formatAge(ts: number): string {
   const mins = Math.max(0, Math.floor((Date.now() - ts) / 60000))
@@ -29,7 +19,7 @@ function formatAge(ts: number): string {
   return `${Math.floor(hrs / 24)}d ago`
 }
 
-export function RecentlyUsedSection({ tools }: { tools: RecentToolMeta[] }) {
+export function RecentlyUsedSection() {
   const [entries, setEntries] = useState<RecentToolEntry[]>([])
 
   useEffect(() => {
@@ -43,16 +33,22 @@ export function RecentlyUsedSection({ tools }: { tools: RecentToolMeta[] }) {
     }
   }, [])
 
-  const toolMap = useMemo(() => new Map(tools.map(t => [t.slug, t])), [tools])
+  const toolMap = useMemo(() => new Map(tools.map(t => [t.slug, t])), [])
 
   const recentTools = useMemo(
     () =>
       entries
         .map(entry => {
           const meta = toolMap.get(entry.slug)
-          return meta ? { ...meta, ts: entry.ts } : null
+          return meta
+            ? {
+                ...meta,
+                categoryName: getCategory(meta.category)?.name || meta.category,
+                ts: entry.ts,
+              }
+            : null
         })
-        .filter((item): item is RecentToolMeta & { ts: number } => Boolean(item))
+        .filter((item): item is NonNullable<typeof item> => Boolean(item))
         .slice(0, 6),
     [entries, toolMap]
   )

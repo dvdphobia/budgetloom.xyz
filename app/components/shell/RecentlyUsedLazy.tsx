@@ -2,19 +2,19 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
-import type { RecentToolMeta } from './RecentlyUsedSection'
-import { RECENT_EVENT } from './recentStorage'
 
 const RecentlyUsedSection = dynamic(
   () => import('./RecentlyUsedSection').then(m => ({ default: m.RecentlyUsedSection })),
   { ssr: false }
 )
 
-export function RecentlyUsedLazy({ tools }: { tools: RecentToolMeta[] }) {
+export function RecentlyUsedLazy() {
   const [hasHistory, setHasHistory] = useState(false)
 
   useEffect(() => {
+    let cancelled = false
     const check = () => {
+      if (cancelled) return
       try {
         const raw = window.localStorage.getItem('bl-recent-tools-v1')
         if (raw && raw !== '[]') setHasHistory(true)
@@ -22,17 +22,36 @@ export function RecentlyUsedLazy({ tools }: { tools: RecentToolMeta[] }) {
         // ignore
       }
     }
-    check()
-    window.addEventListener(RECENT_EVENT, check)
+
+    let idleId: number | null = null
+    let timerId: number | null = null
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(check, { timeout: 2500 })
+    } else {
+      timerId = window.setTimeout(check, 1500)
+    }
+
+    const onInteract = () => check()
+    window.addEventListener('pointerdown', onInteract, { once: true, passive: true })
+    window.addEventListener('keydown', onInteract, { once: true, passive: true })
+    window.addEventListener('bl-recent-tools-updated', check)
     window.addEventListener('storage', check)
+
     return () => {
-      window.removeEventListener(RECENT_EVENT, check)
+      cancelled = true
+      if (idleId !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId)
+      }
+      if (timerId !== null) window.clearTimeout(timerId)
+      window.removeEventListener('pointerdown', onInteract)
+      window.removeEventListener('keydown', onInteract)
+      window.removeEventListener('bl-recent-tools-updated', check)
       window.removeEventListener('storage', check)
     }
   }, [])
 
   if (hasHistory) {
-    return <RecentlyUsedSection tools={tools} />
+    return <RecentlyUsedSection />
   }
 
   return (

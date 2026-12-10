@@ -93,14 +93,6 @@ export function ToolShell({
               <span>Runs locally</span>
             </span>
           </div>
-
-          <ShareBar
-            title={`${displayTitle} — BudgetLoom`}
-            url={url}
-            ogImage={ogImg}
-            storyCardHref={`/share-card?kind=tool&slug=${tool.slug}`}
-            variant="menu"
-          />
         </div>
 
         <h1>{displayTitle}</h1>
@@ -110,21 +102,31 @@ export function ToolShell({
       {/* Tool widget immediately above the fold */}
       <div className="tool-frame-box">{children}</div>
 
+      <div className="tool-below-actions">
+        <div className="trust-row">
+          <span>
+            <Check size={14} aria-hidden="true" /> Free
+          </span>
+          <span>
+            <Lock size={14} aria-hidden="true" /> Runs in your browser
+          </span>
+          <span>
+            <ShieldCheck size={14} aria-hidden="true" /> Nothing uploaded
+          </span>
+        </div>
+
+        <ShareBar
+          title={`${displayTitle} — BudgetLoom`}
+          url={url}
+          ogImage={ogImg}
+          storyCardHref={`/share-card?kind=tool&slug=${tool.slug}`}
+          variant="menu"
+        />
+      </div>
+
       {/* Slim sponsor slot strictly below the tool */}
       <div style={{ marginTop: 'var(--space-5)' }}>
         <SponsorBanner slot="toolPage" />
-      </div>
-
-      <div className="trust-row" style={{ marginTop: 'var(--space-3)' }}>
-        <span>
-          <Check size={14} aria-hidden="true" /> Free
-        </span>
-        <span>
-          <Lock size={14} aria-hidden="true" /> Runs in your browser
-        </span>
-        <span>
-          <ShieldCheck size={14} aria-hidden="true" /> Nothing uploaded
-        </span>
       </div>
 
       {extraAfterWidget ? <div style={{ marginTop: 'var(--space-6)' }}>{extraAfterWidget}</div> : null}

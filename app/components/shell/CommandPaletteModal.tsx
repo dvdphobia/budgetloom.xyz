@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { CornerDownLeft, Search } from 'lucide-react'
+import '@/app/styles/cmdk.css'
 import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
 import { posts as staticPosts } from '@/lib/posts'
 import { getCategory, toolCategories, tools as allTools, toolsInCategory } from '@/lib/tools'

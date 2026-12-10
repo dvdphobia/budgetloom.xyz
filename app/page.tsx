@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, Lock, ShieldCheck, UserX, WifiOff } from 'lucide-react'
+import '@/app/styles/home.css'
 import { AppShell } from './components/shell/AppShell'
 import { RecentlyUsedLazy } from './components/shell/RecentlyUsedLazy'
 import { SponsorStrip } from './components/shell/SponsorStrip'
@@ -17,7 +17,6 @@ import {
 } from '@/lib/popular'
 import { buildMetadata } from '@/lib/seo'
 import {
-  getCategory,
   getTool,
   toolCategories,
   tools,
@@ -57,17 +56,25 @@ const homeFaqs = [
   },
 ]
 
-export default async function Home() {
-  const recentMeta = tools.map(t => ({
-    slug: t.slug,
-    href: t.href,
-    title: t.title,
-    summary: t.summary,
-    category: t.category,
-    kind: t.kind,
-    categoryName: getCategory(t.category)?.name || t.category,
-  }))
+function TrustIcon({ d }: { d: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={15}
+      height={15}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  )
+}
 
+export default async function Home() {
   const rankedTools = mostUsedTools
     .map(slug => getTool(slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
@@ -103,10 +110,8 @@ export default async function Home() {
         {/* 1. Hero */}
         <section className="jk-hero" aria-label="Introduction">
           <div className="jk-status-row">
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-              <span className="jk-dot" aria-hidden="true" />
-              <span>Runs in your browser</span>
-            </span>
+            <span className="jk-dot" aria-hidden="true" />
+            <span>Runs in your browser</span>
             <span className="jk-count-pill">{tools.length} free tools</span>
             <span>No sign-up</span>
           </div>
@@ -133,9 +138,12 @@ export default async function Home() {
           <div className="jk-qs-chips" aria-label="Jump to tool group">
             {quickStartChips.map(chip => (
               <a key={chip.category} href={chip.href} className="jk-qs-chip">
-                <span className="cat-icon-sq" data-cat={chip.category}>
-                  <CategoryIcon category={chip.category} size={13} />
-                </span>
+                <CategoryIcon
+                  category={chip.category}
+                  size={22}
+                  className="cat-icon-sq"
+                  dataCat={chip.category}
+                />
                 <span>{chip.label}</span>
               </a>
             ))}
@@ -147,7 +155,7 @@ export default async function Home() {
               <span>Nothing leaves your device · Works offline once loaded</span>
             </span>
             <Link href="/tools" className="jk-all-link">
-              Browse all {tools.length} tools <ArrowRight size={14} aria-hidden="true" />
+              Browse all {tools.length} tools →
             </Link>
           </div>
         </section>
@@ -156,7 +164,7 @@ export default async function Home() {
         <SponsorStrip />
 
         {/* 4. Recently used */}
-        <RecentlyUsedLazy tools={recentMeta} />
+        <RecentlyUsedLazy />
 
         {/* 5. Most used (01..20) */}
         <section id="most-used" className="jk-most-used-layout" aria-labelledby="most-used-heading">
@@ -171,17 +179,14 @@ export default async function Home() {
           </div>
 
           <div className="jk-most-used-box">
-            {rankedTools.map((tool, idx) => {
-              const rank = String(idx + 1).padStart(2, '0')
-              return (
-                <ToolCard
-                  key={tool.slug}
-                  tool={tool}
-                  variant="row"
-                  rank={rank}
-                />
-              )
-            })}
+            {rankedTools.map((tool, idx) => (
+              <ToolCard
+                key={tool.slug}
+                tool={tool}
+                variant="row"
+                rank={String(idx + 1).padStart(2, '0')}
+              />
+            ))}
           </div>
         </section>
 
@@ -220,17 +225,14 @@ export default async function Home() {
               <div className="jk-cat-header">
                 <div>
                   <div className="jk-cat-eyebrow">
-                    <span className="jk-cat-num">{num}</span>
-                    <span className="jk-cat-tag">{cat.name}</span>
+                    <span className="jk-cat-num">{num}</span> {cat.name}
                   </div>
                   <h2 id={`heading-cat-${cat.slug}`}>{cat.name}</h2>
                   <p className="jk-cat-desc">{cat.description}</p>
                 </div>
 
                 <Link href={catHref} className="jk-cat-count-box" prefetch={false}>
-                  <span className="jk-cat-count-num">{catTools.length}</span>
-                  <span>tools</span>
-                  <ArrowRight size={14} aria-hidden="true" />
+                  <span className="jk-cat-count-num">{catTools.length}</span> tools →
                 </Link>
               </div>
 
@@ -240,11 +242,9 @@ export default async function Home() {
                 ))}
               </ToolCardGrid>
 
-              <div>
-                <Link href={catHref} className="jk-all-link" prefetch={false}>
-                  All {catTools.length} {cat.name} tools <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
+              <Link href={catHref} className="jk-all-link" prefetch={false}>
+                All {catTools.length} {cat.name} tools →
+              </Link>
             </section>
           )
         })}
@@ -254,8 +254,7 @@ export default async function Home() {
           <div className="jk-cat-header">
             <div>
               <div className="jk-cat-eyebrow">
-                <span className="jk-cat-num">09</span>
-                <span className="jk-cat-tag">Guides</span>
+                <span className="jk-cat-num">09</span> Guides
               </div>
               <h2 id="heading-cat-guides">Student guides</h2>
               <p className="jk-cat-desc">
@@ -263,18 +262,19 @@ export default async function Home() {
               </p>
             </div>
             <Link href="/blog" className="jk-cat-count-box" prefetch={false}>
-              <span className="jk-cat-count-num">{allPosts.length}</span>
-              <span>guides</span>
-              <ArrowRight size={14} aria-hidden="true" />
+              <span className="jk-cat-count-num">{allPosts.length}</span> guides →
             </Link>
           </div>
 
           <div className="jk-compact-grid">
             {guidesToShow.map(post => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="jk-compact-card" prefetch={false}>
-                <span className="cat-icon-sq" data-cat="guides" style={{ marginTop: 2 }}>
-                  <CategoryIcon category={post.category} size={13} />
-                </span>
+                <CategoryIcon
+                  category={post.category}
+                  size={22}
+                  className="cat-icon-sq"
+                  dataCat="guides"
+                />
                 <div>
                   <h3>{post.title}</h3>
                   <p>{post.description}</p>
@@ -283,11 +283,9 @@ export default async function Home() {
             ))}
           </div>
 
-          <div>
-            <Link href="/blog" className="jk-all-link" prefetch={false}>
-              All {allPosts.length} Guides <ArrowRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
+          <Link href="/blog" className="jk-all-link" prefetch={false}>
+            All {allPosts.length} Guides →
+          </Link>
         </section>
 
         {/* 8. Trust section */}
@@ -301,25 +299,29 @@ export default async function Home() {
           <div className="jk-trust-grid">
             <div className="jk-trust-point">
               <strong>
-                <Lock size={15} aria-hidden="true" /> No uploads
+                <TrustIcon d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7 11V7a5 5 0 0 1 10 0v4" />
+                No uploads
               </strong>
               <span>Your budget numbers, grades, and essays never leave your browser.</span>
             </div>
             <div className="jk-trust-point">
               <strong>
-                <UserX size={15} aria-hidden="true" /> No account
+                <TrustIcon d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8ZM17 8l5 5M22 8l-5 5" />
+                No account
               </strong>
               <span>Open any tool and start typing immediately without creating a profile.</span>
             </div>
             <div className="jk-trust-point">
               <strong>
-                <ShieldCheck size={15} aria-hidden="true" /> No tracking of your data
+                <TrustIcon d="M12 22s8-4 8-10V5l-8-3l-8 3v7c0 6 8 10 8 10ZM9 12l2 2l4-4" />
+                No tracking of your data
               </strong>
               <span>Saved lists and recent tools live strictly in local browser storage.</span>
             </div>
             <div className="jk-trust-point">
               <strong>
-                <WifiOff size={15} aria-hidden="true" /> Works offline
+                <TrustIcon d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.6M12 20h.01" />
+                Works offline
               </strong>
               <span>Once a page loads, calculations and PDF/CSV exports work without a connection.</span>
             </div>

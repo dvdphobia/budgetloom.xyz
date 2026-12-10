@@ -148,6 +148,20 @@
   font-size: 0.98rem;
 }
 
+.guide-cover-emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--cover-fg, var(--primary)) 28%, var(--border));
+  color: var(--cover-fg, var(--primary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-1);
+  margin: auto 0;
+}
+
 .guide-cover-foot {
   display: flex;
   align-items: center;

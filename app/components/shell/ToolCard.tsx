@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ArrowRight } from 'lucide-react'
+import '@/app/styles/tool-card.css'
 import { CategoryIcon } from '@/app/components/ds/CategoryIcon'
 import { ToolMiniPreview } from './ToolMiniPreview'
 import {
@@ -39,13 +39,14 @@ export function ToolCard({
   if (variant === 'row') {
     return (
       <Link href={tool.href} className="tc-row" prefetch={false}>
-        <span className="tc-row-left">
-          {rank ? <span className="tc-row-rank">{rank}</span> : null}
-          <span className="cat-icon-sq" data-cat={tool.category}>
-            <CategoryIcon category={tool.category} size={12} />
-          </span>
-          <span className="tc-row-title">{tool.title}</span>
-        </span>
+        {rank ? <span className="tc-row-rank">{rank}</span> : null}
+        <CategoryIcon
+          category={tool.category}
+          size={22}
+          className="cat-icon-sq"
+          dataCat={tool.category}
+        />
+        <span className="tc-row-title">{tool.title}</span>
         <span className="tc-row-meta">{metaText || categoryName}</span>
       </Link>
     )
@@ -53,23 +54,22 @@ export function ToolCard({
 
   return (
     <Link href={tool.href} className="tc-card" prefetch={false}>
-      <div className="tc-preview">
-        <ToolMiniPreview slug={tool.slug} category={tool.category} />
+      <ToolMiniPreview slug={tool.slug} category={tool.category} />
+      <div className="tc-title-row">
+        <CategoryIcon
+          category={tool.category}
+          size={22}
+          className="cat-icon-sq"
+          dataCat={tool.category}
+        />
+        <Heading className="tc-title">{tool.title}</Heading>
       </div>
-      <div className="tc-body">
-        <div className="tc-title-row">
-          <span className="cat-icon-sq" data-cat={tool.category}>
-            <CategoryIcon category={tool.category} size={13} />
-          </span>
-          <Heading className="tc-title">{tool.title}</Heading>
-        </div>
-        <p className="tc-desc">{tool.summary}</p>
-        <div className="tc-tags">
-          <span className="tc-tag tc-tag--cat" data-cat={tool.category}>
-            {categoryName}
-          </span>
-          <span className="tc-tag tc-tag--type">{typeLabel}</span>
-        </div>
+      <p className="tc-desc">{tool.summary}</p>
+      <div className="tc-tags">
+        <span className="tc-tag tc-tag--cat" data-cat={tool.category}>
+          {categoryName}
+        </span>
+        <span className="tc-tag tc-tag--type">{typeLabel}</span>
       </div>
     </Link>
   )
@@ -89,9 +89,7 @@ export function ToolSeeAllCard({
       <div className="tc-seeall-inner">
         <span className="tc-seeall-label">{label}</span>
         <span className="tc-seeall-sub">{sublabel}</span>
-        <span className="tc-seeall-cta">
-          Explore <ArrowRight size={14} aria-hidden="true" />
-        </span>
+        <span className="tc-seeall-cta">Explore →</span>
       </div>
     </Link>
   )

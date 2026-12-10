@@ -82,6 +82,19 @@
   margin-top: var(--space-4);
 }
 
+.tool-below-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.tool-below-actions .trust-row {
+  margin-top: 0;
+}
+
 .tool-copy {
   margin-top: var(--space-8);
 }
