@@ -20,34 +20,34 @@ export default function Footer() {
 
           <div className="site-footer-col">
             <p className="site-footer-heading">Categories</p>
-            <Link href="/tools">All tools</Link>
-            <Link href="/tools/category/budget">Budget</Link>
-            <Link href="/tools/category/debt">Debt</Link>
-            <Link href="/tools/category/savings">Savings</Link>
-            <Link href="/tools/category/school">School</Link>
-            <Link href="/tools/category/everyday">Everyday</Link>
-            <Link href="/tools/category/study">Study</Link>
-            <Link href="/tools/category/printables">Printables</Link>
+            <Link href="/tools" prefetch={false}>All tools</Link>
+            <Link href="/tools/category/budget" prefetch={false}>Budget</Link>
+            <Link href="/tools/category/debt" prefetch={false}>Debt</Link>
+            <Link href="/tools/category/savings" prefetch={false}>Savings</Link>
+            <Link href="/tools/category/school" prefetch={false}>School</Link>
+            <Link href="/tools/category/everyday" prefetch={false}>Everyday</Link>
+            <Link href="/tools/category/study" prefetch={false}>Study</Link>
+            <Link href="/tools/category/printables" prefetch={false}>Printables</Link>
           </div>
 
           <div className="site-footer-col">
             <p className="site-footer-heading">Popular</p>
-            <Link href="/tools/gpa-calculator">GPA calculator</Link>
-            <Link href="/tools/student-loan-payoff">Student loan payoff</Link>
-            <Link href="/tools/split-the-bill">Bill splitter</Link>
-            <Link href="/budget-calculator">Monthly budget</Link>
-            <Link href="/free-budget-template">Budget template</Link>
-            <Link href="/blog">Student guides</Link>
-            <Link href="/printables">Printable editors</Link>
+            <Link href="/tools/gpa-calculator" prefetch={false}>GPA calculator</Link>
+            <Link href="/tools/student-loan-payoff" prefetch={false}>Student loan payoff</Link>
+            <Link href="/tools/split-the-bill" prefetch={false}>Bill splitter</Link>
+            <Link href="/budget-calculator" prefetch={false}>Monthly budget</Link>
+            <Link href="/free-budget-template" prefetch={false}>Budget template</Link>
+            <Link href="/blog" prefetch={false}>Student guides</Link>
+            <Link href="/printables" prefetch={false}>Printable editors</Link>
           </div>
 
           <div className="site-footer-col">
             <p className="site-footer-heading">BudgetLoom</p>
-            <Link href="/about">About</Link>
-            <Link href="/editorial-policy">Editorial policy</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-            <Link href="/contact">Contact</Link>
+            <Link href="/about" prefetch={false}>About</Link>
+            <Link href="/editorial-policy" prefetch={false}>Editorial policy</Link>
+            <Link href="/privacy" prefetch={false}>Privacy</Link>
+            <Link href="/terms" prefetch={false}>Terms</Link>
+            <Link href="/contact" prefetch={false}>Contact</Link>
           </div>
         </div>
 

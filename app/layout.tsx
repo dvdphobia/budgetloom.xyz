@@ -6,12 +6,12 @@ import { cn } from '@/lib/utils'
 import { site } from '@/lib/config'
 import { tools } from '@/lib/tools'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'optional' })
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
   weight: ['600', '700', '800'],
   variable: '--font-display',
-  display: 'swap',
+  display: 'optional',
 })
 
 const SITE_URL = site.url

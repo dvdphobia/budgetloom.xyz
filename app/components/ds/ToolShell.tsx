@@ -150,7 +150,7 @@ export function ToolShell({
                 <h2>Related tools</h2>
                 <div className="tool-grid">
                   {related.map(item => (
-                    <Link key={item.slug} href={item.href} className="tool-card">
+                    <Link key={item.slug} href={item.href} className="tool-card" prefetch={false}>
                       <div className="tool-card-top">
                         <span className="tool-card-kicker" data-cat={item.category}>
                           <CategoryIcon category={item.category} size={13} />
@@ -171,7 +171,7 @@ export function ToolShell({
                 <h2>Related guides</h2>
                 <div className="grid">
                   {relatedGuides.map(post => (
-                    <Link key={post.slug} href={`/blog/${post.slug}`} className="card">
+                    <Link key={post.slug} href={`/blog/${post.slug}`} className="card" prefetch={false}>
                       <div className="card-body">
                         <span className={`ds-chip ds-chip--${post.category.toLowerCase().replace(/\s+/g, '-')}`}>
                           {post.category}

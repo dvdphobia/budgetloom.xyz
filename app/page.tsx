@@ -159,7 +159,7 @@ export default async function Home() {
 
             <div className="tool-grid">
               {popularTools.map(tool => (
-                <Link key={tool.slug} href={tool.href} className="tool-card">
+                <Link key={tool.slug} href={tool.href} className="tool-card" prefetch={false}>
                   <div className="tool-card-top">
                     <span className="tool-card-kicker" data-cat={tool.category}>
                       <CategoryIcon category={tool.category} size={13} />
@@ -188,7 +188,7 @@ export default async function Home() {
               </div>
               <div className="tool-grid">
                 {freshTools.map(tool => (
-                  <Link key={tool.slug} href={tool.href} className="tool-card">
+                  <Link key={tool.slug} href={tool.href} className="tool-card" prefetch={false}>
                     <div className="tool-card-top">
                       <span className="tool-card-kicker" data-cat={tool.category}>
                         <CategoryIcon category={tool.category} size={13} />
@@ -248,7 +248,7 @@ export default async function Home() {
             </div>
             <div className="tool-grid">
               {ALL_PRINTABLE_TEMPLATES.slice(0, 4).map(tpl => (
-                <Link key={tpl.id} href={tpl.route} className="tool-card">
+                <Link key={tpl.id} href={tpl.route} className="tool-card" prefetch={false}>
                   <div className="tool-card-top">
                     <span className="tool-card-kicker" data-cat="printables">
                       <CategoryIcon category="printables" size={13} />
@@ -277,7 +277,7 @@ export default async function Home() {
             </div>
             <div className="grid">
               {guidesToShow.map(post => (
-                <Link href={`/blog/${post.slug}`} className="card" key={post.slug}>
+                <Link href={`/blog/${post.slug}`} className="card" key={post.slug} prefetch={false}>
                   <div className="guide-cover" data-cat={post.category.toLowerCase()}>
                     <span className={`ds-chip ds-chip--${post.category.toLowerCase().replace(/\s+/g, '-')}`}>
                       {post.category}

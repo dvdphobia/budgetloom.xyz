@@ -154,7 +154,7 @@ export default function ToolDirectory({
       ) : (
         <div className="tool-grid">
           {filtered.map(tool => (
-            <Link key={tool.slug} href={tool.href} className="tool-card">
+            <Link key={tool.slug} href={tool.href} className="tool-card" prefetch={false}>
               <div className="tool-card-top">
                 <span className="tool-card-kicker" data-cat={tool.category}>
                   <CategoryIcon category={tool.category} size={13} />
