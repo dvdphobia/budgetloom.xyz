@@ -1,33 +1,24 @@
 import type { Post } from './types'
 import { toolsInCategory } from '@/lib/tools'
-import p0 from './how-to-make-a-monthly-budget'
-import p1 from './budget-categories-and-percentages'
-import p2 from './50-30-20-budget-rule-examples'
-import p3 from './how-to-budget-with-irregular-income'
-import p4 from './biweekly-budgeting-for-beginners'
-import p5 from './monthly-budget-checklist'
-import p6 from './best-budget-planners-for-beginners'
-import p7 from './cash-envelope-categories'
-import p8 from './30-day-money-saving-challenge'
-import p9 from './budget-meal-plan-for-one'
-import p10 from './how-to-build-a-budget-when-broke'
-import p11 from './no-spend-weekend-ideas'
-import p12 from './how-to-save-1000-emergency-fund'
-import p13 from './frugal-grocery-shopping-tips'
-import p14 from './no-spend-month-guide'
-import p15 from './how-to-pay-off-debt-fast'
-import p16 from './cheap-date-ideas'
-import p17 from './how-to-stop-impulse-buying'
-import p18 from './budget-printables-how-to-use'
-import p19 from './save-money-on-utilities'
-import p20 from './low-income-budget-tips'
-import p21 from './free-fun-things-to-do'
-import p22 from './modern-home-office-setup-on-a-budget'
-import p23 from './how-to-build-a-bare-bones-budget-for-essential-expenses'
-import p24 from './weekly-budget-check-in-a-ten-minute-routine'
-import p25 from './how-to-budget-when-bills-are-due-before-payday'
-import p26 from './how-to-budget-for-bills-that-arrive-every-three-months'
-import p27 from './how-to-create-a-budget-buffer-without-hiding-expenses'
+import howToMakeAMonthlyBudget from './how-to-make-a-monthly-budget'
+import budgetCategoriesAndPercentages from './budget-categories-and-percentages'
+import fiftyThirtyTwentyExamples from './50-30-20-budget-rule-examples'
+import howToBudgetWithIrregularIncome from './how-to-budget-with-irregular-income'
+import biweeklyBudgetingForBeginners from './biweekly-budgeting-for-beginners'
+import monthlyBudgetChecklist from './monthly-budget-checklist'
+import cashEnvelopeCategories from './cash-envelope-categories'
+import thirtyDayMoneySavingChallenge from './30-day-money-saving-challenge'
+import budgetMealPlanForOne from './budget-meal-plan-for-one'
+import howToBuildABudgetWhenBroke from './how-to-build-a-budget-when-broke'
+import howToSave1000EmergencyFund from './how-to-save-1000-emergency-fund'
+import frugalGroceryShoppingTips from './frugal-grocery-shopping-tips'
+import noSpendMonthGuide from './no-spend-month-guide'
+import howToPayOffDebtFast from './how-to-pay-off-debt-fast'
+import cheapDateIdeas from './cheap-date-ideas'
+import howToStopImpulseBuying from './how-to-stop-impulse-buying'
+import budgetPrintablesHowToUse from './budget-printables-how-to-use'
+import saveMoneyOnUtilities from './save-money-on-utilities'
+import freeFunThingsToDo from './free-fun-things-to-do'
 
 export type { Post } from './types'
 
@@ -44,34 +35,25 @@ function withReadTime(post: Post): Post {
 }
 
 export const posts: Post[] = [
-  withReadTime(p0),
-  withReadTime(p1),
-  withReadTime(p2),
-  withReadTime(p3),
-  withReadTime(p4),
-  withReadTime(p5),
-  withReadTime(p6),
-  withReadTime(p7),
-  withReadTime(p8),
-  withReadTime(p9),
-  withReadTime(p10),
-  withReadTime(p11),
-  withReadTime(p12),
-  withReadTime(p13),
-  withReadTime(p14),
-  withReadTime(p15),
-  withReadTime(p16),
-  withReadTime(p17),
-  withReadTime(p18),
-  withReadTime(p19),
-  withReadTime(p20),
-  withReadTime(p21),
-  withReadTime(p22),
-  withReadTime(p23),
-  withReadTime(p24),
-  withReadTime(p25),
-  withReadTime(p26),
-  withReadTime(p27),
+  withReadTime(howToMakeAMonthlyBudget),
+  withReadTime(budgetCategoriesAndPercentages),
+  withReadTime(fiftyThirtyTwentyExamples),
+  withReadTime(howToBudgetWithIrregularIncome),
+  withReadTime(biweeklyBudgetingForBeginners),
+  withReadTime(monthlyBudgetChecklist),
+  withReadTime(cashEnvelopeCategories),
+  withReadTime(thirtyDayMoneySavingChallenge),
+  withReadTime(budgetMealPlanForOne),
+  withReadTime(howToBuildABudgetWhenBroke),
+  withReadTime(howToSave1000EmergencyFund),
+  withReadTime(frugalGroceryShoppingTips),
+  withReadTime(noSpendMonthGuide),
+  withReadTime(howToPayOffDebtFast),
+  withReadTime(cheapDateIdeas),
+  withReadTime(howToStopImpulseBuying),
+  withReadTime(budgetPrintablesHowToUse),
+  withReadTime(saveMoneyOnUtilities),
+  withReadTime(freeFunThingsToDo),
 ]
 
 export function getPostBySlug(slug: string): Post | undefined {

@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "source": "/blog/how-to-budget-for-bills-that-arrive-every-three-months",
+    "destination": "/blog/how-to-make-a-monthly-budget",
+    "reason": "Merged quarterly sinking funds into student monthly budget guide"
+  },
+  {
+    "source": "/blog/how-to-create-a-budget-buffer-without-hiding-expenses",
+    "destination": "/blog/how-to-make-a-monthly-budget",
+    "reason": "Merged transparent buffer guidance into student monthly budget guide"
+  },
+  {
+    "source": "/blog/how-to-budget-when-bills-are-due-before-payday",
+    "destination": "/blog/biweekly-budgeting-for-beginners",
+    "reason": "Merged bill-timing cash flow into biweekly paycheck guide"
+  },
+  {
+    "source": "/blog/weekly-budget-check-in-a-ten-minute-routine",
+    "destination": "/blog/monthly-budget-checklist",
+    "reason": "Merged 10-minute Sunday routine into monthly budget checklist"
+  },
+  {
+    "source": "/blog/how-to-build-a-bare-bones-budget-for-essential-expenses",
+    "destination": "/blog/how-to-build-a-budget-when-broke",
+    "reason": "Merged bare-bones survival tiers into tight-budget guide"
+  },
+  {
+    "source": "/blog/low-income-budget-tips",
+    "destination": "/blog/how-to-build-a-budget-when-broke",
+    "reason": "Merged low-income student stretches into tight-budget guide"
+  },
+  {
+    "source": "/blog/no-spend-weekend-ideas",
+    "destination": "/blog/no-spend-month-guide",
+    "reason": "Merged weekend reset ideas into no-spend challenge guide"
+  },
+  {
+    "source": "/blog/best-budget-planners-for-beginners",
+    "destination": "/blog/budget-printables-how-to-use",
+    "reason": "Merged paper planner comparison into interactive printables guide"
+  },
+  {
+    "source": "/blog/modern-home-office-setup-on-a-budget",
+    "destination": "/tools/category/study",
+    "reason": "Retired off-topic desk hardware funnel to study tools hub"
+  }
+]
