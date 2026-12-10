@@ -252,9 +252,9 @@ export default async function Home() {
                   <div className="tool-card-top">
                     <span className="tool-card-kicker" data-cat="printables">
                       <CategoryIcon category="printables" size={13} />
-                      Printable Editor
+                      Printables
                     </span>
-                    <span className="ds-badge">{tpl.badge}</span>
+                    <span className="ds-badge">PDF · PNG · CSV</span>
                   </div>
                   <h3>{tpl.name}</h3>
                   <p>{tpl.summary}</p>
