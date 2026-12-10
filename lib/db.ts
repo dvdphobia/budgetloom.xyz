@@ -2,6 +2,16 @@ import { Pool } from 'pg'
 
 let pool: Pool | null = null
 
+function queryParam(connectionString: string, key: string): string | null {
+  const match = connectionString.match(new RegExp(`(?:^|[?&])${key}=([^&]*)`, 'i'))
+  if (!match) return null
+  try {
+    return decodeURIComponent(match[1]).toLowerCase()
+  } catch {
+    return match[1].toLowerCase()
+  }
+}
+
 function getPool(): Pool {
   if (pool) return pool
 
@@ -19,26 +29,31 @@ function getPool(): Pool {
     throw new Error('No database connection string found. Set POSTGRES_URL in Vercel environment variables.')
   }
 
-  // pg v8 interprets 'require'/'prefer'/'verify-ca' as 'verify-full', but
-  // pg v9 will adopt weaker libpq semantics for those modes. Preserve strict
-  // certificate and hostname verification explicitly for managed DB URLs.
-  const url = new URL(connectionString)
-  const sslMode = url.searchParams.get('sslmode')?.toLowerCase()
-  if (sslMode === 'require' || sslMode === 'prefer' || sslMode === 'verify-ca') {
-    url.searchParams.set('sslmode', 'verify-full')
-  }
+  // Do not parse this with `new URL()`. Passwords from Neon and Vercel often
+  // contain "#" or other reserved characters; the URL parser throws `Invalid URL`
+  // and `URL.toString()` can rewrite the credentials. pg parses the string itself.
+  const sslMode = queryParam(connectionString, 'sslmode')
+  const sslFlag = queryParam(connectionString, 'ssl')
+
+  // pg v8 already treats require/prefer/verify-ca as verify-full, but pg v9 will
+  // weaken those modes. A query-string replace keeps strict verification without
+  // touching the userinfo. Explicitly insecure modes are still rejected below.
+  const verifiedConnection = connectionString.replace(
+    /([?&]sslmode=)(?:require|prefer|verify-ca)(?=&|$)/gi,
+    '$1verify-full'
+  )
 
   // Connection-string SSL options override the Pool's ssl object in node-postgres.
   // Do not let a deployed URL silently disable TLS or certificate verification.
   if (process.env.NODE_ENV === 'production' && (
     ['disable', 'allow', 'no-verify'].includes(sslMode || '') ||
-    ['0', 'false'].includes(url.searchParams.get('ssl')?.toLowerCase() || '')
+    ['0', 'false'].includes(sslFlag || '')
   )) {
-    throw new Error('Insecure PostgreSQL SSL configuration')
+    throw new Error('Insecure PostgreSQL SSL configuration. Use the pooled POSTGRES_URL from Vercel Postgres or Neon with sslmode=require or sslmode=verify-full.')
   }
 
   pool = new Pool({
-    connectionString: url.toString(),
+    connectionString: verifiedConnection,
     ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: true } : undefined,
     max: 10,
     idleTimeoutMillis: 30000,

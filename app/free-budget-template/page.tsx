@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Free Budget Template: Printable Monthly Budget PDF',
   description: 'Download a free printable budget template with a monthly budget worksheet, expense tracker, savings tracker, and debt payoff sheet.',
   alternates: { canonical: `${site.url}/free-budget-template` },
-  openGraph: { title: 'Free Budget Template and Monthly Budget Worksheet', description: 'Plan income, expenses, savings, and debt with this free printable budget template.', url: `${site.url}/free-budget-template`, type: 'website' },
+  openGraph: { title: 'Free Budget Template and Monthly Budget Worksheet', description: 'Plan income, expenses, savings, and debt with this free printable budget template.', url: `${site.url}/free-budget-template`, type: 'website', images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'BudgetLoom free budget printables and money guides' }] },
 }
 
 const faqs = [

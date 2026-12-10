@@ -21,13 +21,24 @@ without exposing the API key in the browser.
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` and fill in real values for local dev:
+Copy `.env.example` to `.env.local` and fill in real values for local dev.
+Set the same keys on the host: Vercel → Project → Settings → Environment Variables → Production.
+Then redeploy. The public site renders with the bundled guides if these are empty.
+CMS articles, admin login, newsletter signup, and AdSense need the matching keys.
 
-- `MAILERLITE_API_KEY` — MailerLite API token (Integrations > MailerLite API in your MailerLite account).
-- `MAILERLITE_GROUP_ID` — optional, comma-separated group ID(s) to add subscribers to.
+- `POSTGRES_URL` — pooled Neon / Vercel Postgres URL. This is the connection the homepage, blog, and sitemap use. `sslmode=require` (what Neon and Vercel issue) is kept as full certificate verification. `sslmode=verify-full` is also accepted. `sslmode=disable`, `allow`, and `no-verify` are rejected in production. Percent-encode reserved characters in the password (`#` → `%23`, `@` → `%40`). A `#` in the raw password makes the URL invalid and the CMS read fail.
+- `JWT_SECRET` — at least 32 random characters. Required for admin sessions, not for public pages.
+- `ADMIN_SETUP_TOKEN` — at least 32 random characters. One-time bootstrap only; remove it after the admin account exists.
+- `ADMIN_BOOTSTRAP_PASSWORD` — at least 16 characters. Same one-time bootstrap.
+- `MAILERLITE_API_KEY` — MailerLite API token (Integrations > MailerLite API). Newsletter signup returns an error until this is set; the rest of the site still loads.
+- `MAILERLITE_GROUP_ID` — optional, comma-separated group ID(s).
+- `NEXT_PUBLIC_ADSENSE_CLIENT` and `NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_*` — optional. No ad unit renders without them.
 
-`.env.local` is gitignored and must never be committed. When deploying, set the
-same variables in Vercel under Project Settings > Environment Variables.
+If Vercel runtime logs contain `PostgreSQL read failed`, the public pages are serving the bundled articles instead of crashing. Fix `POSTGRES_URL` (Production), then redeploy. An authenticated `POST /api/admin/init` adds newer columns such as `posts.archived`; public reads still work on the older table shape.
+
+While the database is unreachable, unpublish and archive flags stored only in the database are not applied, so the bundled guides stay visible. When the database answers, a row for the same slug wins and an unpublished or archived row hides the bundled copy.
+
+`.env.local` is gitignored and must never be committed.
 
 ## Deploy
 
