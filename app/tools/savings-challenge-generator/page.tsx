@@ -4,6 +4,7 @@ import Header from '@/app/components/Header'
 import Footer from '@/app/components/Footer'
 import Breadcrumbs from '@/app/components/Breadcrumbs'
 import SavingsChallengeBuilder from '@/app/components/SavingsChallengeBuilder'
+import RelatedStrip from '@/app/components/RelatedStrip'
 
 export const metadata: Metadata = {
  title:'Free 30-Day Savings Challenge Generator',
@@ -25,5 +26,6 @@ export default function Page() {
    <h2>Want a ready-made worksheet?</h2>
    <p><Link href="/printables/30-day-savings-challenge">Download our six-page savings challenge pack</Link> with preset targets and tracking worksheets.</p>
   </div>
+  <RelatedStrip slug="savings-challenge-generator" />
  </div></section></main><Footer/></>
 }

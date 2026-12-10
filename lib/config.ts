@@ -1,7 +1,7 @@
 export const site = {
   name: "BudgetLoom",
   url: "https://budgetloom.xyz",
-  description: "Free budget printables, savings challenges, and practical money guides for everyday life.",
+  description: "Free tools for college budgets, loans, grades, and everyday money. No sign-up. Everything runs in your browser, plus printables and practical guides.",
   email: "hello@budgetloom.xyz",
   publisher: "BudgetLoom Editorial Team",
 };

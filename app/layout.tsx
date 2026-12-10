@@ -4,6 +4,7 @@ import './globals.css'
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { site } from '@/lib/config'
+import { tools } from '@/lib/tools'
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -13,7 +14,7 @@ const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'BudgetLoom — Free Budget Printables & Money-Saving Guides',
+    default: `BudgetLoom: ${tools.length} Free Student Tools, No Sign-Up`,
     template: '%s — BudgetLoom',
   },
   description: site.description,
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     siteName: 'BudgetLoom',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'BudgetLoom free budget printables and money guides' }],
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'BudgetLoom free student tools, no sign-up' }],
   },
   twitter: { card: 'summary_large_image', images: ['/opengraph-image'] },
   robots: { index: true, follow: true },
@@ -42,7 +43,7 @@ const orgSchema = {
   '@type': 'Organization',
   name: 'BudgetLoom',
   url: SITE_URL,
-  description: 'Free budget printables and money-saving guides.',
+  description: site.description,
   email: site.email,
   logo: `${SITE_URL}/logo.png`,
   sameAs: ['https://pinterest.com/budgetloom'],
@@ -55,6 +56,11 @@ const websiteSchema = {
   url: SITE_URL,
   description: site.description,
   publisher: { '@type': 'Organization', name: site.name, url: SITE_URL },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE_URL}/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

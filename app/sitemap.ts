@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getVisiblePosts } from '@/lib/content'
 import { printables } from '@/lib/printables'
+import { toolCategories, tools } from '@/lib/tools'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,5 +41,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'monthly',
   }))
 
-  return [...staticPages, ...blogPages, ...printablePages]
+  const seen = new Set([
+    ...staticPages.map(page => page.url),
+    ...printablePages.map(page => page.url),
+    ...blogPages.map(page => page.url),
+  ])
+  const catalogPages: MetadataRoute.Sitemap = []
+  const add = (url: string, priority: number) => {
+    if (seen.has(url)) return
+    seen.add(url)
+    catalogPages.push({ url, priority, changeFrequency: 'monthly' })
+  }
+  add(`${base}/tools`, 0.9)
+  for (const category of toolCategories) add(`${base}/tools/category/${category.slug}`, 0.65)
+  for (const tool of tools) add(`${base}${tool.href}`, tool.builtHere ? 0.8 : 0.75)
+
+  return [...staticPages, ...catalogPages, ...blogPages, ...printablePages]
 }
