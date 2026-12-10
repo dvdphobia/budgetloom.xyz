@@ -210,13 +210,13 @@
 - **Split UI component folders:**
   - `app/components/ui/*` is used by most admin pages (`ads`, `posts`, `printables`, `settings`, `login`, `dashboard/layout`).
   - Root `components/ui/*` (`badge.tsx`, `button.tsx`, `card.tsx`, `separator.tsx`, `tabs.tsx`) only has 1 consumer (`app/admin/dashboard/page.tsx` imports `@/components/ui/button`). Switching that one import to `@/app/components/ui/button` allows removing the duplicate root `components/ui/` directory and `@base-ui/react` if unused elsewhere (note: check `components/ui/*` imports before deleting).
-- **Dead / legacy files:**
-  - `app/components/PinTemplate.tsx` (0 external consumers)
-  - `app/components/TrackedDownload.tsx` (0 external consumers)
-  - `app/components/SiteWideAds.tsx` (0 external consumers; returns `null`)
-  - `public/pins/` (26 legacy Pinterest PNGs, 0 references in `app/` or `lib/`)
-  - `public/favicon.png` (297 KB, unreferenced; `app/layout.tsx` uses `/favicon.svg`)
-  - `public/logo.png` (297 KB, used in `Header.tsx` and `Organization` JSON-LD; should be removed from `Header.tsx` in favor of inline SVG while kept for schema)
+- **Dead / legacy source files & unreferenced public assets:**
+  - `app/components/PinTemplate.tsx` (0 external consumers — safe to remove)
+  - `app/components/TrackedDownload.tsx` (0 external consumers — safe to remove)
+  - `app/components/SiteWideAds.tsx` (0 external consumers; returns `null` — safe to remove)
+  - `public/pins/` (26 legacy Pinterest PNGs, 0 references in `app/` or `lib/` — unreferenced, but kept to preserve URLs)
+  - `public/favicon.png` (297 KB, unreferenced; `app/layout.tsx` uses `/favicon.svg` — unreferenced, but kept to preserve URLs)
+  - `public/logo.png` (297 KB, used in `Header.tsx` and `Organization` JSON-LD — remove from `Header.tsx` in favor of inline SVG, keep file to preserve URL and schema)
 
 ---
 

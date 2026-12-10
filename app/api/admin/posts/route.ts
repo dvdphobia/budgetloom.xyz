@@ -33,6 +33,7 @@ export async function POST(request: NextRequest) {
     revalidatePath('/')
     revalidatePath('/blog')
     revalidatePath('/blog/' + slug)
+    revalidatePath('/blog/[slug]', 'page')
     revalidatePath('/sitemap.xml')
     return NextResponse.json({ success: true, id: (result.rows[0] as any).id })
   } catch (error: any) {

@@ -47,6 +47,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     revalidatePath('/')
     revalidatePath('/blog')
     revalidatePath('/blog/' + slug)
+    revalidatePath('/blog/[slug]', 'page')
     revalidatePath('/sitemap.xml')
     return NextResponse.json({ success: true })
   } catch (error: any) {
@@ -65,6 +66,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
     revalidatePath('/')
     revalidatePath('/blog')
     revalidatePath('/blog/' + result.rows[0].slug)
+    revalidatePath('/blog/[slug]', 'page')
     revalidatePath('/sitemap.xml')
     return NextResponse.json({ success: true })
   } catch (error: any) {

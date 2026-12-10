@@ -3,7 +3,7 @@ import { getVisiblePosts } from '@/lib/content'
 import { printables } from '@/lib/printables'
 import { toolCategories, tools } from '@/lib/tools'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getVisiblePosts()

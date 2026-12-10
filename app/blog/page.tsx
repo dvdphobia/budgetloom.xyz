@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 const categoryOrder = ['Budgeting', 'Savings', 'Saving', 'Debt', 'Food', 'School', 'Campus life', 'Lifestyle']
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
 
 function formatShortDate(dateStr?: string) {
   if (!dateStr) return ''

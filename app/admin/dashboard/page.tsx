@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { FileText, FilePlus, Megaphone, Database, Sparkles, ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Button } from '@/app/components/ui/button'
 import { cn } from '@/lib/utils'
 
 export default function OverviewPage() {

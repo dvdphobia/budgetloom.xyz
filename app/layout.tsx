@@ -70,9 +70,12 @@ const websiteSchema = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const validAdsense = ADSENSE_CLIENT && /^ca-pub-\d+$/.test(ADSENSE_CLIENT) ? ADSENSE_CLIENT : null
+
   return (
     <html lang="en" className={cn(inter.variable, bricolage.variable)} suppressHydrationWarning>
       <head>
+        {validAdsense ? <meta name="google-adsense-account" content={validAdsense} /> : null}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('bl-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();`,
@@ -83,21 +86,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-CRZCXM56DQ" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">{`
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-CRZCXM56DQ" strategy="lazyOnload" />
+        <Script id="google-analytics" strategy="lazyOnload">{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', 'G-CRZCXM56DQ');
         `}</Script>
-        {ADSENSE_CLIENT && /^ca-pub-\d+$/.test(ADSENSE_CLIENT) && (
-          <Script
-            async
-            crossOrigin="anonymous"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-            strategy="afterInteractive"
-          />
-        )}
         {children}
       </body>
     </html>

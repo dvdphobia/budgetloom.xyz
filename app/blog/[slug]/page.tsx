@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Script from 'next/script'
 import AdSlot from '../../components/AdSlot'
 import { ArticleLayout } from '../../components/ds/ArticleLayout'
 import { posts as staticPosts } from '@/lib/posts'
@@ -10,7 +11,8 @@ import { getTool } from '@/lib/tools'
 
 type Params = { slug: string }
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 3600
+export const dynamicParams = true
 
 export async function generateStaticParams() {
   return staticPosts.map(p => ({ slug: p.slug }))
@@ -179,8 +181,19 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const firstBreak = Math.max(3, Math.floor(blocks.length * 0.28))
   const secondBreak = Math.max(firstBreak + 3, Math.floor(blocks.length * 0.66))
 
+  const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
+  const validAdsense = adsenseClient && /^ca-pub-\d+$/.test(adsenseClient) ? adsenseClient : null
+
   return (
     <>
+      {validAdsense ? (
+        <Script
+          async
+          crossOrigin="anonymous"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${validAdsense}`}
+          strategy="lazyOnload"
+        />
+      ) : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
