@@ -1,31 +1,56 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Header from '@/app/components/Header'
-import Footer from '@/app/components/Footer'
-import Breadcrumbs from '@/app/components/Breadcrumbs'
+import { notFound } from 'next/navigation'
 import SavingsChallengeBuilder from '@/app/components/SavingsChallengeBuilder'
-import RelatedStrip from '@/app/components/RelatedStrip'
+import { ToolShell } from '@/app/components/ds/ToolShell'
+import { site } from '@/lib/config'
+import { getTool } from '@/lib/tools'
+
+const tool = getTool('savings-challenge-generator')
 
 export const metadata: Metadata = {
- title:'Free 30-Day Savings Challenge Generator',
- description:'Create a custom 30-day savings challenge with exact deposits, a printable schedule and a downloadable CSV.',
- alternates:{canonical:'https://budgetloom.xyz/tools/savings-challenge-generator'}
+  title: 'Free 30-Day Savings Challenge Generator',
+  description:
+    'Create a custom 30-day savings challenge with exact deposits, a printable schedule and a downloadable CSV.',
+  alternates: { canonical: `${site.url}/tools/savings-challenge-generator` },
+  openGraph: {
+    title: 'Free 30-Day Savings Challenge Generator',
+    description: 'Choose a goal and make thirty daily deposits that total the exact amount you pick.',
+    url: `${site.url}/tools/savings-challenge-generator`,
+    type: 'website',
+    images: [
+      { url: '/opengraph-image', width: 1200, height: 630, alt: '30-day savings challenge generator' },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free 30-Day Savings Challenge Generator',
+    description: 'Choose a goal and make thirty daily deposits that total the exact amount you pick.',
+    images: ['/opengraph-image'],
+  },
 }
+
 export default function Page() {
- return <><Header/><main id="main"><section className="tool-hero compact"><div className="container narrow">
-  <Breadcrumbs items={[{label:'Home',href:'/'},{label:'Savings challenge generator'}]}/>
-  <span className="eyebrow">Free interactive tool</span><h1>30-day savings challenge generator</h1>
-  <p>Choose a goal and make thirty daily deposits that total the exact amount you pick.</p>
- </div></section><section className="section"><div className="container narrow">
-  <SavingsChallengeBuilder/>
-  <div className="article-body tool-copy">
-   <h2>How are the amounts calculated?</h2>
-   <p>The tool distributes the goal across 30 varied daily contributions, then assigns any rounding difference so the total matches exactly. The schedule is a planning aid rather than financial advice.</p>
-   <h2>What if I miss a day?</h2>
-   <p>Reschedule deposits rather than compromising rent, groceries, or other essentials. A challenge should adjust to your cash flow instead of forcing expensive borrowing.</p>
-   <h2>Want a ready-made worksheet?</h2>
-   <p><Link href="/printables/30-day-savings-challenge">Download our six-page savings challenge pack</Link> with preset targets and tracking worksheets.</p>
-  </div>
-  <RelatedStrip slug="savings-challenge-generator" />
- </div></section></main><Footer/></>
+  if (!tool) notFound()
+  return (
+    <ToolShell
+      tool={tool}
+      titleOverride="30-day savings challenge generator"
+      descriptionOverride="Choose a goal and make thirty daily deposits that total the exact amount you pick."
+      ogImagePath="/opengraph-image"
+      extraAfterWidget={
+        <div className="callout">
+          <h2>Want a customized printable tracker?</h2>
+          <p>
+            Open the interactive 30-day savings challenge editor to customize colors, milestones, and export Letter or A4 PDFs.
+          </p>
+          <Link href="/printables/30-day-savings-challenge" className="ds-btn ds-btn--primary">
+            Open printable savings challenge
+          </Link>
+        </div>
+      }
+    >
+      <SavingsChallengeBuilder />
+    </ToolShell>
+  )
 }
