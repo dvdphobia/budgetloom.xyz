@@ -19,6 +19,11 @@ import howToStopImpulseBuying from './how-to-stop-impulse-buying'
 import budgetPrintablesHowToUse from './budget-printables-how-to-use'
 import saveMoneyOnUtilities from './save-money-on-utilities'
 import freeFunThingsToDo from './free-fun-things-to-do'
+import howToBudgetOnAStudentIncome from './how-to-budget-on-a-student-income'
+import howToPayOffStudentLoansFaster from './how-to-pay-off-student-loans-faster'
+import howToSplitRentWithRoommates from './how-to-split-rent-with-roommates'
+import howToRaiseYourGpa from './how-to-raise-your-gpa'
+import whatGradeDoINeedOnMyFinal from './what-grade-do-i-need-on-my-final'
 
 export type { Post } from './types'
 
@@ -54,6 +59,11 @@ export const posts: Post[] = [
   withReadTime(budgetPrintablesHowToUse),
   withReadTime(saveMoneyOnUtilities),
   withReadTime(freeFunThingsToDo),
+  withReadTime(howToBudgetOnAStudentIncome),
+  withReadTime(howToPayOffStudentLoansFaster),
+  withReadTime(howToSplitRentWithRoommates),
+  withReadTime(howToRaiseYourGpa),
+  withReadTime(whatGradeDoINeedOnMyFinal),
 ]
 
 export function getPostBySlug(slug: string): Post | undefined {
