@@ -519,27 +519,30 @@ function BudgetBody({
                   <td style={{ padding: '6px 8px', textAlign: 'center' }}>
                     <button
                       type="button"
+                      className="pe-sheet-check-btn"
                       onClick={() => onToggleItem(item.id)}
                       aria-label={`Mark ${item.label} as ${item.checked ? 'not done' : 'done'}`}
                       aria-pressed={Boolean(item.checked)}
-                      style={{
-                        width: '16px',
-                        height: '16px',
-                        borderRadius: '4px',
-                        border: `1.5px solid ${item.checked ? colors.accent : colors.checkboxBorder}`,
-                        backgroundColor: item.checked ? colors.accent : 'transparent',
-                        color: colors.accentText,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '10px',
-                        fontWeight: 800,
-                        lineHeight: 1,
-                        cursor: 'pointer',
-                        padding: 0,
-                      }}
                     >
-                      {item.checked ? '✓' : ''}
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: '16px',
+                          height: '16px',
+                          borderRadius: '4px',
+                          border: `1.5px solid ${item.checked ? colors.accent : colors.checkboxBorder}`,
+                          backgroundColor: item.checked ? colors.accent : 'transparent',
+                          color: colors.accentText,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '10px',
+                          fontWeight: 800,
+                          lineHeight: 1,
+                        }}
+                      >
+                        {item.checked ? '✓' : ''}
+                      </span>
                     </button>
                   </td>
                 </tr>
@@ -1043,26 +1046,29 @@ function MealPlannerBody({
                   <td style={{ padding: '5px 8px', textAlign: 'center' }}>
                     <button
                       type="button"
+                      className="pe-sheet-check-btn"
                       onClick={() => onToggleItem(item.id)}
                       aria-label={`Toggle ${item.label}`}
                       aria-pressed={Boolean(item.checked)}
-                      style={{
-                        width: '15px',
-                        height: '15px',
-                        borderRadius: '4px',
-                        border: `1.5px solid ${item.checked ? colors.accent : colors.checkboxBorder}`,
-                        backgroundColor: item.checked ? colors.accent : 'transparent',
-                        color: colors.accentText,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '9.5px',
-                        fontWeight: 800,
-                        cursor: 'pointer',
-                        padding: 0,
-                      }}
                     >
-                      {item.checked ? '✓' : ''}
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: '15px',
+                          height: '15px',
+                          borderRadius: '4px',
+                          border: `1.5px solid ${item.checked ? colors.accent : colors.checkboxBorder}`,
+                          backgroundColor: item.checked ? colors.accent : 'transparent',
+                          color: colors.accentText,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '9.5px',
+                          fontWeight: 800,
+                        }}
+                      >
+                        {item.checked ? '✓' : ''}
+                      </span>
                     </button>
                   </td>
                 </tr>
